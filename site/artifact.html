@@ -93,6 +93,12 @@
      then the three membership cards rise out of the open box. No dark pop-up: the video stays on screen. */
   #stage.memopen #panel, #stage.memopen #rail, #stage.memopen #bar { opacity: 0 !important; transition: opacity .4s; pointer-events: none; }
   #vid3 { transition: opacity .25s ease; }
+  #vid4 { transition: opacity .25s ease; }
+  /* a quiet hotspot over the framed birch photograph on the front desk wall: a soft glow on hover; a click walks outdoors */
+  #hb-frame { position: absolute; z-index: 6; left: var(--fx, 50%); top: var(--fy, 50%); width: var(--fw, 80px); height: var(--fh, 110px); margin: 0; padding: 0; transform: translate(-50%, -50%); border: 0; border-radius: 3px; background: transparent; cursor: pointer; opacity: 0; pointer-events: none; -webkit-tap-highlight-color: transparent; transition: opacity .4s, box-shadow .55s ease, background .55s ease; }
+  #hb-frame.on { opacity: 1; pointer-events: auto; }
+  #hb-frame:hover, #hb-frame:focus-visible { background: rgba(255, 232, 196, .06); box-shadow: 0 0 0 1px rgba(255, 226, 170, .5), 0 0 22px 4px rgba(255, 208, 140, .34), inset 0 0 22px rgba(255, 220, 160, .2); outline: none; }
+  #stage.jny #hb-frame, #stage.memopen #hb-frame { opacity: 0 !important; pointer-events: none; transition: opacity .25s; }
   #mem-btn { position: absolute; z-index: 9; left: var(--mx, 50%); top: var(--my, 50%); width: 58px; height: 58px; margin: -29px 0 0 -29px; padding: 0; border-radius: 50%;
     border: 1px solid rgba(255, 226, 160, .75); color: #ffe7a8; cursor: pointer; opacity: var(--memo, 0); pointer-events: none;
     background: radial-gradient(circle at 35% 28%, rgba(255, 240, 200, .38), rgba(58, 36, 14, .74));
@@ -716,6 +722,7 @@
     <video id="idle" class="vid" muted playsinline loop preload="auto" aria-hidden="true"></video>
     <video id="vid2" class="vid" muted playsinline preload="auto" aria-hidden="true" style="opacity:0"></video>
     <video id="vid3" class="vid" muted playsinline preload="auto" aria-hidden="true" style="opacity:0"></video>
+    <video id="vid4" class="vid" muted playsinline preload="none" aria-hidden="true" style="opacity:0"></video>
     <div id="scrim"></div>
     <div id="veil"></div>
 
@@ -744,6 +751,7 @@
     <div id="mem-line" aria-hidden="true"></div>
 
     <div id="hub">
+      <button id="hb-frame" type="button" aria-label="Step into the picture: a walk outdoors" tabindex="-1"></button>
       <button class="hub-btn pillbtn" id="hb-stone" type="button" data-go="stone" aria-label="Move: mat classes and SculptFormer" tabindex="-1"><span class="chev l"></span><span class="lab top"><span class="lt"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.8" rx="3.2" ry="2.1"/><ellipse cx="12" cy="11.4" rx="5.3" ry="2.9"/><ellipse cx="12" cy="17.9" rx="7.6" ry="3.3"/></svg><b>Move</b><i class="sep" aria-hidden="true"></i><b>Classes</b></span></span></button>
       <button class="hub-btn pillbtn" id="hb-map" type="button" data-go="map" aria-label="Studio map" tabindex="-1"><span class="lab top"><span class="lt"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.5v13L9 17l6 3 6-2.5v-13L15 7z"/><path d="M9 4v13M15 7v13"/></svg><b>Studio map</b></span></span></button>
       <button class="hub-btn pillbtn" id="hb-fika" type="button" data-go="fika" aria-label="Connect: Fika Cafe" tabindex="-1"><span class="lab top"><span class="lt"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.4 19.4c.4-3.2 2.7-5.2 5.6-5.2s5.2 2 5.6 5.2"/><circle cx="16.8" cy="9" r="2.4"/><path d="M15.8 14.2c2.6-.3 4.7 1.4 5 4.8"/></svg><b>Connect</b></span></span><span class="chev d"></span></button>
@@ -862,6 +870,7 @@
   var vid = document.getElementById("vid");
   var vid2 = document.getElementById("vid2");
   var vid3 = document.getElementById("vid3");
+  var vid4 = document.getElementById("vid4");
   var idle = document.getElementById("idle");
   var rail = document.getElementById("rail").children;
   var pk = document.getElementById("pk"), pt = document.getElementById("pt"), pd = document.getElementById("pd"), pc = document.getElementById("pc");
@@ -1151,6 +1160,8 @@
   var SPOTPT = { plunge: { x: 1620, y: 790 }, sauna: { x: 910, y: 500 }, yoga: { x: 1339, y: 540 }, pilates: { x: 330, y: 600 }, recov: { x: 1722, y: 540 }, fmenu: { x: 1472, y: 722 }, gather: { x: 256, y: 342 }, yinfo: null, pinfo: null };   // icon places on the room frames (1920x1080)
   var SPOTS = { plunge: document.getElementById("sp-water"), sauna: document.getElementById("sp-fire"), yoga: document.getElementById("sp-yoga"), pilates: document.getElementById("sp-sculpt"), recov: document.getElementById("sp-recov"), fmenu: document.getElementById("sp-fmenu"), gather: document.getElementById("sp-gather"), yinfo: document.getElementById("sp-yinfo"), pinfo: document.getElementById("sp-pinfo") };
   function heatRate(t) { var a = T.hall - 0.6, b = T.hall + 0.3; if (t <= a) return HEATRATE; if (t >= b) return SPARATE; return HEATRATE + (SPARATE - HEATRATE) * ((t - a) / (b - a)); }
+  var FRAMEPT = { x: 1486, y: 376 }, FRAMESZ = { w: 130, h: 188 };   // the framed birch photograph on the desk wall, on the 1920x1080 desk frame
+  var frameEl = document.getElementById("hb-frame");
   var jny = { active: false, state: "hub", busy: false, token: 0, seeking: false };
   function updateHub(o) {
     var w = window.innerWidth, h = window.innerHeight, mobile = w < 760, on = o > 0.6;
@@ -1162,6 +1173,13 @@
       hubEls[k].style.setProperty("--hx", x.toFixed(1) + "px"); hubEls[k].style.setProperty("--hy", y.toFixed(1) + "px");
       hubEls[k].classList.toggle("on", on); hubEls[k].tabIndex = on ? 0 : -1;
     });
+    if (frameEl) {   // the picture on the wall: only where it is really on screen
+      var fp = px(FRAMEPT), fon = on && !mobile && fp.x > 40 && fp.x < w - 40 && fp.y > 80 && fp.y < h - 40;
+      frameEl.style.setProperty("--fx", fp.x.toFixed(1) + "px"); frameEl.style.setProperty("--fy", fp.y.toFixed(1) + "px");
+      frameEl.style.setProperty("--fw", (FRAMESZ.w * fp.s).toFixed(1) + "px"); frameEl.style.setProperty("--fh", (FRAMESZ.h * fp.s).toFixed(1) + "px");
+      frameEl.classList.toggle("on", fon); frameEl.tabIndex = fon ? 0 : -1;
+      if (fon) warmOut();
+    }
   }
   Object.keys(hubEls).forEach(function (k) {
     var b = hubEls[k];
@@ -1371,6 +1389,45 @@
       setTimeout(cb, 500);
     })();
   }
+  // Outdoors: click the framed birch photograph on the desk wall. The camera goes into the picture and walks on through the
+  // forest, the house, the deck and the sauna to the pier. Back plays it in reverse from wherever it is. The video loads in
+  // the background once the visitor is at the desk. The dissolve near the end (about 24 to 28 s) is a placeholder for the
+  // sauna-to-pier clip that is still to come.
+  var OUT_RATE = 1.4, OUT_BACK = 5.0;
+  var out = { ready: false, loading: false, cbs: [], end: 32.8, timer: 0 };
+  vid4.addEventListener("seeked", function () { jny.seeking = false; });
+  function warmOut() { if (!out.ready && !out.loading && !out.timer) out.timer = setTimeout(function () { loadOut(); }, 1500); }
+  function loadOut(cb) {
+    if (out.ready) { if (cb) cb(); return; }
+    if (cb) out.cbs.push(cb);
+    if (out.loading) return;
+    out.loading = true;
+    function ok() { if (out.ready) return; out.ready = true; out.end = Math.max(1, (vid4.duration || out.end) - 0.04); out.cbs.splice(0).forEach(function (f) { f(); }); }
+    function direct() { vid4.addEventListener("loadeddata", ok, { once: true }); vid4.preload = "auto"; vid4.src = "assets/outdoors.mp4"; vid4.load(); }
+    if (!window.fetch || !window.URL || !URL.createObjectURL) { direct(); return; }
+    fetch("assets/outdoors.mp4").then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
+      vid4.addEventListener("loadeddata", ok, { once: true }); vid4.preload = "auto"; vid4.src = URL.createObjectURL(b); vid4.load();
+    }).catch(direct);
+  }
+  function goOut() {
+    if (jny.state !== "hub" || jny.busy || memState !== "idle") return;
+    enter(); ui(false, true, "Back to reception");   // the Back button is there from the first second
+    jny.busy = true; jny.state = "outplay"; stage.style.cursor = out.ready ? "" : "progress";
+    loadOut(function () {
+      stage.style.cursor = "";
+      if (jny.state !== "outplay") return;   // the visitor already went back
+      jny.busy = false;
+      playTo(vid4, 0, out.end, function () { vid4.style.opacity = 1; }, function () { jny.state = "out"; ui(false, true, "Back to reception"); }, OUT_RATE);
+    });
+  }
+  function outBack() {
+    if (!jny.active || (jny.state !== "outplay" && jny.state !== "out")) return;
+    var t = vid4.currentTime, started = out.ready && vid4.style.opacity === "1";
+    jny.state = "outback"; ui(false, false); stage.style.cursor = "";
+    if (!started || t < 0.05) { jny.token++; vid4.style.opacity = 0; leave(); return; }
+    playTo(vid4, t, 0, null, function () { vid4.style.opacity = 0; leave(); }, OUT_BACK);
+  }
+  if (frameEl) frameEl.addEventListener("click", goOut);
   function go(where) {
     if (jny.busy || memState !== "idle") return;
     if (where === "fika" && jny.state === "hub") {
@@ -1415,7 +1472,7 @@
     else if (s === "fika") { setSpots(null); ui(false, false); playTo(vid2, T2.fika1, 0, null, function () { vid2.style.opacity = 0; leave(); if (typeof after === "function") setTimeout(after, 80); }, FIKABACK); }
     else if (s === "pilates") { setSpots(null); ui(false, false); playTo(vid2, T2.pil1, T2.pil0, null, function () { vid2.currentTime = T2.yogaIn; jny.state = "yoin"; setSpots("yoin"); ui(false, true, "Back to reception"); }); }
   }
-  jnBack.addEventListener("click", function () { back(); });
+  jnBack.addEventListener("click", function () { if (jny.state === "outplay" || jny.state === "out") outBack(); else back(); });
   document.getElementById("jn-move").addEventListener("click", function () { back(function () { go("stone"); }); });
   document.getElementById("jn-recov").addEventListener("click", function () { back(function () { go("heat"); }); });
   var bMem = document.getElementById("b-mem"); if (bMem) bMem.addEventListener("click", function (e) { e.preventDefault(); toDesk(openMem); });
