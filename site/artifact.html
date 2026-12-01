@@ -97,7 +97,10 @@
   /* a quiet hotspot over the framed birch photograph on the front desk wall: a soft glow on hover; a click walks outdoors */
   #hb-frame { position: absolute; z-index: 6; left: var(--fx, 50%); top: var(--fy, 50%); width: var(--fw, 80px); height: var(--fh, 110px); margin: 0; padding: 0; transform: translate(-50%, -50%); border: 0; border-radius: 3px; background: transparent; cursor: pointer; opacity: 0; pointer-events: none; -webkit-tap-highlight-color: transparent; transition: opacity .4s, box-shadow .55s ease, background .55s ease; }
   #hb-frame.on { opacity: 1; pointer-events: auto; }
-  #hb-frame:hover, #hb-frame:focus-visible { background: rgba(255, 232, 196, .06); box-shadow: 0 0 0 1px rgba(255, 226, 170, .5), 0 0 22px 4px rgba(255, 208, 140, .34), inset 0 0 22px rgba(255, 220, 160, .2); outline: none; }
+  /* hover: no outline or box, just a warm gradient of light around the picture, as if the frame itself were glowing */
+  #hb-frame::before { content: ""; position: absolute; left: -90%; right: -90%; top: -70%; bottom: -70%; pointer-events: none; opacity: 0; transition: opacity .7s ease; mix-blend-mode: screen; background: radial-gradient(ellipse at 50% 50%, rgba(255, 228, 180, .62) 0%, rgba(255, 208, 138, .36) 24%, rgba(255, 190, 110, .14) 46%, rgba(255, 190, 110, 0) 68%); }
+  #hb-frame:hover::before, #hb-frame:focus-visible::before { opacity: 1; }
+  #hb-frame:hover, #hb-frame:focus-visible { outline: none; }
   #stage.jny #hb-frame, #stage.memopen #hb-frame { opacity: 0 !important; pointer-events: none; transition: opacity .25s; }
   #mem-btn { position: absolute; z-index: 9; left: var(--mx, 50%); top: var(--my, 50%); width: 58px; height: 58px; margin: -29px 0 0 -29px; padding: 0; border-radius: 50%;
     border: 1px solid rgba(255, 226, 160, .75); color: #ffe7a8; cursor: pointer; opacity: var(--memo, 0); pointer-events: none;
@@ -1399,7 +1402,7 @@
   // and out again, towards the pier and the wide view; OUT_PX is the wheel distance for the whole walk. Back plays it in
   // reverse from wherever it is. The video loads in the background once the visitor is at the desk. The dissolve near the end
   // (about 34 s) is a placeholder for the sauna-exit-to-pier clips that are still to come.
-  var OUT_RATE = 1.4, OUT_BACK = 7.0, OUT_T0 = 4.7, OUT_PX = 5200;
+  var OUT_RATE = 1.4, OUT_BACK = 7.0, OUT_BACK_S = 2.4, OUT_T0 = 6.99, OUT_PX = 13000, OUT_STEP = 0.0024;   // OUT_PX: wheel distance for the whole walk; OUT_STEP: the most the walk may move per frame; OUT_BACK_S: the longest the fast reverse takes
   var osc = { p: 0, shown: 0, raf: 0 };
   var out = { ready: false, loading: false, cbs: [], end: 32.8, timer: 0 };
   vid4.addEventListener("seeked", function () { jny.seeking = false; });
@@ -1429,7 +1432,8 @@
   }
   function outTick() {
     if (jny.state !== "outscroll") { osc.raf = 0; return; }
-    osc.shown += (osc.p - osc.shown) * 0.14;
+    var dv = (osc.p - osc.shown) * 0.07; dv = Math.max(-OUT_STEP, Math.min(OUT_STEP, dv));
+    osc.shown += dv;
     if (Math.abs(osc.p - osc.shown) < 0.0004) osc.shown = osc.p;
     var t = OUT_T0 + (out.end - OUT_T0) * osc.shown;
     if (!jny.seeking && Math.abs(vid4.currentTime - t) > 1 / 60) { jny.seeking = true; vid4.currentTime = t; }
@@ -1443,7 +1447,7 @@
   }
   function stopOutScroll() { cancelAnimationFrame(osc.raf); osc.raf = 0; stage.classList.remove("s-outscroll", "s-outmoving"); }
   function outNudge(d) { if (jny.state !== "outscroll" || galOpen) return false; osc.p = clamp(osc.p + d, 0, 1); return true; }
-  window.addEventListener("wheel", function (e) { if (jny.active && jny.state === "outscroll") { e.preventDefault(); outNudge(e.deltaY / OUT_PX); } }, { passive: false });
+  window.addEventListener("wheel", function (e) { if (jny.active && jny.state === "outscroll") { e.preventDefault(); outNudge(Math.max(-220, Math.min(220, e.deltaY)) / OUT_PX); } }, { passive: false });
   (function () { var y0 = null;
     window.addEventListener("touchstart", function (e) { y0 = e.touches.length === 1 ? e.touches[0].clientY : null; }, { passive: true });
     window.addEventListener("touchmove", function (e) { if (y0 === null || !(jny.active && jny.state === "outscroll")) return; var y = e.touches[0].clientY; outNudge((y0 - y) / (OUT_PX * 0.45)); y0 = y; e.preventDefault(); }, { passive: false });
@@ -1451,7 +1455,7 @@
   document.addEventListener("keydown", function (e) {
     if (!(jny.active && jny.state === "outscroll")) return;
     var d = 0;
-    if (e.key === "ArrowDown") d = 0.03; else if (e.key === "PageDown" || e.key === " ") d = 0.1; else if (e.key === "ArrowUp") d = -0.03; else if (e.key === "PageUp") d = -0.1; else if (e.key === "End") d = 1; else if (e.key === "Home") d = -1;
+    if (e.key === "ArrowDown") d = 0.012; else if (e.key === "PageDown" || e.key === " ") d = 0.05; else if (e.key === "ArrowUp") d = -0.012; else if (e.key === "PageUp") d = -0.05; else if (e.key === "End") d = 1; else if (e.key === "Home") d = -1;
     if (d) { e.preventDefault(); outNudge(d); }
   });
   function outBack() {
@@ -1459,7 +1463,7 @@
     var t = vid4.currentTime, started = out.ready && vid4.style.opacity === "1";
     stopOutScroll(); jny.state = "outback"; ui(false, false); stage.style.cursor = "";
     if (!started || t < 0.05) { jny.token++; vid4.style.opacity = 0; leave(); return; }
-    playTo(vid4, t, 0, null, function () { vid4.style.opacity = 0; leave(); }, OUT_BACK);
+    playTo(vid4, t, 0, null, function () { vid4.style.opacity = 0; leave(); }, Math.max(OUT_BACK, t / OUT_BACK_S));   // fast reverse all the way to the desk, never longer than OUT_BACK_S
   }
   if (frameEl) frameEl.addEventListener("click", goOut);
   function go(where) {
