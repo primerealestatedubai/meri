@@ -276,6 +276,10 @@
   #hallcue { position: absolute; z-index: 7; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); opacity: 0; pointer-events: none; transition: opacity .6s; display: flex; flex-direction: column; align-items: center; gap: 12px; font-family: var(--text); font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--paper); text-shadow: 0 1px 14px rgba(20, 12, 7, .85); }
   #hallcue i { width: 1px; height: 38px; background: linear-gradient(var(--paper), transparent); animation: drip 1.9s ease-in-out infinite; }
   #stage.jny.s-hall:not(.s-hallscroll) #hallcue { opacity: 1; }
+  #outcue { position: absolute; z-index: 7; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); opacity: 0; pointer-events: none; transition: opacity .6s; display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--paper); font: 400 11px var(--text); letter-spacing: .3em; text-transform: uppercase; text-shadow: 0 1px 12px rgba(20, 12, 7, .6); }
+  #outcue i { width: 1px; height: 38px; background: linear-gradient(var(--paper), transparent); animation: drip 1.9s ease-in-out infinite; }
+  #stage.jny.s-outscroll:not(.s-outmoving) #outcue { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { #outcue i { animation: none; } }
   /* second pill in the sauna and cold plunge room */
   .jn-row { display: flex; gap: 12px; align-items: center; justify-content: center; pointer-events: none; }
   .jn-row > * { pointer-events: auto; }
@@ -813,6 +817,7 @@
       </div>
     </div>
     <div id="hallcue"><span>Scroll to continue</span><i></i></div>
+    <div id="outcue" aria-hidden="true"><span>Scroll to continue</span><i></i></div>
     <div id="jnui" aria-hidden="true">
       <div class="jn-row"><button class="jn-back jn-move" id="jn-move" type="button"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.8" rx="3.2" ry="2.1"/><ellipse cx="12" cy="11.4" rx="5.3" ry="2.9"/><ellipse cx="12" cy="17.9" rx="7.6" ry="3.3"/></svg><span>Move</span></button><button class="jn-back" id="jn-back" type="button"><span class="jl">Back to reception</span><svg class="ga" viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8h23M18.5 2 25 8l-6.5 6"/></svg></button><button class="jn-back jn-recov" id="jn-recov" type="button" tabindex="-1"><span>Recover</span></button></div>
     </div>
@@ -1389,11 +1394,13 @@
       setTimeout(cb, 500);
     })();
   }
-  // Outdoors: click the framed birch photograph on the desk wall. The camera goes into the picture and walks on through the
-  // forest, the house, the deck and the sauna to the pier. Back plays it in reverse from wherever it is. The video loads in
-  // the background once the visitor is at the desk. The dissolve near the end (about 24 to 28 s) is a placeholder for the
-  // sauna-to-pier clip that is still to come.
-  var OUT_RATE = 1.4, OUT_BACK = 5.0;
+  // Outdoors: click the framed birch photograph on the desk wall. The camera goes into the picture by itself (0 to OUT_T0, the
+  // forest). From there the visitor scrolls (wheel, swipe, arrow keys, space) through the forest, the house, the deck, the sauna
+  // and out again, towards the pier and the wide view; OUT_PX is the wheel distance for the whole walk. Back plays it in
+  // reverse from wherever it is. The video loads in the background once the visitor is at the desk. The dissolve near the end
+  // (about 34 s) is a placeholder for the sauna-exit-to-pier clips that are still to come.
+  var OUT_RATE = 1.4, OUT_BACK = 7.0, OUT_T0 = 4.7, OUT_PX = 5200;
+  var osc = { p: 0, shown: 0, raf: 0 };
   var out = { ready: false, loading: false, cbs: [], end: 32.8, timer: 0 };
   vid4.addEventListener("seeked", function () { jny.seeking = false; });
   function warmOut() { if (!out.ready && !out.loading && !out.timer) out.timer = setTimeout(function () { loadOut(); }, 1500); }
@@ -1417,13 +1424,40 @@
       stage.style.cursor = "";
       if (jny.state !== "outplay") return;   // the visitor already went back
       jny.busy = false;
-      playTo(vid4, 0, out.end, function () { vid4.style.opacity = 1; }, function () { jny.state = "out"; ui(false, true, "Back to reception"); }, OUT_RATE);
+      playTo(vid4, 0, OUT_T0, function () { vid4.style.opacity = 1; }, function () { startOutScroll(); }, OUT_RATE);
     });
   }
+  function outTick() {
+    if (jny.state !== "outscroll") { osc.raf = 0; return; }
+    osc.shown += (osc.p - osc.shown) * 0.14;
+    if (Math.abs(osc.p - osc.shown) < 0.0004) osc.shown = osc.p;
+    var t = OUT_T0 + (out.end - OUT_T0) * osc.shown;
+    if (!jny.seeking && Math.abs(vid4.currentTime - t) > 1 / 60) { jny.seeking = true; vid4.currentTime = t; }
+    stage.classList.toggle("s-outmoving", osc.p > 0.012);
+    osc.raf = requestAnimationFrame(outTick);
+  }
+  function startOutScroll() {
+    osc.p = 0; osc.shown = 0; jny.busy = false; jny.state = "outscroll"; vid4.pause();
+    stage.classList.add("s-outscroll"); stage.classList.remove("s-outmoving");
+    cancelAnimationFrame(osc.raf); osc.raf = requestAnimationFrame(outTick);
+  }
+  function stopOutScroll() { cancelAnimationFrame(osc.raf); osc.raf = 0; stage.classList.remove("s-outscroll", "s-outmoving"); }
+  function outNudge(d) { if (jny.state !== "outscroll" || galOpen) return false; osc.p = clamp(osc.p + d, 0, 1); return true; }
+  window.addEventListener("wheel", function (e) { if (jny.active && jny.state === "outscroll") { e.preventDefault(); outNudge(e.deltaY / OUT_PX); } }, { passive: false });
+  (function () { var y0 = null;
+    window.addEventListener("touchstart", function (e) { y0 = e.touches.length === 1 ? e.touches[0].clientY : null; }, { passive: true });
+    window.addEventListener("touchmove", function (e) { if (y0 === null || !(jny.active && jny.state === "outscroll")) return; var y = e.touches[0].clientY; outNudge((y0 - y) / (OUT_PX * 0.45)); y0 = y; e.preventDefault(); }, { passive: false });
+    window.addEventListener("touchend", function () { y0 = null; }, { passive: true }); })();
+  document.addEventListener("keydown", function (e) {
+    if (!(jny.active && jny.state === "outscroll")) return;
+    var d = 0;
+    if (e.key === "ArrowDown") d = 0.03; else if (e.key === "PageDown" || e.key === " ") d = 0.1; else if (e.key === "ArrowUp") d = -0.03; else if (e.key === "PageUp") d = -0.1; else if (e.key === "End") d = 1; else if (e.key === "Home") d = -1;
+    if (d) { e.preventDefault(); outNudge(d); }
+  });
   function outBack() {
-    if (!jny.active || (jny.state !== "outplay" && jny.state !== "out")) return;
+    if (!jny.active || (jny.state !== "outplay" && jny.state !== "outscroll")) return;
     var t = vid4.currentTime, started = out.ready && vid4.style.opacity === "1";
-    jny.state = "outback"; ui(false, false); stage.style.cursor = "";
+    stopOutScroll(); jny.state = "outback"; ui(false, false); stage.style.cursor = "";
     if (!started || t < 0.05) { jny.token++; vid4.style.opacity = 0; leave(); return; }
     playTo(vid4, t, 0, null, function () { vid4.style.opacity = 0; leave(); }, OUT_BACK);
   }
@@ -1472,7 +1506,7 @@
     else if (s === "fika") { setSpots(null); ui(false, false); playTo(vid2, T2.fika1, 0, null, function () { vid2.style.opacity = 0; leave(); if (typeof after === "function") setTimeout(after, 80); }, FIKABACK); }
     else if (s === "pilates") { setSpots(null); ui(false, false); playTo(vid2, T2.pil1, T2.pil0, null, function () { vid2.currentTime = T2.yogaIn; jny.state = "yoin"; setSpots("yoin"); ui(false, true, "Back to reception"); }); }
   }
-  jnBack.addEventListener("click", function () { if (jny.state === "outplay" || jny.state === "out") outBack(); else back(); });
+  jnBack.addEventListener("click", function () { if (jny.state === "outplay" || jny.state === "outscroll") outBack(); else back(); });
   document.getElementById("jn-move").addEventListener("click", function () { back(function () { go("stone"); }); });
   document.getElementById("jn-recov").addEventListener("click", function () { back(function () { go("heat"); }); });
   var bMem = document.getElementById("b-mem"); if (bMem) bMem.addEventListener("click", function (e) { e.preventDefault(); toDesk(openMem); });
