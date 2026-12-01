@@ -98,7 +98,7 @@
      then the three membership cards rise out of the open box. No dark pop-up: the video stays on screen. */
   #stage.memopen #panel, #stage.memopen #rail, #stage.memopen #bar { opacity: 0 !important; transition: opacity .4s; pointer-events: none; }
   #vid3 { transition: opacity .25s ease; }
-  #vid4 { transition: opacity .25s ease; }
+  #vid4, #vid5 { transition: opacity .25s ease; }
   /* a quiet hotspot over the framed birch photograph on the front desk wall: a soft glow on hover; a click walks outdoors */
   #hb-frame { position: absolute; z-index: 6; left: var(--fx, 50%); top: var(--fy, 50%); width: var(--fw, 80px); height: var(--fh, 110px); margin: 0; padding: 0; transform: translate(-50%, -50%); border: 0; border-radius: 3px; background: transparent; cursor: pointer; opacity: 0; pointer-events: none; -webkit-tap-highlight-color: transparent; transition: opacity .4s, box-shadow .55s ease, background .55s ease; }
   #hb-frame.on { opacity: 1; pointer-events: auto; }
@@ -737,6 +737,7 @@
     <video id="vid2" class="vid" muted playsinline preload="auto" aria-hidden="true" style="opacity:0"></video>
     <video id="vid3" class="vid" muted playsinline preload="auto" aria-hidden="true" style="opacity:0"></video>
     <video id="vid4" class="vid" muted playsinline preload="none" aria-hidden="true" style="opacity:0"></video>
+    <video id="vid5" class="vid" muted playsinline preload="none" aria-hidden="true" style="opacity:0"></video>
     <div id="scrim"></div>
     <div id="veil"></div>
 
@@ -994,6 +995,7 @@
     ready = true;
     document.getElementById("load").classList.add("done");
     requestAnimationFrame(frame);
+    if (typeof warmOut === "function") warmOut();   // the outdoor clips start loading now, long before anyone clicks the picture
   }
 
   // Load both videos as blobs so scrubbing works on any static host, with one progress bar.
@@ -1409,37 +1411,59 @@
       setTimeout(cb, 500);
     })();
   }
-  // Outdoors: click the framed birch photograph on the desk wall. The camera goes into the picture by itself (0 to OUT_T0, the
-  // forest). From there the visitor scrolls (wheel, swipe, arrow keys, space) through the forest, the house, the deck, the sauna
-  // and out again, towards the pier and the wide view; OUT_PX is the wheel distance for the whole walk. Back plays it in
-  // reverse from wherever it is. The video loads in the background once the visitor is at the desk. The dissolve near the end
-  // (about 34 s) is a placeholder for the sauna-exit-to-pier clips that are still to come.
-  var OUT_RATE = 1.4, OUT_BACK = 7.0, OUT_BACK_S = 2.4, OUT_T0 = 4.7, OUT_PX = 13000, OUT_STEP = 0.0024;   // OUT_PX: wheel distance for the whole walk; OUT_STEP: the most the walk may move per frame; OUT_BACK_S: the longest the fast reverse takes
+  // Outdoors: click the framed birch photograph on the desk wall. The zoom clip (out-zoom.mp4) plays by itself, the camera goes
+  // into the picture and arrives in the forest. At that frame the walk clip (out-walk.mp4, the same take cut at a frame boundary)
+  // takes over without a gap and the visitor scrolls (wheel, swipe, arrow keys, space) through the forest, the house, the deck, the
+  // sauna and out again, towards the pier and the wide view; OUT_PX is the wheel distance for the whole walk. Back plays it all
+  // in reverse, across both clips, in at most OUT_BACK_S seconds. Both clips load in the background as soon as the page is ready
+  // (the small zoom clip first), so the click starts at once. The dissolve near the end of the walk (about 29 s in) is a placeholder
+  // for the sauna-exit-to-pier clips that are still to come.
+  var OUT_RATE = 1.4, OUT_BACK = 7.0, OUT_BACK_S = 2.4, OUT_PX = 13000, OUT_STEP = 0.0024;   // OUT_PX: wheel distance for the whole walk; OUT_STEP: the most the walk may move per frame; OUT_BACK_S: the longest the fast reverse takes
   var osc = { p: 0, shown: 0, raf: 0 };
-  var out = { ready: false, loading: false, cbs: [], end: 32.8, timer: 0 };
+  var vid5 = document.getElementById("vid5");
+  var out = { zoom: { el: vid4, src: "assets/out-zoom.mp4", ready: false, loading: false, cbs: [] }, walk: { el: vid5, src: "assets/out-walk.mp4", ready: false, loading: false, cbs: [] }, timer: 0, zEnd: 6.95, wEnd: 34.2 };
   vid4.addEventListener("seeked", function () { jny.seeking = false; });
-  function warmOut() { if (!out.ready && !out.loading && !out.timer) out.timer = setTimeout(function () { loadOut(); }, 1500); }
-  function loadOut(cb) {
-    if (out.ready) { if (cb) cb(); return; }
-    if (cb) out.cbs.push(cb);
-    if (out.loading) return;
-    out.loading = true;
-    function ok() { if (out.ready) return; out.ready = true; out.end = Math.max(1, (vid4.duration || out.end) - 0.04); out.cbs.splice(0).forEach(function (f) { f(); }); }
-    function direct() { vid4.addEventListener("loadeddata", ok, { once: true }); vid4.preload = "auto"; vid4.src = "assets/outdoors.mp4"; vid4.load(); }
+  vid5.addEventListener("seeked", function () { jny.seeking = false; });
+  function loadClip(c, cb) {
+    if (c.ready) { if (cb) cb(); return; }
+    if (cb) c.cbs.push(cb);
+    if (c.loading) return;
+    c.loading = true;
+    function ok() { if (c.ready) return; c.ready = true; c.cbs.splice(0).forEach(function (f) { f(); }); }
+    function direct() { c.el.addEventListener("loadeddata", ok, { once: true }); c.el.preload = "auto"; c.el.src = c.src; c.el.load(); }
     if (!window.fetch || !window.URL || !URL.createObjectURL) { direct(); return; }
-    fetch("assets/outdoors.mp4").then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
-      vid4.addEventListener("loadeddata", ok, { once: true }); vid4.preload = "auto"; vid4.src = URL.createObjectURL(b); vid4.load();
+    fetch(c.src).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
+      c.el.addEventListener("loadeddata", ok, { once: true }); c.el.preload = "auto"; c.el.src = URL.createObjectURL(b); c.el.load();
     }).catch(direct);
+  }
+  function warmOut() {   // the small zoom clip first, then the walk
+    if (out.timer) return;
+    out.timer = setTimeout(function () { loadClip(out.zoom, function () { loadClip(out.walk, null); }); }, 250);
   }
   function goOut() {
     if (jny.state !== "hub" || jny.busy || memState !== "idle") return;
     enter(); ui(false, true, "Back to reception");   // the Back button is there from the first second
-    jny.busy = true; jny.state = "outplay"; stage.style.cursor = out.ready ? "" : "progress";
-    loadOut(function () {
+    jny.busy = true; jny.state = "outplay"; stage.style.cursor = out.zoom.ready ? "" : "progress";
+    loadClip(out.zoom, function () {
       stage.style.cursor = "";
       if (jny.state !== "outplay") return;   // the visitor already went back
+      out.zEnd = Math.max(1, (vid4.duration || 7) - 0.04);
       jny.busy = false;
-      playTo(vid4, 0, OUT_T0, function () { vid4.style.opacity = 1; }, function () { startOutScroll(); }, OUT_RATE);
+      playTo(vid4, 0, out.zEnd, function () { vid4.style.opacity = 1; }, handOff, OUT_RATE);
+      loadClip(out.walk, null);   // the rest of the walk keeps loading while the zoom plays
+    });
+  }
+  function handOff() {   // the zoom clip has arrived in the forest: the walk clip starts on the very next frame
+    if (jny.state !== "outplay") return;
+    loadClip(out.walk, function () {
+      if (jny.state !== "outplay") return;
+      out.wEnd = Math.max(1, (vid5.duration || 34) - 0.04);
+      var go = function () {
+        if (jny.state !== "outplay") return;
+        vid5.style.opacity = 1; startOutScroll();
+        setTimeout(function () { if (jny.state === "outscroll") vid4.style.opacity = 0; }, 320);   // both show the same frame, so the swap cannot be seen
+      };
+      if (Math.abs(vid5.currentTime) > 0.01) { vid5.addEventListener("seeked", go, { once: true }); vid5.currentTime = 0; } else go();
     });
   }
   function outTick() {
@@ -1447,13 +1471,13 @@
     var dv = (osc.p - osc.shown) * 0.07; dv = Math.max(-OUT_STEP, Math.min(OUT_STEP, dv));
     osc.shown += dv;
     if (Math.abs(osc.p - osc.shown) < 0.0004) osc.shown = osc.p;
-    var t = OUT_T0 + (out.end - OUT_T0) * osc.shown;
-    if (!jny.seeking && Math.abs(vid4.currentTime - t) > 1 / 60) { jny.seeking = true; vid4.currentTime = t; }
+    var t = out.wEnd * osc.shown;
+    if (!jny.seeking && Math.abs(vid5.currentTime - t) > 1 / 60) { jny.seeking = true; vid5.currentTime = t; }
     stage.classList.toggle("s-outmoving", osc.p > 0.012);
     osc.raf = requestAnimationFrame(outTick);
   }
   function startOutScroll() {
-    osc.p = 0; osc.shown = 0; jny.busy = false; jny.state = "outscroll"; vid4.pause();
+    osc.p = 0; osc.shown = 0; jny.busy = false; jny.state = "outscroll"; vid5.pause();
     stage.classList.add("s-outscroll"); stage.classList.remove("s-outmoving");
     cancelAnimationFrame(osc.raf); osc.raf = requestAnimationFrame(outTick);
   }
@@ -1470,12 +1494,19 @@
     if (e.key === "ArrowDown") d = 0.012; else if (e.key === "PageDown" || e.key === " ") d = 0.05; else if (e.key === "ArrowUp") d = -0.012; else if (e.key === "PageUp") d = -0.05; else if (e.key === "End") d = 1; else if (e.key === "Home") d = -1;
     if (d) { e.preventDefault(); outNudge(d); }
   });
-  function outBack() {
+  function outBack() {   // fast reverse to the desk, across both clips, never longer than OUT_BACK_S
     if (!jny.active || (jny.state !== "outplay" && jny.state !== "outscroll")) return;
-    var t = vid4.currentTime, started = out.ready && vid4.style.opacity === "1";
+    var scrolling = jny.state === "outscroll", t5 = scrolling ? vid5.currentTime : 0;
+    var t4 = scrolling ? out.zEnd : vid4.currentTime, started = out.zoom.ready && vid4.style.opacity === "1";
     stopOutScroll(); jny.state = "outback"; ui(false, false); stage.style.cursor = "";
-    if (!started || t < 0.05) { jny.token++; vid4.style.opacity = 0; leave(); return; }
-    playTo(vid4, t, 0, null, function () { vid4.style.opacity = 0; leave(); }, Math.max(OUT_BACK, t / OUT_BACK_S));   // fast reverse all the way to the desk, never longer than OUT_BACK_S
+    if (!scrolling && (!started || t4 < 0.05)) { jny.token++; vid4.style.opacity = 0; leave(); return; }
+    var rate = Math.max(OUT_BACK, (t5 + t4) / OUT_BACK_S);
+    function finish() { vid4.style.opacity = 0; vid5.style.opacity = 0; leave(); }
+    function reverseZoom() { playTo(vid4, t4, 0, null, finish, rate); }
+    if (!scrolling) { reverseZoom(); return; }
+    playTo(vid5, t5, 0, null, function () {   // the walk is back at its first frame: hand over to the zoom clip at its last frame and keep going
+      vid4.style.opacity = 1; vid5.style.opacity = 0; reverseZoom();
+    }, rate);
   }
   if (frameEl) frameEl.addEventListener("click", goOut);
   function go(where) {
