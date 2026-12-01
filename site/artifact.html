@@ -1406,7 +1406,7 @@
   // in reverse, across both clips, in at most OUT_BACK_S seconds. Both clips load in the background as soon as the page is ready
   // (the small zoom clip first), so the click starts at once. The dissolve near the end of the walk (about 29 s in) is a placeholder
   // for the sauna-exit-to-pier clips that are still to come.
-  var OUT_RATE = 1.4, OUT_BACK = 7.0, OUT_BACK_S = 2.4, OUT_PX = 13000, OUT_STEP = 0.0024;   // OUT_PX: wheel distance for the whole walk; OUT_STEP: the most the walk may move per frame; OUT_BACK_S: the longest the fast reverse takes
+  var OUT_RATE = 4.2, OUT_BACK = 7.0, OUT_BACK_S = 2.4, OUT_PX = 13000, OUT_STEP = 0.0024;   // OUT_PX: wheel distance for the whole walk; OUT_STEP: the most the walk may move per frame; OUT_BACK_S: the longest the fast reverse takes
   var osc = { p: 0, shown: 0, raf: 0 };
   var vid5 = document.getElementById("vid5");
   var out = { zoom: { el: vid4, src: "assets/out-zoom.mp4", ready: false, loading: false, cbs: [] }, walk: { el: vid5, src: "assets/out-walk.mp4", ready: false, loading: false, cbs: [] }, timer: 0, zEnd: 6.95, wEnd: 34.2 };
@@ -1492,9 +1492,9 @@
     function finish() { vid4.style.opacity = 0; vid5.style.opacity = 0; leave(); }
     function reverseZoom() { playTo(vid4, t4, 0, null, finish, rate); }
     if (!scrolling) { reverseZoom(); return; }
-    playTo(vid5, t5, 0, null, function () {   // the walk is back at its first frame: hand over to the zoom clip at its last frame and keep going
-      vid4.style.opacity = 1; vid5.style.opacity = 0; reverseZoom();
-    }, rate);
+    function toZoom() { vid4.style.opacity = 1; vid5.style.opacity = 0; reverseZoom(); }   // the walk is at its first frame: hand over to the zoom clip at its last frame and keep going
+    if (t5 < 0.05) { jny.token++; toZoom(); return; }   // Back pressed the moment the walk began: nothing to reverse in it
+    playTo(vid5, t5, 0, null, toZoom, rate);
   }
   if (frameEl) frameEl.addEventListener("click", goOut);
   function go(where) {
