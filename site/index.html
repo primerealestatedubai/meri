@@ -1414,7 +1414,7 @@
   // and out again, towards the pier and the wide view; OUT_PX is the wheel distance for the whole walk. Back plays it in
   // reverse from wherever it is. The video loads in the background once the visitor is at the desk. The dissolve near the end
   // (about 34 s) is a placeholder for the sauna-exit-to-pier clips that are still to come.
-  var OUT_RATE = 1.4, OUT_BACK = 7.0, OUT_BACK_S = 2.4, OUT_T0 = 6.99, OUT_PX = 13000, OUT_STEP = 0.0024;   // OUT_PX: wheel distance for the whole walk; OUT_STEP: the most the walk may move per frame; OUT_BACK_S: the longest the fast reverse takes
+  var OUT_RATE = 1.4, OUT_BACK = 7.0, OUT_BACK_S = 2.4, OUT_T0 = 4.7, OUT_PX = 13000, OUT_STEP = 0.0024;   // OUT_PX: wheel distance for the whole walk; OUT_STEP: the most the walk may move per frame; OUT_BACK_S: the longest the fast reverse takes
   var osc = { p: 0, shown: 0, raf: 0 };
   var out = { ready: false, loading: false, cbs: [], end: 32.8, timer: 0 };
   vid4.addEventListener("seeked", function () { jny.seeking = false; });
