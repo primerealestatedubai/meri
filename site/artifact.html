@@ -677,10 +677,8 @@
   .hub-btn.for-fika .hl .gi { width: 38px; height: 38px; }
   .hub-btn .hl .gi { width: 30px; height: 30px; color: #ffe7a8; stroke-width: 1.4; filter: drop-shadow(0 0 6px rgba(255, 210, 120, .75)); transition: filter .4s, transform .4s; }
   .hub-btn:hover .hl .gi, .hub-btn:focus-visible .hl .gi { filter: drop-shadow(0 0 12px rgba(255, 224, 150, 1)); transform: scale(1.08); }
-  .hub-btn.gather { cursor: default; }
   #stage.jny.s-spa .hub-btn.spot.for-fika { opacity: 0 !important; pointer-events: none !important; }
   #stage.jny.s-fika .hub-btn.spot.for-fika { opacity: 1 !important; pointer-events: auto; }
-  #stage.jny.s-fika .hub-btn.spot.gather { pointer-events: none !important; }
   #fm { position: fixed; inset: 0; z-index: 31; display: none; place-items: center; padding: 12px; box-sizing: border-box; background: rgba(46, 24, 10, .4); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); opacity: 0; transition: opacity .35s; overflow: hidden; }
   #fm.show { display: grid; } #fm.vis { opacity: 1; }
   .fm-card { position: relative; flex: none; width: 1120px; box-sizing: border-box; border-radius: 34px; background: linear-gradient(180deg, #fbefe4, #f6e5d8); color: #2b1810; padding: 22px 36px 34px;
@@ -720,6 +718,40 @@
     .fm-item { border-radius: 18px; } .fm-item img { height: 120px; } .fm-grid.tea .fm-item img { height: 92px; }
     .fm-item h3 { font-size: 22px; } .fm-item .b { padding: 8px 14px 12px; } .fm-row, .fm-row .p { font-size: 14.5px; }
     .fm-grid.tea .fm-item h3 { font-size: 18px; } .fm-grid.tea .tg { font-size: 11px; letter-spacing: .2em; }
+  }
+
+  /* ============ Gatherings pop-up: same design as Classes & Rituals ============ */
+  #gm { position: fixed; inset: 0; z-index: 31; display: none; place-items: center; padding: 12px; box-sizing: border-box; background: rgba(46, 24, 10, .4); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); opacity: 0; transition: opacity .35s; overflow: hidden; }
+  #gm.show { display: grid; } #gm.vis { opacity: 1; }
+  .gm-card { position: relative; flex: none; width: 640px; box-sizing: border-box; border-radius: 30px; background: linear-gradient(180deg, #fbebdd, #f5e1d1); color: #2b1810; padding: 14px 14px 30px; overflow: hidden;
+    box-shadow: 0 40px 100px rgba(30, 12, 4, .5), inset 0 0 0 1px rgba(255, 255, 255, .45); transform: translateY(16px) scale(.98); transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+  #gm.vis .gm-card { transform: none; }
+  .gm-ph { position: relative; height: 210px; border-radius: 20px; overflow: hidden; }
+  .gm-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .gm-ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(40, 18, 8, 0) 45%, rgba(40, 18, 8, .5)); }
+  .gm-x { position: absolute; top: 20px; right: 22px; z-index: 2; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(251, 241, 228, .85); color: #2b1810; font: 300 30px/1 var(--text); cursor: pointer; padding: 0 0 3px; transition: background .25s; }
+  .gm-x:hover, .gm-x:focus-visible { background: #fff; outline: none; }
+  .gm-body { padding: 18px 24px 0; }
+  .gm-k { display: inline-flex; align-items: center; gap: 9px; font: 500 12.5px var(--text); letter-spacing: .26em; text-transform: uppercase; color: #7a1a14; }
+  .gm-k .gi { width: 20px; height: 20px; }
+  .gm-h { margin: 6px 0 0; font: 500 40px/1.05 var(--display); letter-spacing: .03em; text-transform: uppercase; }
+  .gm-lead { margin: 10px 0 0; font: 400 16px/1.5 var(--text); color: #3d2a20; }
+  .gm-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 4px; }
+  .gm-list li { display: grid; grid-template-columns: 34px 1fr; gap: 14px; padding: 10px 0; border-top: 1px solid rgba(80, 40, 20, .16); align-items: start; }
+  .gm-list li:first-child { border-top: 0; }
+  .gm-list .gi { width: 26px; height: 26px; color: #7a1a14; margin-top: 2px; }
+  .gm-list b { display: block; font: 500 21px/1.15 var(--display); }
+  .gm-list span { display: block; margin-top: 3px; font: 400 14.5px/1.4 var(--text); color: #3d2a20; }
+  .gm-cta { display: flex; align-items: center; justify-content: space-between; width: 100%; box-sizing: border-box; margin-top: 20px; padding: 16px 24px; border: 0; border-radius: 18px; cursor: pointer; background: linear-gradient(180deg, #92211b, #4d100c); color: #fff; font: 500 14px var(--text); letter-spacing: .24em; text-transform: uppercase; box-shadow: 0 8px 18px rgba(80, 16, 10, .35); transition: filter .25s, transform .25s; }
+  .gm-cta svg { width: 26px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .gm-cta:hover, .gm-cta:focus-visible { filter: brightness(1.1); transform: translateY(-1px); outline: none; }
+  .gm-note { min-height: 20px; margin: 10px 0 0; text-align: center; font: 400 13.5px var(--text); color: #7a1a14; }
+  @media (max-width: 760px) {
+    #gm .gm-card { width: min(350px, calc(100vw - 24px)); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; padding: 10px 10px 20px; border-radius: 24px; }
+    .gm-ph { height: 140px; border-radius: 16px; } .gm-x { top: 16px; right: 16px; width: 36px; height: 36px; }
+    .gm-body { padding: 14px 10px 0; } .gm-h { font-size: 30px; } .gm-lead { font-size: 14.5px; }
+    .gm-list li { grid-template-columns: 28px 1fr; gap: 10px; padding: 8px 0; } .gm-list b { font-size: 18px; } .gm-list span { font-size: 13px; }
+    .gm-cta { padding: 14px 18px; font-size: 12.5px; }
   }
   </style>
 
@@ -773,7 +805,7 @@
       <button class="hub-btn spot for-yoga" id="sp-yinfo" type="button" data-go="yinfo" aria-label="Mat Classes details" tabindex="-1"><span class="ring"></span><span class="ring r2"></span><span class="hl"><img src="assets/ic-stone.png" alt=""></span><span class="tip">Mat Classes</span></button>
       <button class="hub-btn spot for-pil" id="sp-pinfo" type="button" data-go="pinfo" aria-label="SculptFormer details" tabindex="-1"><span class="ring"></span><span class="ring r2"></span><span class="hl"><img src="assets/ic-stone.png" alt=""></span><span class="tip">SculptFormer</span></button>
       <button class="hub-btn spot for-spa for-fika" id="sp-fmenu" type="button" data-go="fmenu" aria-label="Fika Cafe menu" tabindex="-1"><span class="ring"></span><span class="ring r2"></span><span class="hl"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h11v4.2A4.8 4.8 0 0 1 11.2 19h-1.4A4.8 4.8 0 0 1 5 14.2z"/><path d="M16 11.2h1.4a2.4 2.4 0 0 1 0 4.8h-1.8"/><path d="M8 3.8c-.9 1.2.9 1.9 0 3.2M12 3.8c-.9 1.2.9 1.9 0 3.2"/><path d="M4 21h13"/></svg></span><span class="tip">Fika Caf&eacute;</span></button>
-      <div class="hub-btn spot for-spa for-fika gather" id="sp-gather" role="img" aria-label="Gatherings"><span class="ring"></span><span class="ring r2"></span><span class="hl"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.4 19.4c.4-3.2 2.7-5.2 5.6-5.2s5.2 2 5.6 5.2"/><circle cx="16.8" cy="9" r="2.4"/><path d="M15.8 14.2c2.6-.3 4.7 1.4 5 4.8"/></svg></span><span class="tip">Gatherings</span></div>
+      <button class="hub-btn spot for-spa for-fika gather" id="sp-gather" type="button" data-go="gather" aria-label="Gatherings: join our community" tabindex="-1"><span class="ring"></span><span class="ring r2"></span><span class="hl"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.4 19.4c.4-3.2 2.7-5.2 5.6-5.2s5.2 2 5.6 5.2"/><circle cx="16.8" cy="9" r="2.4"/><path d="M15.8 14.2c2.6-.3 4.7 1.4 5 4.8"/></svg></span><span class="tip">Gatherings</span></button>
     <div id="svc" role="dialog" aria-modal="true" aria-label="Service details" aria-hidden="true">
       <div class="svc-card">
         <button class="svc-x" type="button" aria-label="Close">&times;</button>
@@ -801,6 +833,26 @@
         <h2 class="fm-h">Fika Menu</h2>
         <div class="fm-tabs" role="tablist" data-t="menu"><i class="fm-ind"></i><button type="button" role="tab" class="on" data-t="menu" aria-selected="true">Fika Menu</button><button type="button" role="tab" data-t="tea" aria-selected="false">Tea Bar</button></div>
         <div class="fm-body"><div class="fm-sub" id="fm-sub"></div><div class="fm-grid menu" id="fm-grid"></div></div>
+      </div>
+    </div>
+
+    <div id="gm" role="dialog" aria-modal="true" aria-label="Gatherings" aria-hidden="true">
+      <div class="gm-card">
+        <div class="gm-ph"><img src="assets/gather.webp" alt=""></div>
+        <button class="gm-x" type="button" aria-label="Close">&times;</button>
+        <div class="gm-body">
+          <div class="gm-k"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.4 19.4c.4-3.2 2.7-5.2 5.6-5.2s5.2 2 5.6 5.2"/><circle cx="16.8" cy="9" r="2.4"/><path d="M15.8 14.2c2.6-.3 4.7 1.4 5 4.8"/></svg>Community</div>
+          <h2 class="gm-h">Gatherings</h2>
+          <p class="gm-lead">A community for people who move, recover and connect. Come for a class, stay for the company.</p>
+          <ul class="gm-list">
+            <li><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-6 6-6 9 0s6 6 9 0"/></svg><div><b>Weekly community sessions</b><span>Open movement and breathwork, every week, for every level.</span></div></li>
+            <li><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.8" y="5.2" width="16.4" height="15" rx="2.3"/><path d="M3.8 10h16.4M8.3 3.2v3.6M15.7 3.2v3.6"/></svg><div><b>Workshops and talks</b><span>Wellness experts and members sharing what they know.</span></div></li>
+            <li><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h11v4.2A4.8 4.8 0 0 1 11.2 19h-1.4A4.8 4.8 0 0 1 5 14.2z"/><path d="M16 11.2h1.4a2.4 2.4 0 0 1 0 4.8h-1.8"/><path d="M8 3.8c-.9 1.2.9 1.9 0 3.2M12 3.8c-.9 1.2.9 1.9 0 3.2"/></svg><div><b>Fika evenings</b><span>Slow evenings over tea, matcha and good company.</span></div></li>
+            <li><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg><div><b>Members’ meet-ups</b><span>Early invites to new classes, rituals and studio events.</span></div></li>
+          </ul>
+          <button class="gm-cta" id="gm-join" type="button"><span>Join our community</span><svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8h23M18.5 2 25 8l-6.5 6"/></svg></button>
+          <p class="gm-note" id="gm-note" aria-live="polite"></p>
+        </div>
       </div>
     </div>
 
@@ -1259,7 +1311,7 @@
     stage.classList.toggle("s-spa", room === "spa"); stage.classList.toggle("s-yoin", room === "yoin"); stage.classList.toggle("s-hall", room === "hall");
     stage.classList.toggle("s-yoga", room === "yoga"); stage.classList.toggle("s-pil", room === "pil"); stage.classList.toggle("s-fika", room === "fika");
     jnui.classList.toggle("mv", room === "spa"); jnui.classList.toggle("rv", room === "yoin");
-    var on = { plunge: room === "spa", sauna: room === "spa", yoga: room === "yoin", pilates: room === "yoin", recov: room === "yoin", fmenu: room === "fika", gather: false, yinfo: false, pinfo: false };
+    var on = { plunge: room === "spa", sauna: room === "spa", yoga: room === "yoin", pilates: room === "yoin", recov: room === "yoin", fmenu: room === "fika", gather: room === "fika", yinfo: false, pinfo: false };
     Object.keys(SPOTS).forEach(function (k) { SPOTS[k].tabIndex = on[k] ? 0 : -1; });
   }
   // Service pop-up: photos on the left, benefits and a booking button on the right. Placeholder copy and photos;
@@ -1506,6 +1558,7 @@
       return;
     }
     if (where === "fmenu" && jny.state === "fika") { if (window.meriFika) window.meriFika(); return; }
+    if (where === "gather" && jny.state === "fika") { if (window.meriGather) window.meriGather(); return; }
     if (where === "heat" && jny.state === "hub") {
       enter(); ui(false, false); vid2.style.opacity = 0;
       // one continuous run from the desk through the hallway into the sauna and cold plunge room, no stop; the speed eases from the corridor speed to the room speed around the lockers
@@ -1560,7 +1613,7 @@
   function atDesk() { return !jny.active && memState === "idle" && !galOpen && !auto.raf && (window.scrollY || 0) >= maxScroll() - 3; }
   function overlayOpen(t) {
     if (t && t.closest && t.closest('dialog, [role="dialog"]')) return true;
-    return !!document.querySelector('dialog[open], #cr[aria-hidden="false"], #sm[aria-hidden="false"], #svc[aria-hidden="false"], #fm[aria-hidden="false"], #mem[aria-hidden="false"]');
+    return !!document.querySelector('dialog[open], #cr[aria-hidden="false"], #sm[aria-hidden="false"], #svc[aria-hidden="false"], #fm[aria-hidden="false"], #gm[aria-hidden="false"], #mem[aria-hidden="false"]');
   }
   function nudgeScroll(dy) {
     var max = maxScroll(), y = window.scrollY || 0;
@@ -1927,6 +1980,44 @@
     if (e.key !== "Tab") e.stopPropagation();
   }, true);
   ["wheel", "touchmove"].forEach(function (t) { fm.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
+
+
+  // ---- Gatherings pop-up: opens from the people icon in the Fika Cafe view. COMMUNITY_URL is where "Join our community" goes
+  // (a WhatsApp group link or similar); leave it empty until it is decided and the button shows a short note instead.
+  var COMMUNITY_URL = "";
+  var gm = document.getElementById("gm"), gmOpen = false, gmNoteT = 0;
+  function fitGm() {
+    var card = gm.querySelector(".gm-card"); card.style.zoom = 1;
+    if (window.innerWidth < 760) return;
+    var w = card.offsetWidth, h = card.offsetHeight;
+    var s = Math.min(1, (window.innerWidth - 24) / w, (window.innerHeight - 24) / h);
+    card.style.zoom = Math.max(0.45, s).toFixed(3);
+  }
+  window.addEventListener("resize", function () { if (gmOpen) fitGm(); });
+  function openGm() {
+    if (gmOpen) return; gmOpen = true; document.getElementById("gm-note").textContent = "";
+    gm.classList.add("show"); gm.setAttribute("aria-hidden", "false"); fitGm();
+    requestAnimationFrame(function () { requestAnimationFrame(function () { gm.classList.add("vis"); }); });
+    document.getElementById("gm-join").focus({ preventScroll: true });
+  }
+  function closeGm() {
+    if (!gmOpen) return; gmOpen = false; gm.classList.remove("vis"); gm.setAttribute("aria-hidden", "true");
+    setTimeout(function () { if (!gmOpen) gm.classList.remove("show"); }, 380);
+  }
+  window.meriGather = openGm;
+  gm.querySelector(".gm-x").addEventListener("click", closeGm);
+  gm.addEventListener("click", function (e) { if (e.target === gm) closeGm(); });
+  document.getElementById("gm-join").addEventListener("click", function () {
+    if (COMMUNITY_URL) { window.open(COMMUNITY_URL, "_blank", "noopener"); return; }
+    var n = document.getElementById("gm-note"); n.textContent = "The community link is coming soon.";
+    clearTimeout(gmNoteT); gmNoteT = setTimeout(function () { n.textContent = ""; }, 3000);
+  });
+  window.addEventListener("keydown", function (e) {
+    if (!gmOpen) return;
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeGm(); return; }
+    if (e.key !== "Tab") e.stopPropagation();
+  }, true);
+  ["wheel", "touchmove"].forEach(function (t) { gm.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
 
   // every Book now in the boxes
   document.addEventListener("click", function (e) {
