@@ -1666,19 +1666,21 @@
   var OUT_RATE = 4.2, OUT_BACK = 7.0, OUT_BACK_S = 2.4, OUT_PX = 13000, OUT_STEP = 0.0024;   // OUT_PX: wheel distance for the whole walk; OUT_STEP: the most the walk may move per frame; OUT_BACK_S: the longest the fast reverse takes
   var osc = { p: 0, shown: 0, raf: 0 };
   var vid5 = document.getElementById("vid5");
-  var out = { zoom: { el: vid4, src: "assets/out-zoom.mp4", ready: false, loading: false, cbs: [] }, walk: { el: vid5, src: "assets/out-walk.mp4", ready: false, loading: false, cbs: [] }, timer: 0, zEnd: 6.95, wEnd: 34.2 };
+  var out = { zoom: { el: vid4, src: "assets/out-zoom.mp4", ready: false, loading: false, cbs: [], fails: [] }, walk: { el: vid5, src: "assets/out-walk.mp4", ready: false, loading: false, cbs: [], fails: [] }, timer: 0, zEnd: 6.95, wEnd: 34.2 };
   vid4.addEventListener("seeked", function () { jny.seeking = false; });
   vid5.addEventListener("seeked", function () { jny.seeking = false; });
-  function loadClip(c, cb) {
+  function loadClip(c, cb, fail) {   // fail runs if the clip cannot be loaded at all (missing file, no network)
     if (c.ready) { if (cb) cb(); return; }
     if (cb) c.cbs.push(cb);
+    if (fail) c.fails.push(fail);
     if (c.loading) return;
     c.loading = true;
-    function ok() { if (c.ready) return; c.ready = true; c.cbs.splice(0).forEach(function (f) { f(); }); }
-    function direct() { c.el.addEventListener("loadeddata", ok, { once: true }); c.el.preload = "auto"; c.el.src = c.src; c.el.load(); }
+    function ok() { if (c.ready) return; c.ready = true; c.fails.length = 0; c.cbs.splice(0).forEach(function (f) { f(); }); }
+    function bad() { c.loading = false; c.cbs.length = 0; c.fails.splice(0).forEach(function (f) { f(); }); }
+    function direct() { c.el.addEventListener("loadeddata", ok, { once: true }); c.el.addEventListener("error", bad, { once: true }); c.el.preload = "auto"; c.el.src = c.src; c.el.load(); }
     if (!window.fetch || !window.URL || !URL.createObjectURL) { direct(); return; }
     fetch(c.src).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
-      c.el.addEventListener("loadeddata", ok, { once: true }); c.el.preload = "auto"; c.el.src = URL.createObjectURL(b); c.el.load();
+      c.el.addEventListener("loadeddata", ok, { once: true }); c.el.addEventListener("error", bad, { once: true }); c.el.preload = "auto"; c.el.src = URL.createObjectURL(b); c.el.load();
     }).catch(direct);
   }
   function warmOut() {   // the small zoom clip first, then the walk
@@ -1689,18 +1691,26 @@
     if (jny.state !== "hub" || jny.busy || memState !== "idle") return;
     enter(); ui(false, true, "Back to reception");   // the Back button is there from the first second
     jny.busy = true; jny.state = "outplay"; stage.style.cursor = out.zoom.ready ? "" : "progress";
+    var wait = 0;
+    function giveUp(msg) {   // the clip is missing or too slow: say so and go back to the desk
+      clearTimeout(wait); stage.style.cursor = ""; if (jny.state !== "outplay") return;
+      toast(msg); jny.token++; vid4.style.opacity = 0; leave();
+    }
+    if (!out.zoom.ready) { toastEl.textContent = "Loading the walk\u2026"; toastEl.classList.add("on"); clearTimeout(toastT); wait = setTimeout(function () { if (!out.zoom.ready) giveUp("The walk is taking too long to load. Please try again."); }, 45000); }
     loadClip(out.zoom, function () {
-      stage.style.cursor = "";
+      clearTimeout(wait); stage.style.cursor = ""; toastEl.classList.remove("on");
       if (jny.state !== "outplay") return;   // the visitor already went back
       out.zEnd = Math.max(1, (vid4.duration || 7) - 0.04);
       jny.busy = false;
       playTo(vid4, 0, out.zEnd, function () { vid4.style.opacity = 1; }, handOff, OUT_RATE);
       loadClip(out.walk, null);   // the rest of the walk keeps loading while the zoom plays
-    });
+    }, function () { giveUp("The walk is not available right now."); });
   }
   function handOff() {   // the zoom clip has arrived in the forest: the walk clip starts on the very next frame
     if (jny.state !== "outplay") return;
+    if (!out.walk.ready) { toastEl.textContent = "Loading the walk\u2026"; toastEl.classList.add("on"); clearTimeout(toastT); }
     loadClip(out.walk, function () {
+      toastEl.classList.remove("on");
       if (jny.state !== "outplay") return;
       out.wEnd = Math.max(1, (vid5.duration || 34) - 0.04);
       var go = function () {
@@ -1709,7 +1719,7 @@
         setTimeout(function () { if (jny.state === "outscroll") vid4.style.opacity = 0; }, 320);   // both show the same frame, so the swap cannot be seen
       };
       if (Math.abs(vid5.currentTime) > 0.01) { vid5.addEventListener("seeked", go, { once: true }); vid5.currentTime = 0; } else go();
-    });
+    }, function () { if (jny.state !== "outplay") return; toast("The walk is not available right now."); outBack(); });
   }
   function outTick() {
     if (jny.state !== "outscroll") { osc.raf = 0; return; }
