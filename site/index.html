@@ -760,33 +760,33 @@
   }
 
   /* ===== static footer: address, phone, email and social icons; it stays on screen through every scene ===== */
-  :root { --foot: 76px; }
+  :root { --foot: 40px; }
   #foot { position: absolute; z-index: 13; left: 0; right: 0; bottom: 0; height: calc(var(--foot) + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(20px, 5.4vw, 104px) env(safe-area-inset-bottom, 0px);
-    background: linear-gradient(180deg, #5f1c15, #4b130e); border-top: 1px solid rgba(255, 226, 160, .2); color: #f7ead7; font: 400 15.5px/1.2 var(--text); letter-spacing: .01em; box-shadow: 0 -10px 30px rgba(20, 8, 4, .28); }
-  #foot .ft-i { display: inline-flex; align-items: center; gap: 13px; color: inherit; text-decoration: none; white-space: nowrap; transition: color .25s; }
+    background: linear-gradient(180deg, #5f1c15, #4b130e); border-top: 1px solid rgba(255, 226, 160, .2); color: #f7ead7; font: 400 14px/1.2 var(--text); letter-spacing: .01em; box-shadow: 0 -8px 22px rgba(20, 8, 4, .24); }
+  #foot .ft-i { display: inline-flex; align-items: center; gap: 9px; color: inherit; text-decoration: none; white-space: nowrap; transition: color .25s; }
   #foot a.ft-i:hover, #foot a.ft-i:focus-visible { color: #ffe2a0; outline: none; }
-  #foot svg { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  #foot .ft-sep { flex: none; width: 1px; height: 30px; background: rgba(247, 234, 215, .72); }
+  #foot svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  #foot .ft-sep { flex: none; width: 1px; height: 20px; background: rgba(247, 234, 215, .72); }
   #foot .ft-ct { display: contents; }
-  #foot .ft-soc { display: flex; align-items: center; gap: clamp(16px, 1.8vw, 30px); }
-  #foot .ft-soc a { display: inline-grid; place-items: center; width: 34px; height: 34px; color: #f7ead7; transition: color .25s, transform .25s; }
-  #foot .ft-soc a:hover, #foot .ft-soc a:focus-visible { color: #ffe2a0; transform: translateY(-2px); outline: none; }
-  #foot .ft-soc svg { width: 29px; height: 29px; }
-  @media (max-width: 1180px) { #foot { font-size: 14px; } #foot .ft-i { gap: 9px; } #foot svg { width: 21px; height: 21px; } #foot .ft-soc svg { width: 22px; height: 22px; } }
-  @media (max-width: 920px) { #foot { font-size: 12.5px; } #foot .ft-i { gap: 7px; } #foot svg { width: 18px; height: 18px; } #foot .ft-soc svg { width: 19px; height: 19px; } #foot .ft-soc a { width: 24px; height: 24px; } #foot .ft-sep { height: 24px; } }
+  #foot .ft-soc { display: flex; align-items: center; gap: clamp(12px, 1.4vw, 22px); }
+  #foot .ft-soc a { display: inline-grid; place-items: center; width: 26px; height: 26px; color: #f7ead7; transition: color .25s, transform .25s; }
+  #foot .ft-soc a:hover, #foot .ft-soc a:focus-visible { color: #ffe2a0; transform: translateY(-1px); outline: none; }
+  #foot .ft-soc svg { width: 21px; height: 21px; }
+  @media (max-width: 1180px) { #foot { font-size: 13px; } #foot .ft-i { gap: 7px; } #foot svg { width: 16px; height: 16px; } #foot .ft-soc svg { width: 19px; height: 19px; } }
+  @media (max-width: 920px) { #foot { font-size: 11.8px; } #foot .ft-i { gap: 6px; } #foot svg { width: 15px; height: 15px; } #foot .ft-soc svg { width: 17px; height: 17px; } #foot .ft-soc a { width: 22px; height: 22px; } #foot .ft-sep { height: 18px; } }
   @media (max-width: 760px) {
-    :root { --foot: 68px; }
-    #foot { display: grid; grid-template-columns: 1fr auto; grid-template-rows: 1fr 1fr; align-items: center; column-gap: 12px; padding: 4px 14px calc(4px + env(safe-area-inset-bottom, 0px)); font-size: 11.5px; }
+    :root { --foot: 44px; }
+    #foot { display: grid; grid-template-columns: 1fr auto; grid-template-rows: 1fr 1fr; align-items: center; column-gap: 10px; padding: 3px 12px calc(3px + env(safe-area-inset-bottom, 0px)); font-size: 10.6px; line-height: 1.1; }
     #foot .ft-sep { display: none; }
-    #foot .ft-addr { grid-column: 1; grid-row: 1; gap: 7px; white-space: normal; }
-    #foot .ft-ct { display: flex; grid-column: 1; grid-row: 2; align-items: center; gap: 14px; }
-    #foot .ft-i { gap: 6px; }
-    #foot svg { width: 15px; height: 15px; }
-    #foot .ft-soc { grid-column: 2; grid-row: 1 / span 2; display: grid; grid-template-columns: repeat(2, 26px); gap: 6px 8px; }
-    #foot .ft-soc a { width: 26px; height: 26px; }
-    #foot .ft-soc svg { width: 19px; height: 19px; }
+    #foot .ft-addr { grid-column: 1; grid-row: 1; gap: 6px; white-space: nowrap; }
+    #foot .ft-ct { display: flex; grid-column: 1; grid-row: 2; align-items: center; gap: 12px; }
+    #foot .ft-i { gap: 5px; }
+    #foot svg { width: 12px; height: 12px; }
+    #foot .ft-soc { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 8px; }
+    #foot .ft-soc a { width: 22px; height: 22px; }
+    #foot .ft-soc svg { width: 17px; height: 17px; }
   }
-  @media (max-width: 380px) { #foot { font-size: 10.6px; } #foot .ft-ct { gap: 10px; } }
+  @media (max-width: 380px) { #foot { font-size: 9.8px; } #foot .ft-ct { gap: 8px; } #foot .ft-soc { gap: 5px; } #foot .ft-soc a { width: 20px; height: 20px; } }
   </style>
 </head>
 <body>
