@@ -1157,6 +1157,21 @@
   function size() { vh = window.innerHeight; track.style.height = ((total / 100) * vh + vh) + "px"; }
   size();
   window.addEventListener("resize", size);
+  // the tagline under "Discover MERI" is sized so both lines have the same width (spacing between letters stays as it was)
+  function textBox(el) { var r = document.createRange(); r.selectNodeContents(el); var q = r.getClientRects(); if (!q.length) return null; var l = 1e9, rt = -1e9; for (var i = 0; i < q.length; i++) { l = Math.min(l, q[i].left); rt = Math.max(rt, q[i].right); } return { w: rt - l, lines: q.length }; }
+  function fitPd() {
+    pd.style.fontSize = ""; pd.style.letterSpacing = "";
+    if (!pd.classList.contains("caps") || !pd.textContent) return;
+    var cs = getComputedStyle(pd), L = parseFloat(cs.letterSpacing) || 0, lsT = parseFloat(getComputedStyle(pt).letterSpacing) || 0;
+    var tb = textBox(pt); if (!tb || tb.lines !== 1 || tb.w < 50) return;
+    var n = pd.textContent.length;
+    pd.style.letterSpacing = "0px"; pd.style.fontSize = "100px";
+    var gb = textBox(pd); if (!gb) { pd.style.fontSize = ""; pd.style.letterSpacing = ""; return; }
+    var size = ((tb.w - lsT) - (n - 1) * L) / (gb.w / 100);
+    if (!(size > 8 && size < 80)) { pd.style.fontSize = ""; pd.style.letterSpacing = ""; return; }
+    pd.style.fontSize = size.toFixed(2) + "px"; pd.style.letterSpacing = L.toFixed(2) + "px";
+  }
+  window.addEventListener("resize", fitPd); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitPd);
 
   function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
   function ease(t) { return t * t * (3 - 2 * t); }
@@ -1189,7 +1204,7 @@
   function setCopy(key) {
     if (key === shownCopy) return;
     shownCopy = key;
-    var c = COPY[key]; pk.textContent = c.k; pt.textContent = c.t; pd.textContent = c.d; pd.classList.toggle("caps", key === "desk"); pt.classList.toggle("sectra", key === "desk");
+    var c = COPY[key]; pk.textContent = c.k; pt.textContent = c.t; pd.textContent = c.d; pd.classList.toggle("caps", key === "desk"); pt.classList.toggle("sectra", key === "desk"); fitPd();
     pc.textContent = c.cta || ""; pc.style.display = c.cta ? "block" : "none";
   }
 
