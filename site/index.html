@@ -906,7 +906,7 @@
   "use strict";
 
   // Video time (seconds) at each stop. The tour is the first four shots chained (24 fps).
-  var T = { start: 0, stairs: 3.0, desk: 185 / 24, hall: 298 / 24, spa: 418 / 24 };
+  var T = { start: 0, stairs: 70 / 24, desk: 156 / 24, hall: 269 / 24, spa: 389 / 24 };
   // Second video, three stretches, 24 fps: front desk to the yoga entrance (0 to yogaIn), through the
   // glass door into the yoga room (to yoga), then the mirror door into the Pilates room (pil0 to pil1).
   // The Pilates stretch starts on the same yoga-entrance view that the yoga stretch passes through,
@@ -1229,7 +1229,7 @@
   var SPOTPT = { plunge: { x: 1620, y: 790 }, sauna: { x: 910, y: 500 }, yoga: { x: 1339, y: 540 }, pilates: { x: 330, y: 600 }, recov: { x: 1722, y: 540 }, fmenu: { x: 1472, y: 722 }, gather: { x: 256, y: 342 }, yinfo: null, pinfo: null };   // icon places on the room frames (1920x1080)
   var SPOTS = { plunge: document.getElementById("sp-water"), sauna: document.getElementById("sp-fire"), yoga: document.getElementById("sp-yoga"), pilates: document.getElementById("sp-sculpt"), recov: document.getElementById("sp-recov"), fmenu: document.getElementById("sp-fmenu"), gather: document.getElementById("sp-gather"), yinfo: document.getElementById("sp-yinfo"), pinfo: document.getElementById("sp-pinfo") };
   function heatRate(t) { var a = T.hall - 0.6, b = T.hall + 0.3; if (t <= a) return HEATRATE; if (t >= b) return SPARATE; return HEATRATE + (SPARATE - HEATRATE) * ((t - a) / (b - a)); }
-  var FRAMEPT = { x: 1486, y: 376 }, FRAMESZ = { w: 130, h: 188 };   // the framed birch photograph on the desk wall, on the 1920x1080 desk frame
+  var FRAMEPT = { x: 1581, y: 424 }, FRAMESZ = { w: 130, h: 172 };   // the framed birch photograph on the desk wall, on the 1920x1080 desk frame
   var frameEl = document.getElementById("hb-frame");
   var jny = { active: false, state: "hub", busy: false, token: 0, seeking: false };
   function updateHub(o) {
