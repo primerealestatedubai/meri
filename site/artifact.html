@@ -848,6 +848,11 @@
     .ev-x, .ab-x { top: 14px; right: 14px; width: 36px; height: 36px; }
   }
 
+  /* the front desk buttons and the two top buttons have no icons; the room buttons and Classic view keep theirs */
+  #stage #bar a svg.gi, #stage #hb-stone .lab .lt .gi, #stage #hb-map .lab .lt .gi, #stage #hb-fika .lab .lt .gi, #stage #hb-heat .lab .lt .gi, #stage #hb-events .lab .lt .gi, #stage #hb-about .lab .lt .gi, #stage #mem-btn .lab .lt .gi { display: none; }
+  #stage #hb-stone .lab .lt, #stage #hb-map .lab .lt, #stage #hb-fika .lab .lt, #stage #hb-heat .lab .lt, #stage #hb-events .lab .lt, #stage #hb-about .lab .lt, #stage #mem-btn .lab .lt { padding: 10px 26px; justify-content: center; }
+  #stage #bar a { padding-left: 24px; padding-right: 24px; justify-content: center; }
+  @media (max-width: 760px) { #stage #hb-stone .lab .lt, #stage #hb-map .lab .lt, #stage #hb-fika .lab .lt, #stage #hb-heat .lab .lt, #stage #hb-events .lab .lt, #stage #hb-about .lab .lt, #stage #mem-btn .lab .lt { padding: 8px 16px; } #stage #bar a { padding-left: 13px; padding-right: 13px; } }
   /* ===== static footer: a glass capsule at the bottom of the screen with the address, phone, email and social icons; it stays through every scene ===== */
   :root { --foot: 66px; }
   #pt.sectra { font-family: var(--sectra); }
@@ -1410,8 +1415,8 @@
   Array.prototype.forEach.call(document.querySelectorAll("#foot a[data-soon]"), function (a) { a.addEventListener("click", function (e) { e.preventDefault(); }); });   // the social links are set later
   var hubEls = { stone: document.getElementById("hb-stone"), map: document.getElementById("hb-map"), fika: document.getElementById("hb-fika"), heat: document.getElementById("hb-heat"), events: document.getElementById("hb-events"), about: document.getElementById("hb-about") };
   var jnui = document.getElementById("jnui"), jnBack = document.getElementById("jn-back");
-  var HUBPT = { stone: { x: 197, y: 257 }, map: { x: 200, y: 325 }, fika: { x: 198, y: 393 }, heat: { x: 892, y: 288 }, events: { x: 694, y: 500 }, about: { x: 1592, y: 296 } };
-  var MEMPT = { x: 400, y: 547 };   // the Memberships pill over the desk   // where each icon sits on the 1920x1080 desk frame
+  var HUBPT = { stone: { x: 197, y: 257 }, map: { x: 200, y: 325 }, fika: { x: 198, y: 393 }, heat: { x: 892, y: 288 }, events: { x: 694, y: 540 }, about: { x: 1592, y: 296 } };
+  var MEMPT = { x: 400, y: 540 };   // the Memberships pill over the desk   // where each icon sits on the 1920x1080 desk frame
   var JRATE = 3.9;                                                       // playback speed of every journey, three times the first version
   var HEATRATE = JRATE;
   var MOVERATE = 2.5;   // front desk to the Move area entrance: a 3 second pan, played a little faster
