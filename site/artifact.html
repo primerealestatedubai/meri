@@ -1413,7 +1413,13 @@
   var HEATRATE = JRATE;
   var MOVERATE = 2.5;   // front desk to the Move area entrance: a 3 second pan, played a little faster
   var FIKARATE = 2.0, FIKABACK = 2.4;   // the Fika Cafe pan, going and coming back
-  function fikaRate(t) { var a = T2.yogaIn - 0.3, b = T2.yogaIn + 0.3; if (t <= a) return MOVERATE; if (t >= b) return FIKARATE; return MOVERATE + (FIKARATE - MOVERATE) * ((t - a) / (b - a)); }
+  // How much the picture moves from one frame to the next in the desk, Move area and Fika pans (frames 0 to 169, in pixels at 480 wide).
+  // The pan to the Move area slows to a stop and the pan to the cafe starts from a stop, so between the two the picture almost stands still;
+  // the Connect journey plays that stretch faster, so the movement to the cafe keeps one even speed. Outside the stretch the speed is untouched.
+  var FIKA_M = [0.1, 0.2, 0.4, 0.5, 0.7, 0.9, 1.1, 1.4, 1.8, 2.0, 2.4, 2.6, 3.0, 3.4, 3.6, 3.9, 4.4, 4.5, 4.9, 5.2, 5.5, 6.0, 6.4, 6.5, 7.1, 7.6, 7.9, 8.4, 8.6, 10.0, 11.0, 11.5, 12.1, 13.2, 13.8, 14.5, 14.2, 14.4, 14.6, 14.7, 14.2, 13.9, 13.3, 12.7, 11.9, 11.4, 10.6, 10.1, 9.6, 9.2, 8.9, 8.5, 8.1, 7.9, 7.4, 7.1, 6.9, 6.4, 5.9, 5.8, 5.3, 4.9, 4.5, 4.1, 3.8, 3.6, 2.9, 2.6, 2.4, 2.1, 1.6, 1.2, 0.9, 0.6, 0.4, 0.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1, 0.1, 0.2, 0.3, 0.4, 0.6, 0.7, 0.9, 1.0, 1.2, 1.4, 1.6, 1.9, 2.1, 2.4, 2.8, 3.1, 3.4, 3.8, 4.2, 4.6, 5.1, 5.4, 5.9, 6.3, 6.7, 7.2, 7.6, 8.1, 8.6, 9.1, 9.6, 10.1, 10.5, 11.1, 11.6, 12.1, 12.6, 13.0, 13.4, 13.9, 14.1, 14.4, 14.5, 14.4, 14.4, 14.1, 13.9, 13.4, 13.0, 12.7, 12.4, 12.1, 11.8, 11.4, 11.0, 10.6, 10.1, 9.6, 9.1, 8.7, 8.2, 7.7, 7.3, 6.8, 6.4, 5.9, 5.4, 5.1, 4.7, 4.4, 4.0, 3.7, 3.4, 3.1, 2.8, 2.6, 2.3, 2.1, 1.8, 1.6, 1.4, 1.3, 1.1, 0.9, 0.7, 0.6, 0.4, 0.3];
+  function fikaBoost(t) { var i = t * 24; if (i < 40 || i > 125) return 1; var a = Math.floor(i), fr = i - a, m = FIKA_M[a] * (1 - fr) + FIKA_M[Math.min(a + 1, FIKA_M.length - 1)] * fr; return Math.min(5, Math.max(1, 11 / Math.max(m, 0.5))); }
+  function fikaRate(t) { return MOVERATE * fikaBoost(t); }
+  function fikaBackRate(t) { return FIKABACK * fikaBoost(t); }
   var SPARATE = 3.0;   // lockers to the sauna and cold plunge room: slower than the other moves
   var SPOTPT = { plunge: { x: 1620, y: 790 }, sauna: { x: 910, y: 500 }, yoga: { x: 1339, y: 540 }, pilates: { x: 330, y: 600 }, recov: { x: 1722, y: 540 }, fmenu: { x: 1472, y: 722 }, gather: { x: 256, y: 342 }, yinfo: null, pinfo: null };   // icon places on the room frames (1920x1080)
   var SPOTS = { plunge: document.getElementById("sp-water"), sauna: document.getElementById("sp-fire"), yoga: document.getElementById("sp-yoga"), pilates: document.getElementById("sp-sculpt"), recov: document.getElementById("sp-recov"), fmenu: document.getElementById("sp-fmenu"), gather: document.getElementById("sp-gather"), yinfo: document.getElementById("sp-yinfo"), pinfo: document.getElementById("sp-pinfo") };
@@ -1477,12 +1483,21 @@
         })();
       } else {
         el.pause();
-        var dur = (from - to) / rate * 1000, t0 = 0;
+        var dur = (from - to) / rate * 1000, t0 = 0, tt = from, last = 0;
         (function step(now) {
           if (tok !== jny.token) return;
           if (!t0) t0 = now;
-          var p = clamp((now - t0) / dur, 0, 1);
-          if (!jny.seeking) { jny.seeking = true; el.currentTime = from - (from - to) * p; }
+          var p;
+          if (ramp) {   // a speed curve: the time moves back at ramp(t) times real time
+            if (!last) last = now;
+            tt -= ramp(tt) * Math.min((now - last) / 1000, 0.05); last = now;
+            if (tt < to) tt = to;
+            p = tt <= to ? 1 : 0;
+            if (!jny.seeking) { jny.seeking = true; el.currentTime = tt; }
+          } else {
+            p = clamp((now - t0) / dur, 0, 1);
+            if (!jny.seeking) { jny.seeking = true; el.currentTime = from - (from - to) * p; }
+          }
           if (p < 1) requestAnimationFrame(step); else { el.currentTime = to; setTimeout(finish, 160); }
         })(performance.now());
       }
@@ -1806,7 +1821,7 @@
     else if (s === "spa") { setSpots(null); ui(false, false); playTo(vid, T.spa, T.desk, null, function () { leave(); if (typeof after === "function") setTimeout(after, 80); }, HEATRATE); }
     else if (s === "yoin") { setSpots(null); ui(false, false); playTo(vid2, T2.yogaIn, 0, null, function () { vid2.style.opacity = 0; leave(); if (typeof after === "function") setTimeout(after, 80); }, MOVERATE); }
     else if (s === "yoga") { setSpots(null); ui(false, false); playTo(vid2, T2.yoga, T2.yoga0, null, function () { vid2.currentTime = T2.yogaIn; jny.state = "yoin"; setSpots("yoin"); ui(false, true, "Back to reception"); }); }
-    else if (s === "fika") { setSpots(null); ui(false, false); playTo(vid2, T2.fika1, 0, null, function () { vid2.style.opacity = 0; leave(); if (typeof after === "function") setTimeout(after, 80); }, FIKABACK); }
+    else if (s === "fika") { setSpots(null); ui(false, false); playTo(vid2, T2.fika1, 0, null, function () { vid2.style.opacity = 0; leave(); if (typeof after === "function") setTimeout(after, 80); }, FIKABACK, fikaBackRate); }
     else if (s === "pilates") { setSpots(null); ui(false, false); playTo(vid2, T2.pil1, T2.pil0, null, function () { vid2.currentTime = T2.yogaIn; jny.state = "yoin"; setSpots("yoin"); ui(false, true, "Back to reception"); }); }
   }
   jnBack.addEventListener("click", function () { if (jny.state === "outplay" || jny.state === "outscroll") outBack(); else back(); });
