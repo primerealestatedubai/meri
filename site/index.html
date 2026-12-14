@@ -48,7 +48,7 @@
   .logo { margin: 0; line-height: 0; }
   .logo img { width: clamp(190px, 34vw, 440px); height: auto; display: block; margin: 0 auto; filter: drop-shadow(0 4px 40px rgba(20,12,7,0.4)); }
   .tagline { margin: 30px 0 0; font-family: var(--text); font-weight: 300; font-size: clamp(15px, 2vw, 22px); letter-spacing: 0.06em; color: var(--paper); text-shadow: 0 2px 24px rgba(20,12,7,0.55); }
-  .cue { position: absolute; left: 50%; bottom: calc(34px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
+  .cue { position: absolute; left: 50%; bottom: calc(34px + var(--foot) + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
     font-family: var(--text); font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--mute);
     display: flex; flex-direction: column; align-items: center; gap: 12px; }
   .cue i { width: 1px; height: 38px; background: linear-gradient(var(--paper), transparent); animation: drip 1.9s ease-in-out infinite; }
@@ -57,7 +57,7 @@
   /* chapter text: centred, low in the frame with clear space beneath */
   #panel {
     position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px));
-    bottom: calc(max(64px, 12vh) + env(safe-area-inset-bottom, 0px));
+    bottom: calc(max(64px, 12vh) + var(--foot) + env(safe-area-inset-bottom, 0px));
     margin: 0 auto; max-width: 640px; text-align: center; pointer-events: none;
     opacity: var(--panel, 0); transform: translateY(calc((1 - var(--panel, 0)) * 14px));
   }
@@ -246,7 +246,7 @@
   #stage.jny.jtext #panel { opacity: 1 !important; transform: none !important; transition: opacity .6s; }
   #stage.jny.jtext #scrim { opacity: .9 !important; }
   #stage.jny #mem-btn, #stage.jny #mem-line { opacity: 0 !important; pointer-events: none; }
-  #jnui { position: absolute; z-index: 8; left: 0; right: 0; bottom: calc(26px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; align-items: center; gap: 14px; pointer-events: none; padding: 0 16px; }
+  #jnui { position: absolute; z-index: 8; left: 0; right: 0; bottom: calc(26px + var(--foot) + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; align-items: center; gap: 14px; pointer-events: none; padding: 0 16px; }
   #jnui > * { pointer-events: auto; }
   .jn-back { display: inline-flex; align-items: center; gap: 12px; cursor: pointer; color: var(--paper); font: 400 12px var(--text); letter-spacing: .22em; text-transform: uppercase; text-decoration: none;
     padding: 14px 24px; border-radius: 999px; border: 1px solid rgba(255, 226, 160, .55); background: rgba(28, 19, 13, .55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
@@ -255,7 +255,7 @@
   .jn-back { opacity: 0; visibility: hidden; }
   #jnui.back .jn-back { opacity: 1; visibility: visible; }
   @keyframes jnIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-  #stage.jny.jtext #jnui { bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+  #stage.jny.jtext #jnui { bottom: calc(18px + var(--foot) + env(safe-area-inset-bottom, 0px)); }
   @media (max-width: 760px) { .hub-btn .tip { font-size: 10px; letter-spacing: .18em; padding: 8px 12px; } }
   @media (prefers-reduced-motion: reduce) { .hub-btn .hl, .hub-btn .ring { animation: none; } .vid { transition: none; } }
 
@@ -272,19 +272,19 @@
   .arr.l svg:nth-child(3) { animation-delay: 0s; } .arr.l svg:nth-child(2) { animation-delay: .2s; } .arr.l svg:nth-child(1) { animation-delay: .4s; }
   @keyframes arrGlow { 0%, 100% { opacity: .18; } 45% { opacity: 1; } }
   #mem-btn .tip { opacity: 1; transform: translate(-50%, 0); box-shadow: 0 0 18px rgba(255, 196, 90, .22); }
-  #toast { position: absolute; z-index: 25; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 10px); opacity: 0; pointer-events: none; padding: 11px 20px; border-radius: 999px; background: rgba(28, 19, 13, .88); border: 1px solid rgba(255, 226, 160, .5); color: var(--paper); font: 400 11px var(--text); letter-spacing: .2em; text-transform: uppercase; transition: opacity .35s, transform .35s; white-space: nowrap; }
+  #toast { position: absolute; z-index: 25; left: 50%; bottom: calc(86px + var(--foot) + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 10px); opacity: 0; pointer-events: none; padding: 11px 20px; border-radius: 999px; background: rgba(28, 19, 13, .88); border: 1px solid rgba(255, 226, 160, .5); color: var(--paper); font: 400 11px var(--text); letter-spacing: .2em; text-transform: uppercase; transition: opacity .35s, transform .35s; white-space: nowrap; }
   #toast.on { opacity: 1; transform: translate(-50%, 0); }
   /* top bar links */
   .bar-links { display: flex; gap: 8px; pointer-events: none; }
   @media (max-width: 640px) { #bar img { height: 40px; } .bar-links { gap: 6px; } #bar a { padding: 8px 11px; font-size: 10.8px; letter-spacing: .1em; } .lab .lt { font-size: 13px; letter-spacing: .16em; padding: 8px 13px; } #mem-btn .tip { font-size: 13px; letter-spacing: .16em; padding: 9px 14px; } }
-  @media (max-width: 760px) { #stage:not(.jny) #panel { bottom: calc(22px + env(safe-area-inset-bottom, 0px)); } }
+  @media (max-width: 760px) { #stage:not(.jny) #panel { bottom: calc(22px + var(--foot) + env(safe-area-inset-bottom, 0px)); } }
   @media (max-width: 760px) { #bar a { white-space: nowrap; } }
   @media (max-width: 760px) and (max-height: 700px) { .hub-btn { width: 60px; height: 60px; margin: -30px 0 0 -30px; } .hub-btn.pair { width: 98px; margin-left: -49px; } .hub-btn:not(.pair) .hl img { height: 21px; } .hub-btn .hl img { height: 23px; } #mem-btn { width: 50px; height: 50px; margin: -25px 0 0 -25px; } #bar a { padding: 7px 8px; font-size: 9.6px; letter-spacing: .06em; } #bar img { height: 34px; } .lab .lt { font-size: 11.7px; padding: 7px 11px; } }
   /* scroll cue at the end of the hallway */
-  #hallcue { position: absolute; z-index: 7; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); opacity: 0; pointer-events: none; transition: opacity .6s; display: flex; flex-direction: column; align-items: center; gap: 12px; font-family: var(--text); font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--paper); text-shadow: 0 1px 14px rgba(20, 12, 7, .85); }
+  #hallcue { position: absolute; z-index: 7; left: 50%; bottom: calc(92px + var(--foot) + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); opacity: 0; pointer-events: none; transition: opacity .6s; display: flex; flex-direction: column; align-items: center; gap: 12px; font-family: var(--text); font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--paper); text-shadow: 0 1px 14px rgba(20, 12, 7, .85); }
   #hallcue i { width: 1px; height: 38px; background: linear-gradient(var(--paper), transparent); animation: drip 1.9s ease-in-out infinite; }
   #stage.jny.s-hall:not(.s-hallscroll) #hallcue { opacity: 1; }
-  #outcue { position: absolute; z-index: 7; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); opacity: 0; pointer-events: none; transition: opacity .6s; display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--paper); font: 400 11px var(--text); letter-spacing: .3em; text-transform: uppercase; text-shadow: 0 1px 12px rgba(20, 12, 7, .6); }
+  #outcue { position: absolute; z-index: 7; left: 50%; bottom: calc(92px + var(--foot) + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); opacity: 0; pointer-events: none; transition: opacity .6s; display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--paper); font: 400 11px var(--text); letter-spacing: .3em; text-transform: uppercase; text-shadow: 0 1px 12px rgba(20, 12, 7, .6); }
   #outcue i { width: 1px; height: 38px; background: linear-gradient(var(--paper), transparent); animation: drip 1.9s ease-in-out infinite; }
   #stage.jny.s-outscroll:not(.s-outmoving) #outcue { opacity: 1; }
   @media (prefers-reduced-motion: reduce) { #outcue i { animation: none; } }
@@ -350,7 +350,7 @@
   .jn-recov { display: none; }
   #jnui.rv .jn-recov { display: inline-flex; }
   .jn-move { order: 0; } #jn-back { order: 1; } .jn-recov { order: 2; }
-  #hallcue { bottom: calc(112px + env(safe-area-inset-bottom, 0px)); }
+  #hallcue { bottom: calc(112px + var(--foot) + env(safe-area-inset-bottom, 0px)); }
   .bar-links a { display: inline-flex; align-items: center; gap: 10px; }
   .bar-links svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   @media (max-width: 760px) { .jn-back { font-size: 12px; padding: 12px 20px; gap: 11px; } .jn-row { flex-wrap: wrap; } .jn-move, .jn-recov { order: 0; } #jn-back { order: 1; } }
@@ -529,10 +529,10 @@
   button.cue { gap: 0; padding: 13px 30px; letter-spacing: .24em; }
   button.cue i { display: none; }
   /* Classic view (not connected yet) */
-  #classic { position: absolute; z-index: 10; left: max(26px, env(safe-area-inset-left, 0px)); bottom: calc(28px + env(safe-area-inset-bottom, 0px)); display: inline-flex; align-items: center; gap: 13px; padding: 10px 24px 10px 17px; border-radius: 999px; font: 400 13.2px var(--text); letter-spacing: .2em; text-transform: uppercase; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .4s, filter .3s, box-shadow .3s; }
+  #classic { position: absolute; z-index: 10; left: max(26px, env(safe-area-inset-left, 0px)); bottom: calc(28px + var(--foot) + env(safe-area-inset-bottom, 0px)); display: inline-flex; align-items: center; gap: 13px; padding: 10px 24px 10px 17px; border-radius: 999px; font: 400 13.2px var(--text); letter-spacing: .2em; text-transform: uppercase; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .4s, filter .3s, box-shadow .3s; }
   #stage:not(.jny):not(.memopen) #classic, #stage.jny.s-yoin #classic { opacity: 1; pointer-events: auto; }
   /* bottom corners during journeys: Back to reception / Back to Move on the right, Move on the left (sauna room) */
-  #jnui { left: 0; right: 0; align-items: stretch; bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
+  #jnui { left: 0; right: 0; align-items: stretch; bottom: calc(28px + var(--foot) + env(safe-area-inset-bottom, 0px)); }
   .jn-row { width: 100%; box-sizing: border-box; justify-content: space-between; padding: 0 max(26px, env(safe-area-inset-right, 0px)) 0 max(26px, env(safe-area-inset-left, 0px)); flex-wrap: nowrap; }
   .jn-back { padding: 10px 24px 10px 18px; font-size: 13.2px; letter-spacing: .2em; gap: 13px; }
   #jn-back { margin-left: auto; order: 2; padding: 10px 22px 10px 26px; }
@@ -654,7 +654,7 @@
   }
   /* phones and narrow windows */
   @media (max-width: 760px) {
-    .rbox { left: 12px; right: 12px; top: auto; width: auto; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); max-height: 58vh; overflow: auto; padding: 18px 16px; border-radius: 22px; }
+    .rbox { left: 12px; right: 12px; top: auto; width: auto; bottom: calc(84px + var(--foot) + env(safe-area-inset-bottom, 0px)); max-height: 58vh; overflow: auto; padding: 18px 16px; border-radius: 22px; }
     .rbox h3 { font-size: 28px; margin-bottom: 8px; } .rbox .rb-sub { margin-bottom: 12px; font-size: 14px; }
     .rb-row { padding: 12px 8px; font-size: 14px; letter-spacing: .16em; gap: 12px; }
     .rb-tip { position: static; width: auto; margin: 0 0 10px; padding: 16px 16px 14px; border-radius: 18px; transform: none; display: none; opacity: 1; visibility: visible; transition: none; }
@@ -664,18 +664,18 @@
     .svc-perks li.opt { grid-template-columns: 40px 1px 1fr 10px; gap: 12px; } .svc-perks li.opt .oi svg { width: 30px; height: 30px; } .svc-perks li.opt .od { height: 40px; }
     .svc-card { grid-template-columns: 1fr; grid-template-rows: 36% 1fr; width: 94vw; height: 90vh; border-radius: 24px; }
     .svc-media { border-radius: 24px 24px 0 0; } .svc-body { padding: 18px 16px 16px; } .svc-body h3 { font-size: 30px; margin-bottom: 12px; } .svc-x { top: 10px; right: 12px; }
-    #stage:not(.jny) #panel { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+    #stage:not(.jny) #panel { bottom: calc(76px + var(--foot) + env(safe-area-inset-bottom, 0px)); }
     .rbox { max-height: 60vh; } #sb .rb-row { padding: 9px 6px; } #sb .rb-ico { margin-bottom: 6px; } #sb .rb-meta, .rb-meta { padding: 10px 4px; margin-bottom: 10px; }
     .hub-btn.pillbtn .lab .lt, #mem-btn .lab .lt { font-size: 12.4px; letter-spacing: .16em; padding: 8px 15px 8px 12px; gap: 9px; } .pillbtn .lt .gi, #mem-btn .lt .gi { width: 18px; height: 18px; }
     #hb-stone .lt, #hb-map .lt, #hb-fika .lt { min-width: 0; }
     #bar a { padding: 8px 12px 8px 10px; font-size: 10.6px; letter-spacing: .08em; gap: 7px; line-height: 16px; } #bar a svg.gi { width: 16px; height: 16px; } .bar-links { gap: 8px; }
-    #stage.jny.s-yoin #classic { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+    #stage.jny.s-yoin #classic { bottom: calc(76px + var(--foot) + env(safe-area-inset-bottom, 0px)); }
     .jn-row { padding: 0 14px; } #classic { left: 14px; }
     #classic, .jn-back { font-size: 11.4px; letter-spacing: .14em; padding: 8px 15px 8px 12px; gap: 9px; } #classic .gi, .jn-back .gi { width: 18px; height: 18px; } .jn-back .ga { width: 20px; height: 12px; }
-    button.cue { font-size: 12px; padding: 12px 22px; letter-spacing: .18em; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+    button.cue { font-size: 12px; padding: 12px 22px; letter-spacing: .18em; bottom: calc(84px + var(--foot) + env(safe-area-inset-bottom, 0px)); }
     .chev.l { margin-right: 17px; }
   }
-  @media (max-width: 400px) { #bar a { padding: 7px 9px; font-size: 9.4px; letter-spacing: .04em; gap: 5px; } #bar a svg.gi { display: none; } .bar-links { gap: 6px; } .rbox { bottom: calc(78px + env(safe-area-inset-bottom, 0px)); } }
+  @media (max-width: 400px) { #bar a { padding: 7px 9px; font-size: 9.4px; letter-spacing: .04em; gap: 5px; } #bar a svg.gi { display: none; } .bar-links { gap: 6px; } .rbox { bottom: calc(78px + var(--foot) + env(safe-area-inset-bottom, 0px)); } }
   @media (max-width: 760px) and (max-height: 700px) { .rbox { max-height: 54vh; } .rbox .rb-sub, #sb .rb-ico { display: none; } .rbox h3 { font-size: 24px; margin-bottom: 6px; } .svc-card { grid-template-rows: 28% 1fr; } .svc-perks li.opt { padding: 10px 12px; } .svc-body h3 { font-size: 26px; margin-bottom: 8px; } .svc-cta { padding: 13px 16px; } #classic, .jn-back { padding: 7px 12px 7px 10px; font-size: 10.6px; } }
 
   /* ============ Fika Cafe: icons on the room frame and the menu pop-up ============ */
@@ -758,6 +758,35 @@
     .gm-list li { grid-template-columns: 28px 1fr; gap: 10px; padding: 8px 0; } .gm-list b { font-size: 18px; } .gm-list span { font-size: 13px; }
     .gm-cta { padding: 14px 18px; font-size: 12.5px; }
   }
+
+  /* ===== static footer: address, phone, email and social icons; it stays on screen through every scene ===== */
+  :root { --foot: 76px; }
+  #foot { position: absolute; z-index: 13; left: 0; right: 0; bottom: 0; height: calc(var(--foot) + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(20px, 5.4vw, 104px) env(safe-area-inset-bottom, 0px);
+    background: linear-gradient(180deg, #5f1c15, #4b130e); border-top: 1px solid rgba(255, 226, 160, .2); color: #f7ead7; font: 400 15.5px/1.2 var(--text); letter-spacing: .01em; box-shadow: 0 -10px 30px rgba(20, 8, 4, .28); }
+  #foot .ft-i { display: inline-flex; align-items: center; gap: 13px; color: inherit; text-decoration: none; white-space: nowrap; transition: color .25s; }
+  #foot a.ft-i:hover, #foot a.ft-i:focus-visible { color: #ffe2a0; outline: none; }
+  #foot svg { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  #foot .ft-sep { flex: none; width: 1px; height: 30px; background: rgba(247, 234, 215, .72); }
+  #foot .ft-ct { display: contents; }
+  #foot .ft-soc { display: flex; align-items: center; gap: clamp(16px, 1.8vw, 30px); }
+  #foot .ft-soc a { display: inline-grid; place-items: center; width: 34px; height: 34px; color: #f7ead7; transition: color .25s, transform .25s; }
+  #foot .ft-soc a:hover, #foot .ft-soc a:focus-visible { color: #ffe2a0; transform: translateY(-2px); outline: none; }
+  #foot .ft-soc svg { width: 29px; height: 29px; }
+  @media (max-width: 1180px) { #foot { font-size: 14px; } #foot .ft-i { gap: 9px; } #foot svg { width: 21px; height: 21px; } #foot .ft-soc svg { width: 22px; height: 22px; } }
+  @media (max-width: 920px) { #foot { font-size: 12.5px; } #foot .ft-i { gap: 7px; } #foot svg { width: 18px; height: 18px; } #foot .ft-soc svg { width: 19px; height: 19px; } #foot .ft-soc a { width: 24px; height: 24px; } #foot .ft-sep { height: 24px; } }
+  @media (max-width: 760px) {
+    :root { --foot: 68px; }
+    #foot { display: grid; grid-template-columns: 1fr auto; grid-template-rows: 1fr 1fr; align-items: center; column-gap: 12px; padding: 4px 14px calc(4px + env(safe-area-inset-bottom, 0px)); font-size: 11.5px; }
+    #foot .ft-sep { display: none; }
+    #foot .ft-addr { grid-column: 1; grid-row: 1; gap: 7px; white-space: normal; }
+    #foot .ft-ct { display: flex; grid-column: 1; grid-row: 2; align-items: center; gap: 14px; }
+    #foot .ft-i { gap: 6px; }
+    #foot svg { width: 15px; height: 15px; }
+    #foot .ft-soc { grid-column: 2; grid-row: 1 / span 2; display: grid; grid-template-columns: repeat(2, 26px); gap: 6px 8px; }
+    #foot .ft-soc a { width: 26px; height: 26px; }
+    #foot .ft-soc svg { width: 19px; height: 19px; }
+  }
+  @media (max-width: 380px) { #foot { font-size: 10.6px; } #foot .ft-ct { gap: 10px; } }
   </style>
 </head>
 <body>
@@ -801,8 +830,10 @@
       <button id="hb-frame" type="button" aria-label="Step into the picture: a walk outdoors" tabindex="-1"></button>
       <button class="hub-btn pillbtn" id="hb-stone" type="button" data-go="stone" aria-label="Move: mat classes and SculptFormer" tabindex="-1"><span class="chev l"></span><span class="lab top"><span class="lt"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.8" rx="3.2" ry="2.1"/><ellipse cx="12" cy="11.4" rx="5.3" ry="2.9"/><ellipse cx="12" cy="17.9" rx="7.6" ry="3.3"/></svg><b>Move</b><i class="sep" aria-hidden="true"></i><b>Classes</b></span></span></button>
       <button class="hub-btn pillbtn" id="hb-map" type="button" data-go="map" aria-label="Studio map" tabindex="-1"><span class="lab top"><span class="lt"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.5v13L9 17l6 3 6-2.5v-13L15 7z"/><path d="M9 4v13M15 7v13"/></svg><b>Studio map</b></span></span></button>
-      <button class="hub-btn pillbtn" id="hb-fika" type="button" data-go="fika" aria-label="Connect: Fika Cafe" tabindex="-1"><span class="lab top"><span class="lt"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.4 19.4c.4-3.2 2.7-5.2 5.6-5.2s5.2 2 5.6 5.2"/><circle cx="16.8" cy="9" r="2.4"/><path d="M15.8 14.2c2.6-.3 4.7 1.4 5 4.8"/></svg><b>Connect</b></span></span><span class="chev d"></span></button>
+      <button class="hub-btn pillbtn" id="hb-fika" type="button" data-go="fika" aria-label="Connect and Cafe: Fika Cafe" tabindex="-1"><span class="lab top"><span class="lt"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.4 19.4c.4-3.2 2.7-5.2 5.6-5.2s5.2 2 5.6 5.2"/><circle cx="16.8" cy="9" r="2.4"/><path d="M15.8 14.2c2.6-.3 4.7 1.4 5 4.8"/></svg><b>Connect</b><i class="sep" aria-hidden="true"></i><b>Cafe</b></span></span><span class="chev d"></span></button>
       <button class="hub-btn pillbtn" id="hb-heat" type="button" data-go="heat" aria-label="Recover: sauna and cold plunge" tabindex="-1"><span class="lab top"><span class="lt"><svg class="gi gf" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.90 3.13C13.35 3.04 12.77 2.99 12.16 3.02C11.56 3.05 10.89 3.15 10.29 3.30C9.70 3.45 9.15 3.66 8.59 3.92C8.03 4.18 7.45 4.52 6.95 4.88C6.44 5.24 5.98 5.65 5.56 6.09C5.14 6.53 4.77 7.00 4.43 7.52C4.10 8.04 3.77 8.66 3.55 9.23C3.32 9.79 3.16 10.37 3.06 10.92C2.96 11.47 2.93 12.00 2.96 12.52C2.99 13.05 3.09 13.55 3.26 14.05C3.43 14.55 3.67 15.08 3.97 15.54C4.26 16.01 4.64 16.48 5.03 16.85C5.41 17.21 5.84 17.51 6.27 17.75C6.71 17.99 7.17 18.16 7.65 18.28C8.14 18.39 8.65 18.46 9.18 18.46C9.71 18.45 10.30 18.37 10.82 18.25C11.34 18.13 11.82 17.95 12.30 17.74C12.77 17.52 13.22 17.25 13.64 16.96C14.06 16.66 14.46 16.32 14.81 15.95C15.16 15.58 15.49 15.16 15.74 14.74C16.00 14.32 16.19 13.89 16.33 13.46C16.47 13.03 16.56 12.62 16.58 12.18C16.61 11.75 16.57 11.28 16.48 10.85C16.39 10.43 16.21 9.98 16.03 9.62C15.86 9.26 15.65 8.98 15.40 8.70C15.16 8.43 14.87 8.16 14.58 7.96C14.28 7.75 13.99 7.59 13.66 7.46C13.33 7.34 12.97 7.24 12.61 7.20C12.24 7.16 11.85 7.16 11.47 7.21C11.10 7.26 10.74 7.36 10.38 7.50C10.01 7.64 9.62 7.84 9.29 8.05C8.96 8.27 8.64 8.56 8.40 8.80C8.15 9.05 7.98 9.27 7.81 9.52C7.64 9.78 7.49 10.06 7.37 10.34C7.26 10.63 7.16 10.94 7.11 11.23C7.06 11.52 7.04 11.78 7.07 12.07C7.10 12.35 7.18 12.68 7.28 12.95C7.38 13.22 7.50 13.46 7.67 13.69C7.84 13.92 8.05 14.16 8.28 14.34C8.50 14.52 8.79 14.68 9.01 14.78C9.24 14.89 9.40 14.93 9.60 14.96C9.81 15.00 10.04 15.02 10.24 15.01C10.45 15.00 10.65 14.96 10.85 14.91C11.05 14.85 11.25 14.77 11.44 14.67C11.63 14.57 11.83 14.44 12.00 14.30C12.17 14.16 12.33 13.99 12.47 13.82C12.61 13.65 12.73 13.46 12.82 13.26C12.92 13.07 13.00 12.88 13.04 12.66C13.09 12.43 13.12 12.14 13.10 11.90C13.08 11.66 13.01 11.42 12.90 11.23C12.80 11.04 12.62 10.86 12.46 10.75C12.29 10.65 12.08 10.59 11.90 10.60C11.73 10.60 11.54 10.67 11.41 10.77C11.27 10.87 11.14 11.05 11.09 11.20C11.04 11.34 11.04 11.47 11.10 11.64C11.17 11.81 11.41 12.07 11.48 12.21C11.56 12.35 11.57 12.35 11.56 12.46C11.54 12.57 11.50 12.74 11.42 12.87C11.34 13.00 11.22 13.14 11.08 13.24C10.93 13.34 10.75 13.43 10.57 13.47C10.39 13.51 10.18 13.51 10.00 13.48C9.81 13.44 9.63 13.36 9.46 13.25C9.29 13.14 9.11 12.95 8.99 12.80C8.87 12.65 8.81 12.52 8.75 12.36C8.69 12.21 8.65 12.04 8.63 11.87C8.60 11.70 8.60 11.51 8.63 11.33C8.65 11.15 8.63 11.04 8.75 10.79C8.87 10.53 9.09 10.08 9.35 9.79C9.61 9.49 10.03 9.20 10.33 9.02C10.62 8.84 10.86 8.78 11.13 8.71C11.40 8.64 11.67 8.60 11.93 8.60C12.20 8.59 12.46 8.62 12.71 8.67C12.95 8.73 13.17 8.82 13.39 8.94C13.61 9.07 13.84 9.23 14.03 9.42C14.21 9.60 14.39 9.82 14.52 10.05C14.66 10.28 14.77 10.52 14.85 10.79C14.93 11.05 14.99 11.33 15.01 11.64C15.03 11.95 15.02 12.28 14.95 12.62C14.89 12.97 14.77 13.35 14.62 13.69C14.46 14.03 14.26 14.36 14.03 14.67C13.79 14.98 13.51 15.29 13.21 15.55C12.91 15.81 12.57 16.06 12.23 16.26C11.89 16.45 11.57 16.60 11.20 16.73C10.83 16.85 10.39 16.95 10.01 17.00C9.63 17.04 9.31 17.06 8.92 17.01C8.52 16.95 8.04 16.84 7.64 16.66C7.23 16.49 6.85 16.26 6.51 15.97C6.16 15.68 5.81 15.31 5.55 14.94C5.28 14.56 5.06 14.14 4.90 13.71C4.74 13.27 4.63 12.79 4.58 12.34C4.54 11.90 4.56 11.47 4.63 11.02C4.70 10.56 4.85 10.06 5.02 9.62C5.20 9.18 5.36 8.84 5.67 8.39C5.97 7.94 6.43 7.37 6.87 6.94C7.31 6.52 7.78 6.16 8.29 5.85C8.80 5.54 9.36 5.27 9.93 5.08C10.50 4.89 11.11 4.76 11.70 4.70C12.30 4.64 12.89 4.65 13.48 4.73C14.06 4.81 14.69 4.98 15.23 5.20C15.78 5.42 16.29 5.71 16.74 6.06C17.20 6.40 17.67 6.92 17.96 7.26C18.26 7.60 18.35 7.79 18.51 8.08C18.67 8.37 18.81 8.66 18.93 8.98C19.05 9.31 19.17 9.69 19.25 10.03C19.33 10.38 19.38 10.73 19.41 11.05C19.44 11.37 19.44 11.64 19.43 11.95C19.41 12.26 19.37 12.59 19.30 12.90C19.24 13.21 19.16 13.50 19.05 13.82C18.94 14.14 18.81 14.48 18.64 14.81C18.47 15.13 18.26 15.48 18.03 15.79C17.81 16.10 17.57 16.40 17.30 16.68C17.04 16.95 16.75 17.22 16.45 17.47C16.14 17.72 15.79 17.96 15.46 18.17C15.14 18.37 14.83 18.54 14.49 18.70C14.15 18.86 13.80 19.01 13.43 19.14C13.05 19.26 12.65 19.38 12.23 19.47C11.81 19.57 11.21 19.64 10.93 19.71C10.66 19.77 10.69 19.80 10.59 19.87C10.50 19.95 10.41 20.05 10.37 20.16C10.33 20.26 10.32 20.39 10.35 20.49C10.39 20.60 10.47 20.72 10.56 20.80C10.66 20.88 10.59 20.96 10.92 20.95C11.25 20.95 11.96 20.90 12.54 20.78C13.12 20.67 13.83 20.47 14.41 20.26C14.99 20.04 15.52 19.81 16.04 19.52C16.56 19.23 17.07 18.87 17.53 18.51C17.98 18.15 18.39 17.76 18.76 17.33C19.13 16.91 19.47 16.45 19.77 15.95C20.06 15.46 20.34 14.87 20.54 14.35C20.73 13.83 20.85 13.35 20.94 12.84C21.02 12.33 21.07 11.84 21.05 11.29C21.02 10.75 20.93 10.14 20.80 9.59C20.67 9.04 20.50 8.53 20.26 8.01C20.02 7.50 19.71 6.95 19.38 6.49C19.05 6.02 18.67 5.61 18.27 5.24C17.87 4.87 17.45 4.56 16.99 4.28C16.53 4.00 16.01 3.74 15.49 3.55C14.98 3.36 14.46 3.22 13.90 3.13Z"/></svg><b>Recover</b></span></span><span class="chev u"></span></button>
+      <button class="hub-btn pillbtn" id="hb-events" type="button" aria-label="Events" tabindex="-1"><span class="lab top"><span class="lt"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><b>Events</b></span></span></button>
+      <button class="hub-btn pillbtn" id="hb-about" type="button" aria-label="About us" tabindex="-1"><span class="lab top"><span class="lt"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2M12 7.9v.1"/></svg><b>About us</b></span></span></button>
     </div>
       <button class="hub-btn spot for-spa" id="sp-water" type="button" data-go="plunge" aria-label="Cold plunge details" tabindex="-1"><span class="ring"></span><span class="ring r2"></span><span class="hl"><img src="assets/ic-water.png" alt=""></span><span class="tip">Cold plunge</span></button>
       <button class="hub-btn spot for-spa" id="sp-fire" type="button" data-go="sauna" aria-label="Sauna details" tabindex="-1"><span class="ring"></span><span class="ring r2"></span><span class="hl"><img src="assets/ic-fire.png" alt=""></span><span class="tip">Sauna</span></button>
@@ -813,6 +844,22 @@
       <button class="hub-btn spot for-pil" id="sp-pinfo" type="button" data-go="pinfo" aria-label="SculptFormer details" tabindex="-1"><span class="ring"></span><span class="ring r2"></span><span class="hl"><img src="assets/ic-stone.png" alt=""></span><span class="tip">SculptFormer</span></button>
       <button class="hub-btn spot for-spa for-fika" id="sp-fmenu" type="button" data-go="fmenu" aria-label="Fika Cafe menu" tabindex="-1"><span class="ring"></span><span class="ring r2"></span><span class="hl"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h11v4.2A4.8 4.8 0 0 1 11.2 19h-1.4A4.8 4.8 0 0 1 5 14.2z"/><path d="M16 11.2h1.4a2.4 2.4 0 0 1 0 4.8h-1.8"/><path d="M8 3.8c-.9 1.2.9 1.9 0 3.2M12 3.8c-.9 1.2.9 1.9 0 3.2"/><path d="M4 21h13"/></svg></span><span class="tip">Fika Caf&eacute;</span></button>
       <button class="hub-btn spot for-spa for-fika gather" id="sp-gather" type="button" data-go="gather" aria-label="Gatherings: join our community" tabindex="-1"><span class="ring"></span><span class="ring r2"></span><span class="hl"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.4 19.4c.4-3.2 2.7-5.2 5.6-5.2s5.2 2 5.6 5.2"/><circle cx="16.8" cy="9" r="2.4"/><path d="M15.8 14.2c2.6-.3 4.7 1.4 5 4.8"/></svg></span><span class="tip">Gatherings</span></button>
+    <footer id="foot" aria-label="MERI contact details">
+      <div class="ft-i ft-addr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Calle de Serrano 104, Salamanca, Madrid</span></div>
+      <i class="ft-sep" aria-hidden="true"></i>
+      <div class="ft-ct">
+        <a class="ft-i" href="tel:+34910456789"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.4 4.1-2 1.3a11 11 0 0 0 5.1 5.1l1.3-2 4.1 1.4v3a2.3 2.3 0 0 1-2.5 2.3C10.6 19.2 4.8 13.4 4.3 6A2.3 2.3 0 0 1 6.6 3.5z"/></svg><span>+34 910 456 789</span></a>
+        <i class="ft-sep" aria-hidden="true"></i>
+        <a class="ft-i" href="mailto:hello@meriwellness.es"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="5.5" width="17.6" height="13" rx="2.2"/><path d="M4 7.5l8 6 8-6"/></svg><span>hello@meriwellness.es</span></a>
+      </div>
+      <i class="ft-sep" aria-hidden="true"></i>
+      <div class="ft-soc">
+        <a href="#" data-soon aria-label="Instagram" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" data-soon aria-label="LinkedIn" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 9.6v9M5.2 5.4v.3M9.8 18.6v-9M9.8 13.4c0-2.4 1.6-3.8 3.7-3.8 2.2 0 3.4 1.4 3.4 4v5"/></svg></a>
+        <a href="#" data-soon aria-label="TikTok" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5v11.2a3.7 3.7 0 1 1-3.7-3.7"/><path d="M14 3.5c.3 2.4 1.9 4.2 4.5 4.4"/></svg></a>
+        <a href="#" data-soon aria-label="YouTube" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="5.8" width="18.4" height="12.4" rx="3.6"/><path d="M10.2 9.3v5.4l4.6-2.7z" fill="currentColor"/></svg></a>
+      </div>
+    </footer>
     <div id="svc" role="dialog" aria-modal="true" aria-label="Service details" aria-hidden="true">
       <div class="svc-card">
         <button class="svc-x" type="button" aria-label="Close">&times;</button>
@@ -1216,10 +1263,11 @@
   // Front desk hub. Two icons over the desk frame: the stone icon (yoga and SculptFormer) and the fire and water icon
   // (sauna and cold plunge). A click plays the same footage at a fixed speed, with no scrolling, and stops in the room.
   // Back plays it in reverse. Hover leans the camera a little toward that side.
-  var hubEls = { stone: document.getElementById("hb-stone"), map: document.getElementById("hb-map"), fika: document.getElementById("hb-fika"), heat: document.getElementById("hb-heat") };
+  Array.prototype.forEach.call(document.querySelectorAll("#foot a[data-soon]"), function (a) { a.addEventListener("click", function (e) { e.preventDefault(); }); });   // the social links are set later
+  var hubEls = { stone: document.getElementById("hb-stone"), map: document.getElementById("hb-map"), fika: document.getElementById("hb-fika"), heat: document.getElementById("hb-heat"), events: document.getElementById("hb-events"), about: document.getElementById("hb-about") };
   var jnui = document.getElementById("jnui"), jnBack = document.getElementById("jn-back");
-  var HUBPT = { stone: { x: 213, y: 320 }, map: { x: 217, y: 430 }, fika: { x: 215, y: 536 }, heat: { x: 880, y: 274 } };
-  var MEMPT = { x: 600, y: 528 };   // the Memberships pill over the desk   // where each icon sits on the 1920x1080 desk frame
+  var HUBPT = { stone: { x: 197, y: 307 }, map: { x: 200, y: 375 }, fika: { x: 198, y: 443 }, heat: { x: 937, y: 318 }, events: { x: 694, y: 547 }, about: { x: 1630, y: 296 } };
+  var MEMPT = { x: 362, y: 547 };   // the Memberships pill over the desk   // where each icon sits on the 1920x1080 desk frame
   var JRATE = 3.9;                                                       // playback speed of every journey, three times the first version
   var HEATRATE = JRATE;
   var MOVERATE = 2.5;   // front desk to the Move area entrance: a 3 second pan, played a little faster
@@ -1237,8 +1285,9 @@
     Object.keys(hubEls).forEach(function (k) {
       var x, y;
       var half = hubEls[k].offsetWidth / 2 + 34;
-      if (mobile) { var MOB = { stone: [0.3, 0.3], map: [0.3, 0.375], fika: [0.3, 0.45], heat: [0.7, 0.24] }[k]; x = clamp(w * MOB[0], half, w - half); y = h * MOB[1]; }
-      else { var p = px(HUBPT[k]); x = clamp(p.x, half, w - half); y = clamp(p.y, 100, h - 120); }
+      if (mobile) { var MOB = { stone: [0.3, 0.3], map: [0.3, 0.375], fika: [0.3, 0.45], heat: [0.7, 0.24], events: [0.36, 0.64], about: [0.74, 0.315] }[k]; x = clamp(w * MOB[0], half, w - half); y = h * MOB[1]; }
+      else { var p = px(HUBPT[k]); x = clamp(p.x, half, w - half); y = clamp(p.y, 100, h - 120);
+        if (k === "stone" || k === "fika") { var pm = px(HUBPT.map), dd = Math.max(Math.abs(p.y - pm.y), 66); y = clamp(pm.y + (k === "stone" ? -dd : dd), 100, h - 120); } }   // the three left pills keep at least 66 px between them on small screens
       hubEls[k].style.setProperty("--hx", x.toFixed(1) + "px"); hubEls[k].style.setProperty("--hy", y.toFixed(1) + "px");
       hubEls[k].classList.toggle("on", on); hubEls[k].tabIndex = on ? 0 : -1;
     });
@@ -1251,6 +1300,7 @@
     }
   }
   Object.keys(hubEls).forEach(function (k) {
+    if (k === "events" || k === "about") return;   // not connected yet
     var b = hubEls[k];
     b.addEventListener("mouseenter", function () { if (!jny.active) stage.classList.add("lean-" + k); });
     b.addEventListener("mouseleave", function () { stage.classList.remove("lean-" + k); });
