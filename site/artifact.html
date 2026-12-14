@@ -880,6 +880,25 @@
     #foot .ft-soc a { width: 22px; height: 22px; }
     #foot .ft-soc svg { width: 17px; height: 17px; }
   }
+  /* the longer address: two rows on tablets, address wraps on phones */
+  @media (max-width: 1100px) and (min-width: 561px) {
+    :root { --foot: 72px; }
+    #foot { left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); height: 56px; display: grid; grid-template-columns: 1fr auto; grid-template-rows: 1fr 1fr; align-items: center; column-gap: 16px; padding: 4px 28px; border-radius: 28px; font-size: 12.5px; line-height: 1.1; }
+    #foot .ft-sep { display: none; }
+    #foot .ft-addr { grid-column: 1; grid-row: 1; gap: 8px; white-space: nowrap; }
+    #foot .ft-ct { display: flex; grid-column: 1; grid-row: 2; align-items: center; gap: 22px; }
+    #foot .ft-i { gap: 8px; }
+    #foot svg { width: 15px; height: 15px; }
+    #foot .ft-soc { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 14px; }
+    #foot .ft-soc a { width: 26px; height: 26px; }
+    #foot .ft-soc svg { width: 20px; height: 20px; }
+  }
+  @media (max-width: 560px) {
+    :root { --foot: 90px; }
+    #foot { height: auto; min-height: 56px; padding: 8px 16px; grid-template-rows: auto auto; row-gap: 4px; border-radius: 24px; }
+    #foot .ft-addr { white-space: normal; align-items: flex-start; }
+    #foot .ft-addr svg { margin-top: 1px; }
+  }
   @media (max-width: 380px) { #foot { font-size: 9.8px; padding: 4px 12px; } #foot .ft-ct { gap: 8px; } #foot .ft-soc { gap: 2px 6px; grid-template-columns: repeat(2, 20px); } #foot .ft-soc a { width: 20px; height: 20px; } }
   </style>
 
@@ -937,12 +956,12 @@
       <button class="hub-btn spot for-spa for-fika" id="sp-fmenu" type="button" data-go="fmenu" aria-label="Fika Cafe menu" tabindex="-1"><span class="ring"></span><span class="ring r2"></span><span class="hl"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h11v4.2A4.8 4.8 0 0 1 11.2 19h-1.4A4.8 4.8 0 0 1 5 14.2z"/><path d="M16 11.2h1.4a2.4 2.4 0 0 1 0 4.8h-1.8"/><path d="M8 3.8c-.9 1.2.9 1.9 0 3.2M12 3.8c-.9 1.2.9 1.9 0 3.2"/><path d="M4 21h13"/></svg></span><span class="tip">Fika Caf&eacute;</span></button>
       <button class="hub-btn spot for-spa for-fika gather" id="sp-gather" type="button" data-go="gather" aria-label="Gatherings: join our community" tabindex="-1"><span class="ring"></span><span class="ring r2"></span><span class="hl"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.4 19.4c.4-3.2 2.7-5.2 5.6-5.2s5.2 2 5.6 5.2"/><circle cx="16.8" cy="9" r="2.4"/><path d="M15.8 14.2c2.6-.3 4.7 1.4 5 4.8"/></svg></span><span class="tip">Gatherings</span></button>
     <footer id="foot" aria-label="MERI contact details">
-      <div class="ft-i ft-addr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Calle de Serrano 104, Salamanca, Madrid</span></div>
+      <div class="ft-i ft-addr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Velazquez 94 (Entrance on Juan Bravo side), Salamanca, Madrid, 28006</span></div>
       <i class="ft-sep" aria-hidden="true"></i>
       <div class="ft-ct">
-        <a class="ft-i" href="tel:+34910456789"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.4 4.1-2 1.3a11 11 0 0 0 5.1 5.1l1.3-2 4.1 1.4v3a2.3 2.3 0 0 1-2.5 2.3C10.6 19.2 4.8 13.4 4.3 6A2.3 2.3 0 0 1 6.6 3.5z"/></svg><span>+34 910 456 789</span></a>
+        <a class="ft-i" href="tel:+34663496381"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.4 4.1-2 1.3a11 11 0 0 0 5.1 5.1l1.3-2 4.1 1.4v3a2.3 2.3 0 0 1-2.5 2.3C10.6 19.2 4.8 13.4 4.3 6A2.3 2.3 0 0 1 6.6 3.5z"/></svg><span>+34 663 496 381</span></a>
         <i class="ft-sep" aria-hidden="true"></i>
-        <a class="ft-i" href="mailto:hello@meriwellness.es"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="5.5" width="17.6" height="13" rx="2.2"/><path d="M4 7.5l8 6 8-6"/></svg><span>hello@meriwellness.es</span></a>
+        <a class="ft-i" href="mailto:reception@wearemeri.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="5.5" width="17.6" height="13" rx="2.2"/><path d="M4 7.5l8 6 8-6"/></svg><span>reception@wearemeri.com</span></a>
       </div>
       <i class="ft-sep" aria-hidden="true"></i>
       <div class="ft-soc">
