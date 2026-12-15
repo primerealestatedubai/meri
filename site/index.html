@@ -846,7 +846,7 @@
     .ev-item { grid-template-columns: 62px 1fr; } .ev-side { grid-column: 1 / -1; grid-template-columns: 1fr auto; align-items: center; justify-items: start; }
     .ev-date b { font-size: 30px; } .ev-t { font-size: 19px; }
     .ev-x { top: 14px; right: 14px; width: 36px; height: 36px; }
-    .ab-card { width: min(350px, calc(100vw - 24px)); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; border-radius: 24px; }
+    .ab-card { width: min(350px, calc(100vw - 24px)); border-radius: 24px; }
     .ab-hero { height: 160px; } .ab-t { top: 30px; } .ab-k { font-size: 12px; } .ab-h img { height: 42px; } .ab-x { top: 8px; right: 10px; width: 38px; height: 38px; font-size: 38px; }
     .ab-body { padding: 14px 18px 24px; } .ab-lh { font-size: 27px; } .ab-p { font-size: 14px; }
     .ab-cols { grid-template-columns: 1fr; gap: 22px 0; margin-top: 18px; } .ab-col img { height: 150px; } .ab-col h3 { font-size: 26px; } .ab-col + .ab-col::before { display: none; }
@@ -908,6 +908,18 @@
   #wa svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
   #stage.memopen #wa { opacity: 0; pointer-events: none; }
   @media (max-width: 760px) { #wa { width: 46px; height: 46px; right: 14px; bottom: calc(var(--foot) + 70px + env(safe-area-inset-bottom, 0px)); } #wa svg { width: 24px; height: 24px; } }
+  /* About Us: scrollable, founders first */
+  .ab-x { background: rgba(43, 21, 9, .5); border-radius: 50%; line-height: 42px; padding: 0 0 2px; }
+  .ab-scroll { overflow-y: auto; max-height: var(--abh, none); overscroll-behavior: contain; scrollbar-width: thin; }
+  .ab-fd { margin: 0 48px; padding: 34px 0 30px; border-bottom: 1px solid rgba(43, 21, 9, .14); text-align: center; }
+  .ab-fh { margin: 0 0 24px; font: 400 40px/1.1 var(--display); letter-spacing: .01em; color: #2b1509; }
+  .ab-fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; text-align: left; align-items: start; }
+  .ab-f { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px 18px; align-items: center; align-content: start; }
+  .ab-f img { width: 120px; height: 120px; object-fit: cover; border-radius: 16px; display: block; }
+  .ab-f h4 { margin: 0; font: 400 30px/1.1 var(--display); color: #2b1509; }
+  .ab-ft { margin-top: 7px; font: 400 12.5px var(--text); letter-spacing: .26em; text-transform: uppercase; color: #6b5547; }
+  .ab-f p { grid-column: 1 / -1; margin: 0; font: 400 14.5px/1.62 var(--text); color: #2b1d14; }
+  @media (max-width: 760px) { .ab-scroll { max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); } .ab-fd { margin: 0 18px; padding: 22px 0 20px; } .ab-fh { font-size: 28px; margin-bottom: 18px; } .ab-fgrid { grid-template-columns: 1fr; gap: 26px 0; } .ab-f { grid-template-columns: 92px minmax(0, 1fr); } .ab-f img { width: 92px; height: 92px; } .ab-f h4 { font-size: 24px; } .ab-ft { font-size: 11px; } .ab-f p { font-size: 14px; } }
   /* the longer address: two rows on tablets, address wraps on phones */
   @media (max-width: 1100px) and (min-width: 561px) {
     :root { --foot: 72px; }
@@ -1077,7 +1089,15 @@
     <div id="ab" role="dialog" aria-modal="true" aria-label="About MERI" aria-hidden="true">
       <div class="ab-card">
         <button class="ab-x" type="button" aria-label="Close">&times;</button>
+        <div class="ab-scroll">
         <div class="ab-hero"><img src="assets/about-hero.webp" alt=""><div class="ab-t"><div class="ab-k">About</div><h2 class="ab-h"><img src="assets/logo.png" alt="MERI"></h2></div></div>
+        <section class="ab-fd" aria-labelledby="ab-fdh">
+          <h3 class="ab-fh" id="ab-fdh">The Founders</h3>
+          <div class="ab-fgrid">
+            <article class="ab-f"><img src="assets/founder-daniela.webp" alt="Daniela Sevelius"><div><h4>Daniela Sevelius</h4><div class="ab-ft">Co-Founder</div></div><p>Originally from Finland and now based in Madrid, Daniela brings a unique blend of Nordic roots and global perspective to Meri. With a professional background in real estate finance and development, she has a deep understanding of how space, structure, and energy influence the way we live and feel. Daniela grew up alongside Janna, and their shared vision of creating a sanctuary for restoration and ritual has evolved into what Meri is today, a reflection of their heritage, values, and devotion to intentional living.</p></article>
+            <article class="ab-f"><img src="assets/founder-janna.webp" alt="Janna Larma"><div><h4>Janna Larma</h4><div class="ab-ft">Co-Founder</div></div><p>Based in London and also originally from Finland, Janna brings a unique blend of movement, mindfulness, and modernity to Meri. With a professional background in the tech industry, she understands how fast-paced our world can be, and the importance of creating intentional spaces to slow down and reconnect. Janna grew up figure skating, and has always been drawn to the intelligence of the body and the rituals that restore it. Her deep love for sauna culture and building community around shared experiences is at the heart of Meri, a place where traditional practices meet contemporary living, and where wellness is woven into every detail.</p></article>
+          </div>
+        </section>
         <div class="ab-body">
           <h3 class="ab-lh">The Nordic Wellness Lifestyle.</h3>
           <p class="ab-p">A sanctuary in the heart of Madrid, where movement, recovery and meaningful connection come together. Inspired by Nordic traditions, MERI invites you to find balance through intentional movement, restorative rituals and everyday moments of connection.</p>
@@ -1086,6 +1106,7 @@
             <div class="ab-col"><img src="assets/about-recover.webp" alt=""><h3>Recover</h3><p>Nordic sauna and cold plunge rituals.</p></div>
             <div class="ab-col"><img src="assets/about-connect.webp" alt=""><h3>Connect</h3><p>Fika, community and meaningful moments.</p></div>
           </div>
+        </div>
         </div>
       </div>
     </div>
@@ -2387,10 +2408,10 @@
   // ---- About us pop-up (opens from the About us pill on the front desk). Placeholder text; replace it with the real story.
   var ab = document.getElementById("ab"), abOpen = false;
   function fitAb() {   // on a computer the whole page is shown at once: the card is scaled down to fit the screen
-    var card = ab.querySelector(".ab-card"); card.style.zoom = 1;
+    var card = ab.querySelector(".ab-card"); card.style.zoom = 1; card.style.removeProperty("--abh");
     if (window.innerWidth < 760) return;
-    var w = card.offsetWidth, h = card.offsetHeight;
-    card.style.zoom = Math.max(0.4, Math.min(1, (window.innerWidth - 24) / w, (window.innerHeight - 24) / h)).toFixed(3);
+    var z = Math.max(0.4, Math.min(1, (window.innerWidth - 24) / card.offsetWidth));   // only the width is fitted; the page scrolls inside the card
+    card.style.zoom = z.toFixed(3); card.style.setProperty("--abh", Math.floor((window.innerHeight - 24) / z) + "px");
   }
   window.addEventListener("resize", function () { if (abOpen) fitAb(); });
   function openAb() {
