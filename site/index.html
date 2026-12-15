@@ -889,6 +889,24 @@
   #stage .hub-btn.for-yoin .lt .gi { display: none; }
   #yb .rb-row .gi, #sb .rb-row .gi, #sb .rb-ico, #sb .rb-meta .t .gi { display: none; }
   #yb .rb-row, #sb .rb-row { grid-template-columns: 1fr 14px; }
+  /* CTA buttons about 10% narrower on desktop and laptop */
+  @media (min-width: 761px) {
+    #stage #bar a { padding-left: 17px; padding-right: 17px; letter-spacing: .17em; }
+    button.cue { padding: 13px 22px; letter-spacing: .2em; }
+    .jn-back { padding: 10px 19px 10px 15px; letter-spacing: .16em; gap: 11px; }
+    .cr-book { width: 209px; }
+    #stage #hb-stone .lab .lt, #stage #hb-map .lab .lt, #stage #hb-fika .lab .lt { padding-left: 13px; padding-right: 13px; } #stage #hb-heat .lab .lt { padding-left: 20px; padding-right: 20px; }
+    #hb-stone .lt, #hb-map .lt, #hb-fika .lt { min-width: 217px; }
+  }
+  /* Discover MERI: 25% smaller */
+  #pt.sectra { font-size: clamp(24px, 3.75vw, 45px); }
+  /* WhatsApp chat button */
+  #wa { position: absolute; z-index: 12; right: max(24px, env(safe-area-inset-right, 0px)); bottom: calc(var(--foot) + 92px + env(safe-area-inset-bottom, 0px)); width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; color: #fcefdc; text-decoration: none;
+    background: linear-gradient(180deg, #34190b, #2b1509); border: 1px solid rgba(255, 226, 160, .42); box-shadow: 0 0 18px rgba(255, 196, 90, .22), 0 8px 20px rgba(20, 8, 4, .3); transition: transform .3s, box-shadow .3s; }
+  #wa:hover, #wa:focus-visible { transform: scale(1.06); box-shadow: 0 0 22px rgba(255, 210, 120, .4), 0 8px 20px rgba(20, 8, 4, .3); outline: none; }
+  #wa svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  #stage.memopen #wa { opacity: 0; pointer-events: none; }
+  @media (max-width: 760px) { #wa { width: 46px; height: 46px; right: 14px; bottom: calc(var(--foot) + 70px + env(safe-area-inset-bottom, 0px)); } #wa svg { width: 24px; height: 24px; } }
   /* the longer address: two rows on tablets, address wraps on phones */
   @media (max-width: 1100px) and (min-width: 561px) {
     :root { --foot: 72px; }
@@ -965,6 +983,7 @@
       <button class="hub-btn spot for-pil" id="sp-pinfo" type="button" data-go="pinfo" aria-label="MERI Reformer details" tabindex="-1"><span class="ring"></span><span class="ring r2"></span><span class="hl"><img src="assets/ic-stone.png" alt=""></span><span class="tip">MERI Reformer</span></button>
       <button class="hub-btn spot for-spa for-fika" id="sp-fmenu" type="button" data-go="fmenu" aria-label="Fika Cafe menu" tabindex="-1"><span class="ring"></span><span class="ring r2"></span><span class="hl"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h11v4.2A4.8 4.8 0 0 1 11.2 19h-1.4A4.8 4.8 0 0 1 5 14.2z"/><path d="M16 11.2h1.4a2.4 2.4 0 0 1 0 4.8h-1.8"/><path d="M8 3.8c-.9 1.2.9 1.9 0 3.2M12 3.8c-.9 1.2.9 1.9 0 3.2"/><path d="M4 21h13"/></svg></span><span class="tip">Fika Caf&eacute;</span></button>
       <button class="hub-btn spot for-spa for-fika gather" id="sp-gather" type="button" data-go="gather" aria-label="Gatherings: join our community" tabindex="-1"><span class="ring"></span><span class="ring r2"></span><span class="hl"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.4 19.4c.4-3.2 2.7-5.2 5.6-5.2s5.2 2 5.6 5.2"/><circle cx="16.8" cy="9" r="2.4"/><path d="M15.8 14.2c2.6-.3 4.7 1.4 5 4.8"/></svg></span><span class="tip">Gatherings</span></button>
+    <a id="wa" href="https://wa.me/34663496381" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 20.4l1.2-4.3A8.4 8.4 0 1 1 8 19.3z"/><path d="M9.2 8.1c.3-.5.8-.4 1 0l.8 1.7c.1.3 0 .5-.2.7l-.5.6c.8 1.4 1.8 2.3 3.2 3l.6-.6c.2-.2.5-.3.7-.1l1.6.9c.4.2.5.7.1 1.1-.9 1-2.2 1.1-3.5.5-2.2-1-3.9-2.7-4.8-4.9-.4-1 0-1.8.5-2.4z"/></svg></a>
     <footer id="foot" aria-label="MERI contact details">
       <div class="ft-i ft-addr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Velazquez 94 (Entrance on Juan Bravo side), Salamanca, Madrid, 28006</span></div>
       <i class="ft-sep" aria-hidden="true"></i>
@@ -1446,7 +1465,7 @@
   Array.prototype.forEach.call(document.querySelectorAll("#foot a[data-soon]"), function (a) { a.addEventListener("click", function (e) { e.preventDefault(); }); });   // the social links are set later
   var hubEls = { stone: document.getElementById("hb-stone"), map: document.getElementById("hb-map"), fika: document.getElementById("hb-fika"), heat: document.getElementById("hb-heat"), events: document.getElementById("hb-events"), about: document.getElementById("hb-about") };
   var jnui = document.getElementById("jnui"), jnBack = document.getElementById("jn-back");
-  var HUBPT = { stone: { x: 197, y: 257 }, map: { x: 200, y: 325 }, fika: { x: 198, y: 393 }, heat: { x: 892, y: 288 }, events: { x: 668, y: 540 }, about: { x: 1592, y: 296 } };
+  var HUBPT = { stone: { x: 197, y: 257 }, map: { x: 200, y: 325 }, fika: { x: 198, y: 393 }, heat: { x: 892, y: 288 }, events: { x: 1722, y: 400 }, about: { x: 1592, y: 296 } };
   var MEMPT = { x: 372, y: 540 };   // the Memberships pill over the desk   // where each icon sits on the 1920x1080 desk frame
   var JRATE = 3.9;                                                       // playback speed of every journey, three times the first version
   var HEATRATE = JRATE;
@@ -2085,17 +2104,17 @@
   // ---- Classes & Rituals
   var CR = {
     move: [
-      { t: "Yoga Flow", s: "Choreographed Bodyweight Sculpt & Flow", m: "45 min", p: "\u20ac33", img: "assets/cr-flow.webp", k: "yoga" },
-      { t: "Mat Sculpt", s: "Full-Body Toning & Conditioning", m: "45 min", p: "\u20ac33", img: "assets/cr-sculpt.webp", k: "yoga" },
-      { t: "Mat Weights", s: "Weight-Based Strength Training", m: "45 min", p: "\u20ac33", img: "assets/cr-strength.webp", k: "yoga" },
-      { t: "Mat Pilates", s: "Core, Control & Alignment", m: "45 min", p: "\u20ac33", img: "assets/cr-pilates.webp", k: "yoga" },
+      { t: "Yoga Flow", s: "Choreographed Bodyweight Sculpt & Flow", m: "60 min", p: "\u20ac33", img: "assets/cr-flow.webp", k: "yoga" },
+      { t: "Mat Sculpt", s: "Full-Body Toning & Conditioning", m: "50 min", p: "\u20ac33", img: "assets/cr-sculpt.webp", k: "yoga" },
+      { t: "Mat Weights", s: "Weight-Based Strength Training", m: "50 min", p: "\u20ac33", img: "assets/cr-strength.webp", k: "yoga" },
+      { t: "Mat Pilates", s: "Core, Control & Alignment", m: "50 min", p: "\u20ac33", img: "assets/cr-pilates.webp", k: "yoga" },
       { t: "MERI Reformer", s: "Pilates-Based Strength on MERI\u2019s Signature Machine", m: "50 min", p: "\u20ac33", img: "assets/cr-sculptformer.webp", k: "pilates", wide: true }
     ],
     recover: [
       { t: "Finnish Sauna", s: "Traditional Nordic Heat Therapy", m: "30 min", p: "\u20ac30", img: "assets/cr-finnish.webp", k: "sauna" },
-      { t: "Guided Sauna", s: "Expert-Led Finnish Sauna Experience", m: "45 min", p: "\u20ac38", img: "assets/cr-guided.webp", k: "sauna" },
+      { t: "Guided Sauna", s: "Expert-Led Finnish Sauna Experience", m: "50 min", p: "\u20ac42", img: "assets/cr-guided.webp", k: "sauna" },
       { t: "Cold Plunge", s: "Cold-Water Immersion", m: "20 min", p: "\u20ac25", img: "assets/cr-plunge.webp", k: "plunge" },
-      { t: "Nordic Circuit", s: "Finnish Sauna & Cold Plunge", m: "60 min", p: "\u20ac42", img: "assets/cr-circuit.webp", k: "sauna" },
+      { t: "Nordic Circuit", s: "Finnish Sauna & Cold Plunge", m: "50 min", p: "\u20ac42", img: "assets/cr-circuit.webp", k: "sauna" },
       { t: "MERI Ritual", s: "The Signature Nordic Wellness Experience", m: "90 min", p: "\u20ac60", img: "assets/cr-ritual.webp", k: "sauna", wide: true }
     ]
   };
@@ -2149,10 +2168,10 @@
 
   // ---- Mat Classes box: four options, each with a detail bubble on hover (tap on phones)
   var YOGA = [
-    { ic: "waves", t: "Yoga Flow", d: "A dynamic sequence of fluid movements combining strength, mobility and balance.", m: "50 min", p: "\u20ac30" },
-    { ic: "pebbles", t: "Mat Sculpt", d: "Full-body toning and conditioning, built from slow, controlled work on the mat.", m: "45 min", p: "\u20ac33" },
-    { ic: "dumbbell", t: "Mat Strength", d: "Weight-based strength training that builds power, tone and endurance.", m: "45 min", p: "\u20ac33" },
-    { ic: "layers", t: "Mat Pilates", d: "Core, control and alignment in a focused, low-impact Pilates flow.", m: "45 min", p: "\u20ac33" }
+    { ic: "waves", t: "Yoga Flow", d: "A dynamic sequence of fluid movements combining strength, mobility and balance.", m: "60 min", p: "\u20ac30" },
+    { ic: "pebbles", t: "Mat Sculpt", d: "Full-body toning and conditioning, built from slow, controlled work on the mat.", m: "50 min", p: "\u20ac33" },
+    { ic: "dumbbell", t: "Mat Strength", d: "Weight-based strength training that builds power, tone and endurance.", m: "50 min", p: "\u20ac33" },
+    { ic: "layers", t: "Mat Pilates", d: "Core, control and alignment in a focused, low-impact Pilates flow.", m: "50 min", p: "\u20ac33" }
   ];
   var yl = document.getElementById("yb-list"), coarse = window.matchMedia && window.matchMedia("(hover: none)").matches, cur = null;
   function narrow() { return window.innerWidth < 760; }
