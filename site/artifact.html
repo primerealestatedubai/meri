@@ -4,6 +4,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Roboto:wght@300;400;500;700&display=swap">
 <style>
+  @font-face { font-family: "Rundfunk Antiqua"; src: url("assets/fonts/RundfunkAntiqua.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
   /* Layout: one fixed video stage, a tall scroll track drives the camera.
      Single dark look by choice: the video is the design. */
   :root {
@@ -11,8 +12,8 @@
     --paper: #fbf1e4;
     --glow: #f0b56b;
     --mute: rgba(251, 241, 228, 0.82);
-    --display: "Playfair Display", Georgia, "Times New Roman", serif;
-    --sectra: "GT Sectra", "GT Sectra Display", "Playfair Display", Georgia, "Times New Roman", serif;
+    --display: "Rundfunk Antiqua", "Playfair Display", Georgia, "Times New Roman", serif;
+    --sectra: "Rundfunk Antiqua", "Playfair Display", Georgia, "Times New Roman", serif;
     --text: "Roboto", "Helvetica Neue", Arial, sans-serif;
     color-scheme: dark;
   }
@@ -780,7 +781,7 @@
   .ev-cal { flex: none; border-radius: 22px; background: rgba(255, 255, 255, .7); box-shadow: inset 0 0 0 1px rgba(120, 70, 40, .12); padding: 16px 16px 12px; }
   .ev-pic { flex: 1; min-height: 110px; width: 100%; border-radius: 20px; object-fit: cover; display: block; box-shadow: 0 8px 22px rgba(60, 28, 10, .18); }
   .ev-cal-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-  .ev-month { font: italic 500 28px/1 var(--display); letter-spacing: .01em; }
+  .ev-month { font: normal 500 28px/1 var(--display); letter-spacing: .01em; }
   .ev-month span { font: 400 17px var(--text); font-style: normal; margin-left: 8px; color: #6b4a3a; }
   .ev-nav { display: flex; gap: 6px; }
   .ev-nav button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(43, 21, 9, .35); background: #fff; color: #2b1509; cursor: pointer; font: 400 21px/1 var(--text); padding: 0 0 3px; transition: background .2s; }
@@ -794,7 +795,7 @@
   .ev-days button.has::after { content: ""; position: absolute; left: 50%; bottom: 5px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: #2b1509; }
   .ev-days button.has:hover, .ev-days button.has:focus-visible, .ev-days button.sel { background: linear-gradient(180deg, #34190b, #2b1509); color: #fff; outline: none; }
   .ev-days button.has:hover::after, .ev-days button.sel::after, .ev-days button.today.has::after { background: #ffd89a; }
-  .ev-legend { margin-top: 8px; font: italic 400 14px var(--display); color: #4a3528; }
+  .ev-legend { margin-top: 8px; font: normal 400 14px var(--display); color: #4a3528; }
   .ev-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #2b1509; margin-right: 8px; vertical-align: 1px; }
   .ev-list { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 8px 4px 0; margin-right: -8px; display: grid; gap: 10px; align-content: start; }
   .ev-item { display: grid; grid-template-columns: 78px 1fr auto; gap: 14px; align-items: center; padding: 14px 18px 14px 6px; border-radius: 18px; background: rgba(255, 255, 255, .88); box-shadow: 0 2px 10px rgba(80, 40, 16, .08); transition: box-shadow .3s, background .3s; }
@@ -823,7 +824,7 @@
   .ab-h { margin: 8px 0 0; line-height: 0; filter: drop-shadow(0 2px 14px rgba(8, 30, 60, .35)); }
   .ab-h img { display: block; height: 72px; width: auto; margin: 0 auto; }
   .ab-body { padding: 18px 48px 36px; text-align: center; }
-  .ab-lh { margin: 6px 0 12px; font: italic 500 44px/1.1 var(--display); letter-spacing: .005em; color: #2b1509; }
+  .ab-lh { margin: 6px 0 12px; font: normal 500 44px/1.1 var(--display); letter-spacing: .005em; color: #2b1509; }
   .ab-p { max-width: 880px; margin: 0 auto; font: 400 15.5px/1.65 var(--text); color: #2b1d14; }
   .ab-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 20px; margin-top: 24px; }
   .ab-col { position: relative; }
