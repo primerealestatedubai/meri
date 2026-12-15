@@ -897,12 +897,12 @@
   /* Discover MERI: 25% smaller */
   #pt.sectra { font-size: clamp(24px, 3.75vw, 45px); }
   /* WhatsApp chat button */
-  #wa { position: absolute; z-index: 12; right: max(24px, env(safe-area-inset-right, 0px)); bottom: calc(var(--foot) + 92px + env(safe-area-inset-bottom, 0px)); width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; color: #fcefdc; text-decoration: none;
+  #wa { position: absolute; z-index: 12; left: max(24px, env(safe-area-inset-left, 0px)); bottom: calc(var(--foot) + 92px + env(safe-area-inset-bottom, 0px)); width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; color: #fcefdc; text-decoration: none;
     background: linear-gradient(180deg, #34190b, #2b1509); border: 1px solid rgba(255, 226, 160, .42); box-shadow: 0 0 18px rgba(255, 196, 90, .22), 0 8px 20px rgba(20, 8, 4, .3); transition: transform .3s, box-shadow .3s; }
   #wa:hover, #wa:focus-visible { transform: scale(1.06); box-shadow: 0 0 22px rgba(255, 210, 120, .4), 0 8px 20px rgba(20, 8, 4, .3); outline: none; }
   #wa svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
   #stage.memopen #wa { opacity: 0; pointer-events: none; }
-  @media (max-width: 760px) { #wa { width: 46px; height: 46px; right: 14px; bottom: calc(var(--foot) + 70px + env(safe-area-inset-bottom, 0px)); } #wa svg { width: 24px; height: 24px; } }
+  @media (max-width: 760px) { #wa { width: 46px; height: 46px; left: 14px; bottom: calc(var(--foot) + 70px + env(safe-area-inset-bottom, 0px)); } #wa svg { width: 24px; height: 24px; } }
   /* About Us: scrollable, founders first */
   .ab-x { background: rgba(43, 21, 9, .5); border-radius: 50%; line-height: 42px; padding: 0 0 2px; }
   .ab-scroll { overflow-y: auto; max-height: var(--abh, none); overscroll-behavior: contain; scrollbar-width: thin; }
