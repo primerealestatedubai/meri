@@ -948,6 +948,8 @@
   .om-card > p { max-width: 700px; margin: 16px auto 26px; font: 400 15px/1.7 var(--text); color: #3d2c24; }
   .om-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
   .om-item { display: flex; flex-direction: column; cursor: pointer; text-align: left; padding: 7px 7px 15px; overflow: hidden; border: 0; border-radius: 20px; background: linear-gradient(180deg, #f9ece1, #f2dfd0); box-shadow: 0 6px 18px rgba(120, 70, 40, .14), inset 0 0 0 1px rgba(255, 255, 255, .6); color: #2b1810; font: inherit; transition: transform .3s, box-shadow .3s, filter .3s; }
+  .om-item.om-static { cursor: default; }
+  .om-item.om-static:hover { transform: none; box-shadow: none; filter: none; }
   .om-item:hover, .om-item:focus-visible { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(120, 70, 40, .24), 0 0 0 1px rgba(176, 124, 68, .45), inset 0 0 0 1px rgba(255, 255, 255, .7); filter: brightness(1.02); outline: none; }
   .om-item img { display: block; width: 100%; height: 116px; object-fit: cover; border-radius: 14px; margin-bottom: 13px; }
   .om-item .n { display: block; padding: 0 9px; font: 500 22px/1.15 var(--display); color: #2b1810; }
@@ -1166,7 +1168,7 @@
     </div>
     <div id="hallcue"><span>Scroll to continue</span><i></i></div>
     <div id="outmenu" aria-label="Choose where to go"><button class="om-btn" id="om-a" type="button"></button><button class="om-btn" id="om-b" type="button"></button></div>
-    <div id="omri" aria-label="About MERI"><div class="om-card"><h2>MERI Coming to Life</h2><p>Meri was born from the shared vision of two founders brought together by a deep respect for their Finnish heritage and passion for sauna culture, love of Nordic design and longing for community. Their vision is to create spaces where modern life slows down and presence takes root. Together, they&rsquo;ve shaped Meri as an expression of balance - where tradition meets, and where every detail invites restoration.</p><div class="om-grid"><button class="om-item" type="button" data-a="sau"><img src="assets/cr-finnish.webp" alt=""><span class="n">Finnish Sauna</span><span class="s">Traditional Nordic heat therapy</span></button><button class="om-item" type="button" data-a="pln"><img src="assets/cr-plunge.webp" alt=""><span class="n">Cold Plunge</span><span class="s">Cold-water immersion</span></button><button class="om-item" type="button" data-a="mat"><img src="assets/cr-flow.webp" alt=""><span class="n">Mat Classes</span><span class="s">Four ways to build strength, tone and balance</span></button><button class="om-item" type="button" data-a="ref"><img src="assets/cr-sculptformer.webp" alt=""><span class="n">MERI Reformer</span><span class="s">Pilates-based strength on MERI&rsquo;s signature machine</span></button></div></div></div>
+    <div id="omri" aria-label="About MERI"><div class="om-card"><h2>MERI Coming to Life</h2><p>Meri was born from the shared vision of two founders brought together by a deep respect for their Finnish heritage and passion for sauna culture, love of Nordic design and longing for community. Their vision is to create spaces where modern life slows down and presence takes root. Together, they&rsquo;ve shaped Meri as an expression of balance - where tradition meets, and where every detail invites restoration.</p><div class="om-grid"><button class="om-item" type="button" data-a="sau"><img src="assets/cr-finnish.webp" alt=""><span class="n">Finnish Sauna</span><span class="s">Traditional Nordic heat therapy</span></button><button class="om-item" type="button" data-a="pln"><img src="assets/cr-plunge.webp" alt=""><span class="n">Cold Plunge</span><span class="s">Cold-water immersion</span></button><div class="om-item om-static"><img src="assets/cr-flow.webp" alt=""><span class="n">Mat Classes</span><span class="s">Four ways to build strength, tone and balance</span></div><div class="om-item om-static"><img src="assets/cr-sculptformer.webp" alt=""><span class="n">MERI Reformer</span><span class="s">Pilates-based strength on MERI&rsquo;s signature machine</span></div></div></div></div>
     <div id="fcards" aria-label="The founders">
       <article class="fc l"><div class="fc-in"><div class="fc-h"><img src="assets/founder-daniela.webp" alt="Daniela Sevelius"><div><h3>Daniela Sevelius</h3><div class="fc-t">Co-Founder</div></div></div><p>Originally from Finland and now based in Madrid, Daniela brings a unique blend of Nordic roots and global perspective to Meri. With a professional background in real estate finance and development, she has a deep understanding of how space, structure, and energy influence the way we live and feel. Daniela grew up alongside Janna, and their shared vision of creating a sanctuary for restoration and ritual has evolved into what Meri is today, a reflection of their heritage, values, and devotion to intentional living.</p></div></article>
       <article class="fc r"><div class="fc-in"><div class="fc-h"><img src="assets/founder-janna.webp" alt="Janna Larma"><div><h3>Janna Larma</h3><div class="fc-t">Co-Founder</div></div></div><p>Based in London and also originally from Finland, Janna brings a unique blend of movement, mindfulness, and modernity to Meri. With a professional background in the tech industry, she understands how fast-paced our world can be, and the importance of creating intentional spaces to slow down and reconnect. Janna grew up figure skating, and has always been drawn to the intelligence of the body and the rituals that restore it. Her deep love for sauna culture and building community around shared experiences is at the heart of Meri, a place where traditional practices meet contemporary living, and where wellness is woven into every detail.</p></div></article>
@@ -1904,17 +1906,9 @@
     else if (a === "fnd") outTo(OUTT.F, 1.7, "outfounders");
     else if (a === "sau") outTo(OUTT.S, 2.6, "outsauna");
     else if (a === "pln") outToEnd();
-    else if (a === "mat" || a === "ref") outToRoom(a === "mat" ? "yoga" : "pilates");
   }
   omA.addEventListener("click", outPick); omB.addEventListener("click", outPick);
-  Array.prototype.forEach.call(document.querySelectorAll("#omri .om-item"), function (b) { b.addEventListener("click", outPick); });
-  function whenState(s, cb) {   // wait until a journey state has been reached, then carry on
-    var n = 0, t = setInterval(function () { if (jny.state === s && !jny.busy) { clearInterval(t); cb(); } else if (++n > 200) clearInterval(t); }, 120);
-  }
-  function outToRoom(room) {   // Mat Classes and MERI Reformer: back to the desk, then into the Move area and on into that room
-    if (jny.busy || jny.state !== "outdeck") return;
-    outBackFull(function () { go("stone"); whenState("yoin", function () { go(room); }); });
-  }
+  Array.prototype.forEach.call(document.querySelectorAll("#omri .om-item[data-a=sau], #omri .om-item[data-a=pln]"), function (b) { b.addEventListener("click", outPick); });
   function outBackStep() {   // one level back; from the house or the lake view all the way to the desk
     var s = jny.state;
     if (s === "outhouse" || s === "outdeck" || s === "outplay") { outBackFull(); return; }
