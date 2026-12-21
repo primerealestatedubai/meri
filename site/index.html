@@ -920,7 +920,7 @@
   .ab-f p { grid-column: 1 / -1; margin: 0; font: 400 14.5px/1.62 var(--text); color: #2b1d14; }
   @media (max-width: 760px) { .ab-scroll { max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); } .ab-fd { margin: 0 18px; padding: 22px 0 20px; } .ab-fh { font-size: 28px; margin-bottom: 18px; } .ab-fgrid { grid-template-columns: 1fr; gap: 26px 0; } .ab-f { grid-template-columns: 92px minmax(0, 1fr); } .ab-f img { width: 92px; height: 92px; } .ab-f h4 { font-size: 24px; } .ab-ft { font-size: 11px; } .ab-f p { font-size: 14px; } }
   /* ---- About: the walk outdoors, the two choices at the house, the founders inside ---- */
-  #outmenu { position: absolute; z-index: 9; left: 50%; top: 42%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 16px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .5s, visibility .5s; }
+  #outmenu { position: absolute; z-index: 9; left: 51.5%; top: 73.9%; transform: translate(-50%, -50%); display: flex; flex-direction: row; align-items: center; gap: 16px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .5s, visibility .5s; }
   #stage.s-omenu #outmenu { opacity: 1; visibility: visible; pointer-events: auto; }
   .om-btn { min-width: 232px; padding: 12px 26px; border-radius: 999px; border: 1px solid rgba(255, 226, 160, .42); background: var(--gl-bg); -webkit-backdrop-filter: blur(3px) brightness(.5); backdrop-filter: blur(3px) brightness(.5); color: var(--paper); cursor: pointer; font: 400 14.3px var(--text); letter-spacing: .22em; text-transform: uppercase; text-align: center; box-shadow: 0 8px 22px rgba(28, 10, 2, .3), 0 0 18px rgba(255, 196, 90, .18); transition: transform .3s, box-shadow .3s; }
   .om-btn:hover, .om-btn:focus-visible { transform: scale(1.04); box-shadow: 0 8px 22px rgba(28, 10, 2, .3), 0 0 26px rgba(255, 210, 120, .4); outline: none; }
@@ -935,7 +935,7 @@
   .fc p { margin: 0; font: 400 14.2px/1.6 var(--text); color: rgba(252, 239, 220, .94); }
   @media (prefers-reduced-motion: reduce) { .fc-in { animation: none; } }
   @media (max-width: 760px) {
-    #outmenu { gap: 12px; } .om-btn { min-width: 176px; padding: 11px 18px; font-size: 12px; letter-spacing: .16em; }
+    #outmenu { gap: 12px; flex-direction: column; left: 50%; top: 42%; } .om-btn { min-width: 176px; padding: 11px 18px; font-size: 12px; letter-spacing: .16em; }
     #fcards { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 12px; padding: 112px 14px calc(var(--foot) + 78px + env(safe-area-inset-bottom, 0px)); }
     .fc-in { padding: 14px 16px 16px; border-radius: 18px; } .fc-h { gap: 12px; margin-bottom: 9px; } .fc-h img { width: 60px; height: 60px; border-radius: 12px; } .fc-h h3 { font-size: 22px; } .fc-t { font-size: 10.5px; margin-top: 4px; } .fc p { font-size: clamp(10.6px, 1.45vh, 12.2px); line-height: 1.5; }
   }
@@ -1813,7 +1813,7 @@
   // and from the house it plays everything in reverse to the desk. Both clips load in the background as soon as the page is ready
   // (the small zoom clip first), so the click starts at once.
   var OUT_RATE = 3.5, OUT_BACK = 7.0, OUT_BACK_S = 2.4;
-  var OUTT = { H: 5.0, F: 9.0417, D: 13.0833, X: 21.125, S: 27.1667, P: 27.2083, E: 31.2083 };   // times in the walk clip (six 1080p segments joined): the house, the founders' living room, the terrace/deck, the sauna exterior (end of segment 4), the sauna room (end of segment 5, the branch), the start of the island segment 6, the wide island view
+  var OUTT = { H: 6.0, F: 10.0417, D: 14.0833, X: 22.125, S: 28.1667, P: 28.2083, E: 32.2083 };   // times in the walk clip (six 1080p segments joined): the house, the founders' living room, the terrace/deck, the sauna exterior (end of segment 4), the sauna room (end of segment 5, the branch), the start of the island segment 6, the wide island view
   var vid5 = document.getElementById("vid5");
   var out = { zoom: { el: vid4, src: "assets/out-zoom.mp4", ready: false, loading: false, cbs: [], fails: [] }, walk: { el: vid5, src: "assets/out-walk.mp4", ready: false, loading: false, cbs: [], fails: [] }, timer: 0, zEnd: 6.95 };
   var omA = document.getElementById("om-a"), omB = document.getElementById("om-b");
