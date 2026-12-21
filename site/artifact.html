@@ -1797,7 +1797,7 @@
   // and from the house it plays everything in reverse to the desk. Both clips load in the background as soon as the page is ready
   // (the small zoom clip first), so the click starts at once.
   var OUT_RATE = 3.5, OUT_BACK = 7.0, OUT_BACK_S = 2.4;
-  var OUTT = { H: 5.0, F: 9.3, D: 13.6, S: 24.2, E: 34.1 };   // times in the walk clip: the house, the founders' living room, the deck, the boardwalk, the sauna room
+  var OUTT = { H: 5.0, F: 9.0417, D: 13.0833, X: 21.125, S: 27.1667, P: 27.2083, E: 31.2083 };   // times in the walk clip (six 1080p segments joined): the house, the founders' living room, the terrace/deck, the sauna exterior (end of segment 4), the sauna room (end of segment 5, the branch), the start of the island segment 6, the wide island view
   var vid5 = document.getElementById("vid5");
   var out = { zoom: { el: vid4, src: "assets/out-zoom.mp4", ready: false, loading: false, cbs: [], fails: [] }, walk: { el: vid5, src: "assets/out-walk.mp4", ready: false, loading: false, cbs: [], fails: [] }, timer: 0, zEnd: 6.95 };
   var omA = document.getElementById("om-a"), omB = document.getElementById("om-b");
@@ -1868,12 +1868,26 @@
     stage.classList.remove("s-omenu", "s-omri", "s-fcards"); ui(false, false);
     playTo(vid5, vid5.currentTime, to, null, function () { outShow(state); }, rate);
   }
+  function outToEnd() {   // Cold Plunge: along the shore to the sauna exterior (segment 4), then straight on to the island view (segment 6), which starts on the same exterior frame
+    if (jny.busy) return;
+    stage.classList.remove("s-omenu", "s-omri", "s-fcards"); ui(false, false);
+    playTo(vid5, vid5.currentTime, OUTT.X, null, function () {
+      playTo(vid5, OUTT.P, OUTT.E, null, function () { outShow("outend"); }, 2.2);
+    }, 2.6);
+  }
+  function outBackEnd() {   // reverse of the above: the island view back to the sauna exterior, then back along the shore to the terrace
+    if (jny.busy) return;
+    stage.classList.remove("s-omenu", "s-omri", "s-fcards"); ui(false, false);
+    playTo(vid5, vid5.currentTime, OUTT.P, null, function () {
+      playTo(vid5, OUTT.X, OUTT.D, null, function () { outShow("outdeck"); }, 2.8);
+    }, 3.0);
+  }
   function outPick(e) {
     var a = e.currentTarget.getAttribute("data-a");
     if (a === "rit") outTo(OUTT.D, 3.2, "outdeck");
     else if (a === "fnd") outTo(OUTT.F, 1.7, "outfounders");
     else if (a === "sau") outTo(OUTT.S, 2.6, "outsauna");
-    else if (a === "pln") outTo(OUTT.E, 3.8, "outend");
+    else if (a === "pln") outToEnd();
     else if (a === "mat" || a === "ref") outToRoom(a === "mat" ? "yoga" : "pilates");
   }
   omA.addEventListener("click", outPick); omB.addEventListener("click", outPick);
@@ -1891,7 +1905,7 @@
     if (jny.busy) return;
     if (s === "outfounders") outTo(OUTT.H, 2.4, "outhouse");
     else if (s === "outsauna") outTo(OUTT.D, 2.8, "outdeck");
-    else if (s === "outend") outTo(OUTT.D, 6.0, "outdeck");
+    else if (s === "outend") outBackEnd();
   }
   function outBackFull(after) {   // fast reverse to the desk, across both clips, never longer than OUT_BACK_S
     if (!jny.active || (jny.state !== "outplay" && jny.state !== "outhouse" && jny.state !== "outdeck")) return;
