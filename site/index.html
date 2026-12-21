@@ -286,10 +286,6 @@
   #hallcue { position: absolute; z-index: 7; left: 50%; bottom: calc(92px + var(--foot) + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); opacity: 0; pointer-events: none; transition: opacity .6s; display: flex; flex-direction: column; align-items: center; gap: 12px; font-family: var(--text); font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--paper); text-shadow: 0 1px 14px rgba(20, 12, 7, .85); }
   #hallcue i { width: 1px; height: 38px; background: linear-gradient(var(--paper), transparent); animation: drip 1.9s ease-in-out infinite; }
   #stage.jny.s-hall:not(.s-hallscroll) #hallcue { opacity: 1; }
-  #outcue { position: absolute; z-index: 7; left: 50%; bottom: calc(92px + var(--foot) + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); opacity: 0; pointer-events: none; transition: opacity .6s; display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--paper); font: 400 11px var(--text); letter-spacing: .3em; text-transform: uppercase; text-shadow: 0 1px 12px rgba(20, 12, 7, .6); }
-  #outcue i { width: 1px; height: 38px; background: linear-gradient(var(--paper), transparent); animation: drip 1.9s ease-in-out infinite; }
-  #stage.jny.s-outscroll:not(.s-outmoving) #outcue { opacity: 1; }
-  @media (prefers-reduced-motion: reduce) { #outcue i { animation: none; } }
   /* second pill in the sauna and cold plunge room */
   .jn-row { display: flex; gap: 12px; align-items: center; justify-content: center; pointer-events: none; }
   .jn-row > * { pointer-events: auto; }
@@ -767,10 +763,10 @@
 
 
   /* ============ Events and About us pop-ups: same design family as Classes & Rituals ============ */
-  #ev, #ab { position: fixed; inset: 0; z-index: 31; display: none; place-items: center; padding: 12px; box-sizing: border-box; background: rgba(46, 24, 10, .4); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); opacity: 0; transition: opacity .35s; overflow: hidden; }
-  #ev.show, #ab.show { display: grid; } #ev.vis, #ab.vis { opacity: 1; }
-  .ev-card, .ab-card { position: relative; box-sizing: border-box; border-radius: 30px; overflow: hidden; color: #2b1509; box-shadow: 0 40px 100px rgba(30, 12, 4, .5), inset 0 0 0 1px rgba(255, 255, 255, .45); transform: translateY(16px) scale(.98); transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
-  #ev.vis .ev-card, #ab.vis .ab-card { transform: none; }
+  #ev { position: fixed; inset: 0; z-index: 31; display: none; place-items: center; padding: 12px; box-sizing: border-box; background: rgba(46, 24, 10, .4); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); opacity: 0; transition: opacity .35s; overflow: hidden; }
+  #ev.show { display: grid; } #ev.vis { opacity: 1; }
+  .ev-card { position: relative; box-sizing: border-box; border-radius: 30px; overflow: hidden; color: #2b1509; box-shadow: 0 40px 100px rgba(30, 12, 4, .5), inset 0 0 0 1px rgba(255, 255, 255, .45); transform: translateY(16px) scale(.98); transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+  #ev.vis .ev-card { transform: none; }
   .ev-x { position: absolute; top: 18px; right: 20px; z-index: 3; width: 42px; height: 42px; border: 0; border-radius: 50%; background: rgba(251, 241, 228, .92); color: #2b1509; font: 300 30px/1 var(--text); cursor: pointer; padding: 0 0 3px; transition: background .25s; box-shadow: 0 2px 10px rgba(40, 16, 6, .18); }
   .ev-x:hover, .ev-x:focus-visible { background: #fff; outline: none; }
   /* events */
@@ -818,25 +814,6 @@
   .ev-res:hover, .ev-res:focus-visible { filter: brightness(1.25); transform: translateY(-1px); outline: none; }
   .ev-note { flex: none; min-height: 20px; margin: 10px 0 0; text-align: center; font: 400 13.5px var(--text); color: #2b1509; }
   /* about us: one page, no scrolling on a computer (the card is scaled to fit the screen) */
-  .ab-card { flex: none; width: 1000px; background: #fff; }
-  .ab-x { position: absolute; top: 14px; right: 18px; z-index: 3; width: 46px; height: 46px; border: 0; background: none; color: #fff; font: 200 46px/1 var(--text); cursor: pointer; padding: 0 0 4px; text-shadow: 0 1px 8px rgba(10, 30, 60, .45); transition: transform .25s; }
-  .ab-x:hover, .ab-x:focus-visible { transform: scale(1.12); outline: none; }
-  .ab-hero { position: relative; height: 290px; overflow: hidden; }
-  .ab-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; display: block; }
-  .ab-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 30, 60, .28), rgba(8, 30, 60, 0) 55%); }
-  .ab-t { position: absolute; z-index: 1; left: 0; right: 0; top: 54px; text-align: center; color: #fff; }
-  .ab-k { font: 400 17px var(--text); letter-spacing: .5em; text-indent: .5em; text-transform: uppercase; }
-  .ab-h { margin: 8px 0 0; line-height: 0; filter: drop-shadow(0 2px 14px rgba(8, 30, 60, .35)); }
-  .ab-h img { display: block; height: 72px; width: auto; margin: 0 auto; }
-  .ab-body { padding: 18px 48px 36px; text-align: center; }
-  .ab-lh { margin: 6px 0 12px; font: normal 500 44px/1.1 var(--display); letter-spacing: .005em; color: #2b1509; }
-  .ab-p { max-width: 880px; margin: 0 auto; font: 400 15.5px/1.65 var(--text); color: #2b1d14; }
-  .ab-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 20px; margin-top: 24px; }
-  .ab-col { position: relative; }
-  .ab-col img { display: block; width: 100%; height: 236px; object-fit: cover; }
-  .ab-col h3 { margin: 14px 0 6px; font: 400 31px/1 var(--display); letter-spacing: .14em; text-indent: .14em; text-transform: uppercase; color: #2b1509; }
-  .ab-col p { margin: 0 auto; max-width: 250px; font: 400 15px/1.45 var(--text); color: #2b1d14; }
-  .ab-col + .ab-col::before { content: ""; position: absolute; left: -10px; top: 256px; bottom: 0; width: 1px; background: rgba(43, 21, 9, .22); }
   @media (max-width: 900px) {
     .ev-card { height: calc(100vh - 24px); height: calc(100dvh - 24px); padding: 22px 18px 18px; border-radius: 24px; overflow-y: auto; display: block; }
     .ev-card::before { opacity: .14; }
@@ -846,10 +823,6 @@
     .ev-item { grid-template-columns: 62px 1fr; } .ev-side { grid-column: 1 / -1; grid-template-columns: 1fr auto; align-items: center; justify-items: start; }
     .ev-date b { font-size: 30px; } .ev-t { font-size: 19px; }
     .ev-x { top: 14px; right: 14px; width: 36px; height: 36px; }
-    .ab-card { width: min(350px, calc(100vw - 24px)); border-radius: 24px; }
-    .ab-hero { height: 160px; } .ab-t { top: 30px; } .ab-k { font-size: 12px; } .ab-h img { height: 42px; } .ab-x { top: 8px; right: 10px; width: 38px; height: 38px; font-size: 38px; }
-    .ab-body { padding: 14px 18px 24px; } .ab-lh { font-size: 27px; } .ab-p { font-size: 14px; }
-    .ab-cols { grid-template-columns: 1fr; gap: 22px 0; margin-top: 18px; } .ab-col img { height: 150px; } .ab-col h3 { font-size: 26px; } .ab-col + .ab-col::before { display: none; }
   }
     /* the front desk buttons and the two top buttons have no icons; the room buttons and Classic view keep theirs */
   #stage #bar a svg.gi, #stage #hb-stone .lab .lt .gi, #stage #hb-map .lab .lt .gi, #stage #hb-fika .lab .lt .gi, #stage #hb-heat .lab .lt .gi, #stage #hb-events .lab .lt .gi, #stage #hb-about .lab .lt .gi, #stage #mem-btn .lab .lt .gi { display: none; }
@@ -910,18 +883,30 @@
   #wa.on { opacity: 1; visibility: visible; pointer-events: auto; }
   #stage.jny #wa, #stage.memopen #wa { opacity: 0; visibility: hidden; pointer-events: none; transition: none; }
   @media (max-width: 760px) { #wa { width: 46px; height: 46px; right: 14px; bottom: calc(var(--foot) + 70px + env(safe-area-inset-bottom, 0px)); } #wa svg { width: 24px; height: 24px; } }
-  /* About Us: scrollable, founders first */
-  .ab-x { background: rgba(43, 21, 9, .5); border-radius: 50%; line-height: 42px; padding: 0 0 2px; }
-  .ab-scroll { overflow-y: auto; max-height: var(--abh, none); overscroll-behavior: contain; scrollbar-width: thin; }
-  .ab-fd { margin: 0 48px; padding: 34px 0 30px; border-bottom: 1px solid rgba(43, 21, 9, .14); text-align: center; }
-  .ab-fh { margin: 0 0 24px; font: 400 40px/1.1 var(--display); letter-spacing: .01em; color: #2b1509; }
-  .ab-fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; text-align: left; align-items: start; }
-  .ab-f { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px 18px; align-items: center; align-content: start; }
-  .ab-f img { width: 120px; height: 120px; object-fit: cover; border-radius: 16px; display: block; }
-  .ab-f h4 { margin: 0; font: 400 30px/1.1 var(--display); color: #2b1509; }
-  .ab-ft { margin-top: 7px; font: 400 12.5px var(--text); letter-spacing: .26em; text-transform: uppercase; color: #6b5547; }
-  .ab-f p { grid-column: 1 / -1; margin: 0; font: 400 14.5px/1.62 var(--text); color: #2b1d14; }
-  @media (max-width: 760px) { .ab-scroll { max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); } .ab-fd { margin: 0 18px; padding: 22px 0 20px; } .ab-fh { font-size: 28px; margin-bottom: 18px; } .ab-fgrid { grid-template-columns: 1fr; gap: 26px 0; } .ab-f { grid-template-columns: 92px minmax(0, 1fr); } .ab-f img { width: 92px; height: 92px; } .ab-f h4 { font-size: 24px; } .ab-ft { font-size: 11px; } .ab-f p { font-size: 14px; } }
+  /* ---- About: the walk outdoors, the two choices at the house, the founders inside ---- */
+  #outmenu { position: absolute; z-index: 9; left: max(28px, env(safe-area-inset-left, 0px)); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 16px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .5s, visibility .5s; }
+  #stage.s-omenu #outmenu { opacity: 1; visibility: visible; pointer-events: auto; }
+  .om-btn { min-width: 232px; padding: 12px 26px; border-radius: 999px; border: 1px solid rgba(255, 226, 160, .42); background: var(--gl-bg); -webkit-backdrop-filter: blur(3px) brightness(.5); backdrop-filter: blur(3px) brightness(.5); color: var(--paper); cursor: pointer; font: 400 14.3px var(--text); letter-spacing: .22em; text-transform: uppercase; text-align: center; box-shadow: 0 8px 22px rgba(28, 10, 2, .3), 0 0 18px rgba(255, 196, 90, .18); transition: transform .3s, box-shadow .3s; }
+  .om-btn:hover, .om-btn:focus-visible { transform: scale(1.04); box-shadow: 0 8px 22px rgba(28, 10, 2, .3), 0 0 26px rgba(255, 210, 120, .4); outline: none; }
+  #fcards { position: absolute; inset: 0; z-index: 8; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .8s .2s, visibility .8s .2s; }
+  #stage.s-fcards #fcards { opacity: 1; visibility: visible; }
+  .fc { position: absolute; top: 50%; transform: translateY(-50%); width: clamp(290px, 29vw, 440px); }
+  .fc.l { left: max(4.5vw, env(safe-area-inset-left, 0px)); } .fc.r { right: max(4.5vw, env(safe-area-inset-right, 0px)); }
+  .fc-in { padding: 22px 24px 24px; border-radius: 22px; border: 1px solid rgba(255, 226, 160, .38); background: linear-gradient(180deg, rgba(62, 34, 18, .8), rgba(36, 19, 9, .86)); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #fcefdc; box-shadow: 0 22px 60px rgba(18, 7, 3, .45), inset 0 1px 0 rgba(255, 240, 215, .22); animation: fcfloat 7s ease-in-out infinite; }
+  .fc.r .fc-in { animation-duration: 8.4s; animation-delay: -3.2s; }
+  @keyframes fcfloat { 0%, 100% { transform: translateY(-7px); } 50% { transform: translateY(7px); } }
+  .fc-h { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+  .fc-h img { width: 92px; height: 92px; border-radius: 16px; object-fit: cover; flex: none; display: block; }
+  .fc-h h3 { margin: 0; font: 400 28px/1.1 var(--display); color: #fff3e0; }
+  .fc-t { margin-top: 7px; font: 400 12px var(--text); letter-spacing: .26em; text-transform: uppercase; color: #f0d3a8; }
+  .fc p { margin: 0; font: 400 14.2px/1.6 var(--text); color: rgba(252, 239, 220, .94); }
+  @media (prefers-reduced-motion: reduce) { .fc-in { animation: none; } }
+  @media (max-width: 760px) {
+    #outmenu { left: max(14px, env(safe-area-inset-left, 0px)); gap: 12px; } .om-btn { min-width: 176px; padding: 11px 18px; font-size: 12px; letter-spacing: .16em; }
+    #fcards { display: flex; flex-direction: column; justify-content: center; gap: 12px; box-sizing: border-box; padding: 112px 14px calc(var(--foot) + 78px + env(safe-area-inset-bottom, 0px)); }
+    .fc { position: static; width: auto; transform: none; }
+    .fc-in { padding: 14px 16px 16px; border-radius: 18px; } .fc-h { gap: 12px; margin-bottom: 9px; } .fc-h img { width: 60px; height: 60px; border-radius: 12px; } .fc-h h3 { font-size: 22px; } .fc-t { font-size: 10.5px; margin-top: 4px; } .fc p { font-size: clamp(10.6px, 1.45vh, 12.2px); line-height: 1.5; }
+  }
   /* the longer address: two rows on tablets, address wraps on phones */
   @media (max-width: 1100px) and (min-width: 561px) {
     :root { --foot: 72px; }
@@ -1000,16 +985,16 @@
       <button class="hub-btn spot for-spa for-fika gather" id="sp-gather" type="button" data-go="gather" aria-label="Gatherings: join our community" tabindex="-1"><span class="ring"></span><span class="ring r2"></span><span class="hl"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.4 19.4c.4-3.2 2.7-5.2 5.6-5.2s5.2 2 5.6 5.2"/><circle cx="16.8" cy="9" r="2.4"/><path d="M15.8 14.2c2.6-.3 4.7 1.4 5 4.8"/></svg></span><span class="tip">Gatherings</span></button>
     <a id="wa" href="https://wa.me/34663496381" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 20.4l1.2-4.3A8.4 8.4 0 1 1 8 19.3z"/><path d="M9.2 8.1c.3-.5.8-.4 1 0l.8 1.7c.1.3 0 .5-.2.7l-.5.6c.8 1.4 1.8 2.3 3.2 3l.6-.6c.2-.2.5-.3.7-.1l1.6.9c.4.2.5.7.1 1.1-.9 1-2.2 1.1-3.5.5-2.2-1-3.9-2.7-4.8-4.9-.4-1 0-1.8.5-2.4z"/></svg></a>
     <footer id="foot" aria-label="MERI contact details">
-      <div class="ft-i ft-addr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Vel&aacute;squez 94 (Entrance on Juan Bravo side), Salamanca, Madrid, 28006</span></div>
+      <a class="ft-i ft-addr" href="https://maps.app.goo.gl/FnvnXz7d2WHh62Q78" target="_blank" rel="noopener" aria-label="Open the address in Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Vel&aacute;squez 94 (Entrance on Juan Bravo side), Salamanca, Madrid, 28006</span></a>
       <i class="ft-sep" aria-hidden="true"></i>
       <div class="ft-ct">
-        <a class="ft-i" href="tel:+34663496381"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.4 4.1-2 1.3a11 11 0 0 0 5.1 5.1l1.3-2 4.1 1.4v3a2.3 2.3 0 0 1-2.5 2.3C10.6 19.2 4.8 13.4 4.3 6A2.3 2.3 0 0 1 6.6 3.5z"/></svg><span>+34 663 496 381</span></a>
+        <a class="ft-i" href="https://wa.me/34663496381" target="_blank" rel="noopener" aria-label="Chat on WhatsApp: +34 663 496 381"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 20.4l1.2-4.3A8.4 8.4 0 1 1 8 19.3z"/><path d="M9.2 8.1c.3-.5.8-.4 1 0l.8 1.7c.1.3 0 .5-.2.7l-.5.6c.8 1.4 1.8 2.3 3.2 3l.6-.6c.2-.2.5-.3.7-.1l1.6.9c.4.2.5.7.1 1.1-.9 1-2.2 1.1-3.5.5-2.2-1-3.9-2.7-4.8-4.9-.4-1 0-1.8.5-2.4z"/></svg><span>+34 663 496 381</span></a>
         <i class="ft-sep" aria-hidden="true"></i>
         <a class="ft-i" href="mailto:reception@wearemeri.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="5.5" width="17.6" height="13" rx="2.2"/><path d="M4 7.5l8 6 8-6"/></svg><span>reception@wearemeri.com</span></a>
       </div>
       <i class="ft-sep" aria-hidden="true"></i>
       <div class="ft-soc">
-        <a href="#" data-soon aria-label="Instagram" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.instagram.com/wearemeri/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg></a>
         <a href="#" data-soon aria-label="LinkedIn" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 9.6v9M5.2 5.4v.3M9.8 18.6v-9M9.8 13.4c0-2.4 1.6-3.8 3.7-3.8 2.2 0 3.4 1.4 3.4 4v5"/></svg></a>
         <a href="#" data-soon aria-label="TikTok" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5v11.2a3.7 3.7 0 1 1-3.7-3.7"/><path d="M14 3.5c.3 2.4 1.9 4.2 4.5 4.4"/></svg></a>
         <a href="#" data-soon aria-label="YouTube" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="5.8" width="18.4" height="12.4" rx="3.6"/><path d="M10.2 9.3v5.4l4.6-2.7z" fill="currentColor"/></svg></a>
@@ -1088,31 +1073,6 @@
         <p class="ev-note" id="ev-note" aria-live="polite"></p>
       </div>
     </div>
-    <div id="ab" role="dialog" aria-modal="true" aria-label="About MERI" aria-hidden="true">
-      <div class="ab-card">
-        <button class="ab-x" type="button" aria-label="Close">&times;</button>
-        <div class="ab-scroll">
-        <div class="ab-hero"><img src="assets/about-hero.webp" alt=""><div class="ab-t"><div class="ab-k">About</div><h2 class="ab-h"><img src="assets/logo.png" alt="MERI"></h2></div></div>
-        <section class="ab-fd" aria-labelledby="ab-fdh">
-          <h3 class="ab-fh" id="ab-fdh">The Founders</h3>
-          <div class="ab-fgrid">
-            <article class="ab-f"><img src="assets/founder-daniela.webp" alt="Daniela Sevelius"><div><h4>Daniela Sevelius</h4><div class="ab-ft">Co-Founder</div></div><p>Originally from Finland and now based in Madrid, Daniela brings a unique blend of Nordic roots and global perspective to Meri. With a professional background in real estate finance and development, she has a deep understanding of how space, structure, and energy influence the way we live and feel. Daniela grew up alongside Janna, and their shared vision of creating a sanctuary for restoration and ritual has evolved into what Meri is today, a reflection of their heritage, values, and devotion to intentional living.</p></article>
-            <article class="ab-f"><img src="assets/founder-janna.webp" alt="Janna Larma"><div><h4>Janna Larma</h4><div class="ab-ft">Co-Founder</div></div><p>Based in London and also originally from Finland, Janna brings a unique blend of movement, mindfulness, and modernity to Meri. With a professional background in the tech industry, she understands how fast-paced our world can be, and the importance of creating intentional spaces to slow down and reconnect. Janna grew up figure skating, and has always been drawn to the intelligence of the body and the rituals that restore it. Her deep love for sauna culture and building community around shared experiences is at the heart of Meri, a place where traditional practices meet contemporary living, and where wellness is woven into every detail.</p></article>
-          </div>
-        </section>
-        <div class="ab-body">
-          <h3 class="ab-lh">The Nordic Wellness Lifestyle.</h3>
-          <p class="ab-p">A sanctuary in the heart of Madrid, where movement, recovery and meaningful connection come together. Inspired by Nordic traditions, MERI invites you to find balance through intentional movement, restorative rituals and everyday moments of connection.</p>
-          <div class="ab-cols">
-            <div class="ab-col"><img src="assets/about-move.webp" alt=""><h3>Move</h3><p>Strength, balance and mindful movement.</p></div>
-            <div class="ab-col"><img src="assets/about-recover.webp" alt=""><h3>Recover</h3><p>Nordic sauna and cold plunge rituals.</p></div>
-            <div class="ab-col"><img src="assets/about-connect.webp" alt=""><h3>Connect</h3><p>Fika, community and meaningful moments.</p></div>
-          </div>
-        </div>
-        </div>
-      </div>
-    </div>
-
     <div id="sm" role="dialog" aria-modal="true" aria-label="Studio map" aria-hidden="true">
       <button id="sm-x" type="button" aria-label="Close the studio map">&times;</button>
       <div id="sm-scroll"><div id="sm-wrap"><svg id="sm-base" viewBox="50 50 1580 745" aria-hidden="true"></svg><div id="sm-shade"></div><svg id="sm-svg" viewBox="50 50 1580 745" role="group" aria-label="Floor plan of the MERI studio"></svg></div></div>
@@ -1130,7 +1090,11 @@
       </div>
     </div>
     <div id="hallcue"><span>Scroll to continue</span><i></i></div>
-    <div id="outcue" aria-hidden="true"><span>Scroll to continue</span><i></i></div>
+    <div id="outmenu" aria-label="Choose where to go"><button class="om-btn" id="om-a" type="button"></button><button class="om-btn" id="om-b" type="button"></button></div>
+    <div id="fcards" aria-label="The founders">
+      <article class="fc l"><div class="fc-in"><div class="fc-h"><img src="assets/founder-daniela.webp" alt="Daniela Sevelius"><div><h3>Daniela Sevelius</h3><div class="fc-t">Co-Founder</div></div></div><p>Originally from Finland and now based in Madrid, Daniela brings a unique blend of Nordic roots and global perspective to Meri. With a professional background in real estate finance and development, she has a deep understanding of how space, structure, and energy influence the way we live and feel. Daniela grew up alongside Janna, and their shared vision of creating a sanctuary for restoration and ritual has evolved into what Meri is today, a reflection of their heritage, values, and devotion to intentional living.</p></div></article>
+      <article class="fc r"><div class="fc-in"><div class="fc-h"><img src="assets/founder-janna.webp" alt="Janna Larma"><div><h3>Janna Larma</h3><div class="fc-t">Co-Founder</div></div></div><p>Based in London and also originally from Finland, Janna brings a unique blend of movement, mindfulness, and modernity to Meri. With a professional background in the tech industry, she understands how fast-paced our world can be, and the importance of creating intentional spaces to slow down and reconnect. Janna grew up figure skating, and has always been drawn to the intelligence of the body and the rituals that restore it. Her deep love for sauna culture and building community around shared experiences is at the heart of Meri, a place where traditional practices meet contemporary living, and where wellness is woven into every detail.</p></div></article>
+    </div>
     <div id="jnui" aria-hidden="true">
       <div class="jn-row"><button class="jn-back jn-move" id="jn-move" type="button"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.8" rx="3.2" ry="2.1"/><ellipse cx="12" cy="11.4" rx="5.3" ry="2.9"/><ellipse cx="12" cy="17.9" rx="7.6" ry="3.3"/></svg><span>Move</span></button><button class="jn-back" id="jn-back" type="button"><span class="jl">Back to reception</span><svg class="ga" viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8h23M18.5 2 25 8l-6.5 6"/></svg></button><button class="jn-back jn-recov" id="jn-recov" type="button" tabindex="-1"><span>Recover</span></button></div>
     </div>
@@ -1536,7 +1500,8 @@
     }
   }
   Object.keys(hubEls).forEach(function (k) {
-    if (k === "events" || k === "about") { hubEls[k].addEventListener("click", function () { var fn = window[k === "events" ? "meriEvents" : "meriAbout"]; if (fn) fn(); }); return; }
+    if (k === "events") { hubEls[k].addEventListener("click", function () { var fn = window.meriEvents; if (fn) fn(); }); return; }
+    if (k === "about") { hubEls[k].addEventListener("click", function () { goOut(); }); return; }
     var b = hubEls[k];
     b.addEventListener("mouseenter", function () { if (!jny.active) stage.classList.add("lean-" + k); });
     b.addEventListener("mouseleave", function () { stage.classList.remove("lean-" + k); });
@@ -1759,17 +1724,18 @@
       setTimeout(cb, 500);
     })();
   }
-  // Outdoors: click the framed birch photograph on the desk wall. The zoom clip (out-zoom.mp4) plays by itself, the camera goes
+  // Outdoors: click the framed birch photograph on the desk wall, or the About us pill. The zoom clip (out-zoom.mp4) plays by itself, the camera goes
   // into the picture and arrives in the forest. At that frame the walk clip (out-walk.mp4, the same take cut at a frame boundary)
-  // takes over without a gap and the visitor scrolls (wheel, swipe, arrow keys, space) through the forest, the house, the deck, the
-  // sauna and out again, towards the pier and the wide view; OUT_PX is the wheel distance for the whole walk. Back plays it all
-  // in reverse, across both clips, in at most OUT_BACK_S seconds. Both clips load in the background as soon as the page is ready
-  // (the small zoom clip first), so the click starts at once. The dissolve near the end of the walk (about 29 s in) is a placeholder
-  // for the sauna-exit-to-pier clips that are still to come.
-  var OUT_RATE = 3.5, OUT_BACK = 7.0, OUT_BACK_S = 2.4, OUT_PX = 13000, OUT_STEP = 0.0024;   // OUT_PX: wheel distance for the whole walk; OUT_STEP: the most the walk may move per frame; OUT_BACK_S: the longest the fast reverse takes
-  var osc = { p: 0, shown: 0, raf: 0 };
+  // takes over without a gap and the camera walks up to the house. There it stops and two choices appear on the left: MERI Rituals and Founders.
+  // Rituals fast-forwards through the house to the deck above the lake; there the choices become Sauna (on into the sauna room) and Cold Plunge
+  // (out onto the boardwalk). Founders goes into the living room, where the two founder cards hover. The Back button steps back one level at a time
+  // and from the house it plays everything in reverse to the desk. Both clips load in the background as soon as the page is ready
+  // (the small zoom clip first), so the click starts at once.
+  var OUT_RATE = 3.5, OUT_BACK = 7.0, OUT_BACK_S = 2.4;
+  var OUTT = { H: 5.0, F: 9.3, D: 13.6, P: 17.8, S: 24.2 };   // times in the walk clip: the house, the founders' living room, the deck, the boardwalk, the sauna room
   var vid5 = document.getElementById("vid5");
-  var out = { zoom: { el: vid4, src: "assets/out-zoom.mp4", ready: false, loading: false, cbs: [], fails: [] }, walk: { el: vid5, src: "assets/out-walk.mp4", ready: false, loading: false, cbs: [], fails: [] }, timer: 0, zEnd: 6.95, wEnd: 34.2 };
+  var out = { zoom: { el: vid4, src: "assets/out-zoom.mp4", ready: false, loading: false, cbs: [], fails: [] }, walk: { el: vid5, src: "assets/out-walk.mp4", ready: false, loading: false, cbs: [], fails: [] }, timer: 0, zEnd: 6.95 };
+  var omA = document.getElementById("om-a"), omB = document.getElementById("om-b");
   vid4.addEventListener("seeked", function () { jny.seeking = false; });
   vid5.addEventListener("seeked", function () { jny.seeking = false; });
   function loadClip(c, cb, fail) {   // fail runs if the clip cannot be loaded at all (missing file, no network)
@@ -1809,61 +1775,62 @@
       loadClip(out.walk, null);   // the rest of the walk keeps loading while the zoom plays
     }, function () { giveUp("The walk is not available right now."); });
   }
-  function handOff() {   // the zoom clip has arrived in the forest: the walk clip starts on the very next frame
+  function handOff() {   // the zoom clip has arrived in the forest: the walk clip starts on the very next frame and carries on to the house
     if (jny.state !== "outplay") return;
     if (!out.walk.ready) { toastEl.textContent = "Loading the walk\u2026"; toastEl.classList.add("on"); clearTimeout(toastT); }
     loadClip(out.walk, function () {
       toastEl.classList.remove("on");
       if (jny.state !== "outplay") return;
-      out.wEnd = Math.max(1, (vid5.duration || 34) - 0.04);
       var go = function () {
         if (jny.state !== "outplay") return;
-        vid5.style.opacity = 1; startOutScroll();
-        setTimeout(function () { if (jny.state === "outscroll") vid4.style.opacity = 0; }, 320);   // both show the same frame, so the swap cannot be seen
+        vid5.style.opacity = 1;
+        playTo(vid5, 0, OUTT.H, null, function () { outShow("outhouse"); }, 1.8);
+        setTimeout(function () { if (jny.state !== "outback") vid4.style.opacity = 0; }, 320);   // both show the same frame, so the swap cannot be seen
       };
       if (Math.abs(vid5.currentTime) > 0.01) { vid5.addEventListener("seeked", go, { once: true }); vid5.currentTime = 0; } else go();
-    }, function () { if (jny.state !== "outplay") return; toast("The walk is not available right now."); outBack(); });
+    }, function () { if (jny.state !== "outplay") return; toast("The walk is not available right now."); outBackFull(); });
   }
-  function outTick() {
-    if (jny.state !== "outscroll") { osc.raf = 0; return; }
-    var dv = (osc.p - osc.shown) * 0.07; dv = Math.max(-OUT_STEP, Math.min(OUT_STEP, dv));
-    osc.shown += dv;
-    if (Math.abs(osc.p - osc.shown) < 0.0004) osc.shown = osc.p;
-    var t = out.wEnd * osc.shown;
-    if (!jny.seeking && Math.abs(vid5.currentTime - t) > 1 / 60) { jny.seeking = true; vid5.currentTime = t; }
-    stage.classList.toggle("s-outmoving", osc.p > 0.012);
-    osc.raf = requestAnimationFrame(outTick);
+  var OUTM = { outhouse: [["MERI Rituals", "rit"], ["Founders", "fnd"]], outdeck: [["Sauna", "sau"], ["Cold Plunge", "pln"]] };
+  function outShow(state) {   // arrive at a stop: show its choices and its Back label
+    jny.state = state; jny.busy = false;
+    var m = OUTM[state];
+    if (m) { omA.textContent = m[0][0]; omA.setAttribute("data-a", m[0][1]); omB.textContent = m[1][0]; omB.setAttribute("data-a", m[1][1]); }
+    stage.classList.toggle("s-omenu", !!m); stage.classList.toggle("s-fcards", state === "outfounders");
+    ui(false, true, state === "outhouse" ? "Back to reception" : state === "outfounders" ? "Back to the house" : "Back to rituals");
   }
-  function startOutScroll() {
-    osc.p = 0; osc.shown = 0; jny.busy = false; jny.state = "outscroll"; vid5.pause();
-    stage.classList.add("s-outscroll"); stage.classList.remove("s-outmoving");
-    cancelAnimationFrame(osc.raf); osc.raf = requestAnimationFrame(outTick);
+  function outTo(to, rate, state) {   // fast-forward (or rewind) the walk to another stop
+    if (jny.busy) return;
+    stage.classList.remove("s-omenu", "s-fcards"); ui(false, false);
+    playTo(vid5, vid5.currentTime, to, null, function () { outShow(state); }, rate);
   }
-  function stopOutScroll() { cancelAnimationFrame(osc.raf); osc.raf = 0; stage.classList.remove("s-outscroll", "s-outmoving"); }
-  function outNudge(d) { if (jny.state !== "outscroll" || galOpen) return false; osc.p = clamp(osc.p + d, 0, 1); return true; }
-  window.addEventListener("wheel", function (e) { if (jny.active && jny.state === "outscroll") { e.preventDefault(); outNudge(Math.max(-220, Math.min(220, e.deltaY)) / OUT_PX); } }, { passive: false });
-  (function () { var y0 = null;
-    window.addEventListener("touchstart", function (e) { y0 = e.touches.length === 1 ? e.touches[0].clientY : null; }, { passive: true });
-    window.addEventListener("touchmove", function (e) { if (y0 === null || !(jny.active && jny.state === "outscroll")) return; var y = e.touches[0].clientY; outNudge((y0 - y) / (OUT_PX * 0.45)); y0 = y; e.preventDefault(); }, { passive: false });
-    window.addEventListener("touchend", function () { y0 = null; }, { passive: true }); })();
-  document.addEventListener("keydown", function (e) {
-    if (!(jny.active && jny.state === "outscroll")) return;
-    var d = 0;
-    if (e.key === "ArrowDown") d = 0.012; else if (e.key === "PageDown" || e.key === " ") d = 0.05; else if (e.key === "ArrowUp") d = -0.012; else if (e.key === "PageUp") d = -0.05; else if (e.key === "End") d = 1; else if (e.key === "Home") d = -1;
-    if (d) { e.preventDefault(); outNudge(d); }
-  });
-  function outBack() {   // fast reverse to the desk, across both clips, never longer than OUT_BACK_S
-    if (!jny.active || (jny.state !== "outplay" && jny.state !== "outscroll")) return;
-    var scrolling = jny.state === "outscroll", t5 = scrolling ? vid5.currentTime : 0;
-    var t4 = scrolling ? out.zEnd : vid4.currentTime, started = out.zoom.ready && vid4.style.opacity === "1";
-    stopOutScroll(); jny.state = "outback"; ui(false, false); stage.style.cursor = "";
-    if (!scrolling && (!started || t4 < 0.05)) { jny.token++; vid4.style.opacity = 0; leave(); return; }
+  function outPick(e) {
+    var a = e.currentTarget.getAttribute("data-a");
+    if (a === "rit") outTo(OUTT.D, 3.2, "outdeck");
+    else if (a === "fnd") outTo(OUTT.F, 1.7, "outfounders");
+    else if (a === "sau") outTo(OUTT.S, 2.6, "outsauna");
+    else if (a === "pln") outTo(OUTT.P, 2.0, "outpier");
+  }
+  omA.addEventListener("click", outPick); omB.addEventListener("click", outPick);
+  function outBackStep() {   // one level back; from the house all the way to the desk
+    var s = jny.state;
+    if (s === "outhouse" || s === "outplay") { outBackFull(); return; }
+    if (jny.busy) return;
+    if (s === "outdeck") outTo(OUTT.H, 3.4, "outhouse");
+    else if (s === "outfounders") outTo(OUTT.H, 2.4, "outhouse");
+    else if (s === "outpier" || s === "outsauna") outTo(OUTT.D, 2.8, "outdeck");
+  }
+  function outBackFull() {   // fast reverse to the desk, across both clips, never longer than OUT_BACK_S
+    if (!jny.active || (jny.state !== "outplay" && jny.state !== "outhouse")) return;
+    var walkOn = vid5.style.opacity === "1" && out.walk.ready, t5 = walkOn ? vid5.currentTime : 0;
+    var t4 = walkOn ? out.zEnd : vid4.currentTime, started = out.zoom.ready && vid4.style.opacity === "1";
+    stage.classList.remove("s-omenu", "s-fcards"); jny.state = "outback"; ui(false, false); stage.style.cursor = "";
+    if (!walkOn && (!started || t4 < 0.05)) { jny.token++; vid4.style.opacity = 0; leave(); return; }
     var rate = Math.max(OUT_BACK, (t5 + t4) / OUT_BACK_S);
     function finish() { vid4.style.opacity = 0; vid5.style.opacity = 0; leave(); }
     function reverseZoom() { playTo(vid4, t4, 0, null, finish, rate); }
-    if (!scrolling) { reverseZoom(); return; }
+    if (!walkOn) { reverseZoom(); return; }
     function toZoom() { vid4.style.opacity = 1; vid5.style.opacity = 0; reverseZoom(); }   // the walk is at its first frame: hand over to the zoom clip at its last frame and keep going
-    if (t5 < 0.05) { jny.token++; toZoom(); return; }   // Back pressed the moment the walk began: nothing to reverse in it
+    if (t5 < 0.05) { jny.token++; toZoom(); return; }
     playTo(vid5, t5, 0, null, toZoom, rate);
   }
   if (frameEl) frameEl.addEventListener("click", goOut);
@@ -1912,7 +1879,7 @@
     else if (s === "fika") { setSpots(null); ui(false, false); playTo(vid2, T2.fika1, 0, null, function () { vid2.style.opacity = 0; leave(); if (typeof after === "function") setTimeout(after, 80); }, FIKABACK, fikaBackRate); }
     else if (s === "pilates") { setSpots(null); ui(false, false); playTo(vid2, T2.pil1, T2.pil0, null, function () { vid2.currentTime = T2.yogaIn; jny.state = "yoin"; setSpots("yoin"); ui(false, true, "Back to reception"); }); }
   }
-  jnBack.addEventListener("click", function () { if (jny.state === "outplay" || jny.state === "outscroll") outBack(); else back(); });
+  jnBack.addEventListener("click", function () { if (/^out/.test(jny.state) && jny.state !== "outback") outBackStep(); else back(); });
   document.getElementById("jn-move").addEventListener("click", function () { back(function () { go("stone"); }); });
   document.getElementById("jn-recov").addEventListener("click", function () { back(function () { go("heat"); }); });
   var bMem = document.getElementById("b-mem"); if (bMem) bMem.addEventListener("click", function (e) { e.preventDefault(); toDesk(openMem); });
@@ -1931,7 +1898,7 @@
   function atDesk() { return !jny.active && memState === "idle" && !galOpen && !auto.raf && (window.scrollY || 0) >= maxScroll() - 3; }
   function overlayOpen(t) {
     if (t && t.closest && t.closest('dialog, [role="dialog"]')) return true;
-    return !!document.querySelector('dialog[open], #cr[aria-hidden="false"], #sm[aria-hidden="false"], #svc[aria-hidden="false"], #fm[aria-hidden="false"], #gm[aria-hidden="false"], #ev[aria-hidden="false"], #ab[aria-hidden="false"], #mem[aria-hidden="false"]');
+    return !!document.querySelector('dialog[open], #cr[aria-hidden="false"], #sm[aria-hidden="false"], #svc[aria-hidden="false"], #fm[aria-hidden="false"], #gm[aria-hidden="false"], #ev[aria-hidden="false"], #mem[aria-hidden="false"]');
   }
   function nudgeScroll(dy) {
     var max = maxScroll(), y = window.scrollY || 0;
@@ -2407,35 +2374,6 @@
     if (e.key !== "Tab") e.stopPropagation();
   }, true);
   ["wheel", "touchmove"].forEach(function (t) { ev.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
-
-  // ---- About us pop-up (opens from the About us pill on the front desk). Placeholder text; replace it with the real story.
-  var ab = document.getElementById("ab"), abOpen = false;
-  function fitAb() {   // on a computer the whole page is shown at once: the card is scaled down to fit the screen
-    var card = ab.querySelector(".ab-card"); card.style.zoom = 1; card.style.removeProperty("--abh");
-    if (window.innerWidth < 760) return;
-    var z = Math.max(0.4, Math.min(1, (window.innerWidth - 24) / card.offsetWidth));   // only the width is fitted; the page scrolls inside the card
-    card.style.zoom = z.toFixed(3); card.style.setProperty("--abh", Math.floor((window.innerHeight - 24) / z) + "px");
-  }
-  window.addEventListener("resize", function () { if (abOpen) fitAb(); });
-  function openAb() {
-    if (abOpen) return; abOpen = true;
-    ab.classList.add("show"); ab.setAttribute("aria-hidden", "false"); fitAb();
-    requestAnimationFrame(function () { requestAnimationFrame(function () { ab.classList.add("vis"); }); });
-    ab.querySelector(".ab-x").focus({ preventScroll: true });
-  }
-  function closeAb() {
-    if (!abOpen) return; abOpen = false; ab.classList.remove("vis"); ab.setAttribute("aria-hidden", "true");
-    setTimeout(function () { if (!abOpen) ab.classList.remove("show"); }, 380);
-  }
-  window.meriAbout = openAb;
-  ab.querySelector(".ab-x").addEventListener("click", closeAb);
-  ab.addEventListener("click", function (e) { if (e.target === ab) closeAb(); });
-  window.addEventListener("keydown", function (e) {
-    if (!abOpen) return;
-    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeAb(); return; }
-    if (e.key !== "Tab") e.stopPropagation();
-  }, true);
-  ["wheel", "touchmove"].forEach(function (t) { ab.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
 
   // every Book now in the boxes
   document.addEventListener("click", function (e) {
