@@ -941,6 +941,23 @@
     #fcards { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 12px; padding: 112px 14px calc(var(--foot) + 78px + env(safe-area-inset-bottom, 0px)); }
     .fc-in { padding: 14px 16px 16px; border-radius: 18px; } .fc-h { gap: 12px; margin-bottom: 9px; } .fc-h img { width: 60px; height: 60px; border-radius: 12px; } .fc-h h3 { font-size: 22px; } .fc-t { font-size: 10.5px; margin-top: 4px; } .fc p { font-size: clamp(10.6px, 1.45vh, 12.2px); line-height: 1.5; }
   }
+  /* About MERI: the pop-up over the view of the lake, with the four rituals */
+  #omri { position: absolute; inset: 0; z-index: 9; display: grid; place-items: center; padding: 64px 3vw 96px; box-sizing: border-box; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .6s, visibility .6s; }
+  #stage.s-omri #omri { opacity: 1; visibility: visible; }
+  .om-card { pointer-events: auto; width: min(1040px, 100%); box-sizing: border-box; padding: 30px 34px 32px; border-radius: 26px; border: 1px solid rgba(255, 226, 160, .38); background: linear-gradient(180deg, rgba(58, 32, 17, .84), rgba(34, 18, 9, .9)); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: #fcefdc; text-align: center; box-shadow: 0 26px 70px rgba(18, 7, 3, .5), inset 0 1px 0 rgba(255, 240, 215, .22); }
+  .om-card h2 { margin: 0 0 12px; font: 400 clamp(28px, 3.3vw, 46px)/1.1 var(--display); letter-spacing: .06em; text-transform: uppercase; color: #fff3e0; }
+  .om-card > p { max-width: 780px; margin: 0 auto 24px; font: 400 15px/1.65 var(--text); color: rgba(252, 239, 220, .94); }
+  .om-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .om-item { cursor: pointer; text-align: left; padding: 0 0 13px; overflow: hidden; border: 1px solid rgba(255, 226, 160, .28); border-radius: 16px; background: rgba(255, 244, 226, .07); color: inherit; font: inherit; transition: transform .3s, background .3s, box-shadow .3s; }
+  .om-item:hover, .om-item:focus-visible { transform: translateY(-3px); background: rgba(255, 244, 226, .15); box-shadow: 0 10px 26px rgba(18, 7, 3, .35), 0 0 22px rgba(255, 210, 120, .22); outline: none; }
+  .om-item img { display: block; width: 100%; height: 118px; object-fit: cover; margin-bottom: 12px; }
+  .om-item .n { display: block; padding: 0 14px; font: 400 22px/1.15 var(--display); color: #fff3e0; }
+  .om-item .s { display: block; padding: 5px 14px 0; font: 400 12.6px/1.4 var(--text); color: rgba(252, 239, 220, .86); }
+  @media (max-width: 760px) {
+    #omri { padding: 70px 12px calc(var(--foot) + 78px + env(safe-area-inset-bottom, 0px)); }
+    .om-card { padding: 18px 16px 18px; border-radius: 20px; } .om-card h2 { font-size: 26px; margin-bottom: 8px; } .om-card > p { font-size: clamp(11.4px, 1.6vh, 13px); line-height: 1.5; margin-bottom: 14px; }
+    .om-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .om-item img { height: 64px; margin-bottom: 8px; } .om-item .n { font-size: 16px; padding: 0 10px; } .om-item .s { font-size: 10.8px; padding: 3px 10px 0; } .om-item { padding-bottom: 9px; }
+  }
   /* the longer address: two rows on tablets, address wraps on phones */
   @media (max-width: 1100px) and (min-width: 561px) {
     :root { --foot: 72px; }
@@ -1150,6 +1167,7 @@
     </div>
     <div id="hallcue"><span>Scroll to continue</span><i></i></div>
     <div id="outmenu" aria-label="Choose where to go"><button class="om-btn" id="om-a" type="button"></button><button class="om-btn" id="om-b" type="button"></button></div>
+    <div id="omri" aria-label="About MERI"><div class="om-card"><h2>MERI Coming to Life</h2><p>Meri was born from the shared vision of two founders brought together by a deep respect for their Finnish heritage and passion for sauna culture, love of Nordic design and longing for community. Their vision is to create spaces where modern life slows down and presence takes root. Together, they&rsquo;ve shaped Meri as an expression of balance - where tradition meets, and where every detail invites restoration.</p><div class="om-grid"><button class="om-item" type="button" data-a="sau"><img src="assets/cr-finnish.webp" alt=""><span class="n">Finnish Sauna</span><span class="s">Traditional Nordic heat therapy</span></button><button class="om-item" type="button" data-a="pln"><img src="assets/cr-plunge.webp" alt=""><span class="n">Cold Plunge</span><span class="s">Cold-water immersion</span></button><button class="om-item" type="button" data-a="mat"><img src="assets/cr-flow.webp" alt=""><span class="n">Mat Classes</span><span class="s">Four ways to build strength, tone and balance</span></button><button class="om-item" type="button" data-a="ref"><img src="assets/cr-sculptformer.webp" alt=""><span class="n">MERI Reformer</span><span class="s">Pilates-based strength on MERI&rsquo;s signature machine</span></button></div></div></div>
     <div id="fcards" aria-label="The founders">
       <article class="fc l"><div class="fc-in"><div class="fc-h"><img src="assets/founder-daniela.webp" alt="Daniela Sevelius"><div><h3>Daniela Sevelius</h3><div class="fc-t">Co-Founder</div></div></div><p>Originally from Finland and now based in Madrid, Daniela brings a unique blend of Nordic roots and global perspective to Meri. With a professional background in real estate finance and development, she has a deep understanding of how space, structure, and energy influence the way we live and feel. Daniela grew up alongside Janna, and their shared vision of creating a sanctuary for restoration and ritual has evolved into what Meri is today, a reflection of their heritage, values, and devotion to intentional living.</p></div></article>
       <article class="fc r"><div class="fc-in"><div class="fc-h"><img src="assets/founder-janna.webp" alt="Janna Larma"><div><h3>Janna Larma</h3><div class="fc-t">Co-Founder</div></div></div><p>Based in London and also originally from Finland, Janna brings a unique blend of movement, mindfulness, and modernity to Meri. With a professional background in the tech industry, she understands how fast-paced our world can be, and the importance of creating intentional spaces to slow down and reconnect. Janna grew up figure skating, and has always been drawn to the intelligence of the body and the rituals that restore it. Her deep love for sauna culture and building community around shared experiences is at the heart of Meri, a place where traditional practices meet contemporary living, and where wellness is woven into every detail.</p></div></article>
@@ -1790,7 +1808,7 @@
   // and from the house it plays everything in reverse to the desk. Both clips load in the background as soon as the page is ready
   // (the small zoom clip first), so the click starts at once.
   var OUT_RATE = 3.5, OUT_BACK = 7.0, OUT_BACK_S = 2.4;
-  var OUTT = { H: 5.0, F: 9.3, D: 13.6, P: 17.8, S: 24.2 };   // times in the walk clip: the house, the founders' living room, the deck, the boardwalk, the sauna room
+  var OUTT = { H: 5.0, F: 9.3, D: 13.6, S: 24.2, E: 34.1 };   // times in the walk clip: the house, the founders' living room, the deck, the boardwalk, the sauna room
   var vid5 = document.getElementById("vid5");
   var out = { zoom: { el: vid4, src: "assets/out-zoom.mp4", ready: false, loading: false, cbs: [], fails: [] }, walk: { el: vid5, src: "assets/out-walk.mp4", ready: false, loading: false, cbs: [], fails: [] }, timer: 0, zEnd: 6.95 };
   var omA = document.getElementById("om-a"), omB = document.getElementById("om-b");
@@ -1848,17 +1866,17 @@
       if (Math.abs(vid5.currentTime) > 0.01) { vid5.addEventListener("seeked", go, { once: true }); vid5.currentTime = 0; } else go();
     }, function () { if (jny.state !== "outplay") return; toast("The walk is not available right now."); outBackFull(); });
   }
-  var OUTM = { outhouse: [["About Founders", "fnd"], ["About MERI", "rit"]], outdeck: [["Sauna", "sau"], ["Cold Plunge", "pln"]] };
+  var OUTM = { outhouse: [["About Founders", "fnd"], ["About MERI", "rit"]] };
   function outShow(state) {   // arrive at a stop: show its choices and its Back label
     jny.state = state; jny.busy = false;
     var m = OUTM[state];
     if (m) { omA.textContent = m[0][0]; omA.setAttribute("data-a", m[0][1]); omB.textContent = m[1][0]; omB.setAttribute("data-a", m[1][1]); }
-    stage.classList.toggle("s-omenu", !!m); stage.classList.toggle("s-fcards", state === "outfounders");
-    ui(false, true, state === "outhouse" ? "Back to reception" : state === "outfounders" ? "Back to the house" : "Back to rituals");
+    stage.classList.toggle("s-omenu", !!m); stage.classList.toggle("s-omri", state === "outdeck"); stage.classList.toggle("s-fcards", state === "outfounders");
+    ui(false, true, (state === "outhouse" || state === "outdeck") ? "Back to reception" : state === "outfounders" ? "Back to the house" : "Back to About MERI");
   }
   function outTo(to, rate, state) {   // fast-forward (or rewind) the walk to another stop
     if (jny.busy) return;
-    stage.classList.remove("s-omenu", "s-fcards"); ui(false, false);
+    stage.classList.remove("s-omenu", "s-omri", "s-fcards"); ui(false, false);
     playTo(vid5, vid5.currentTime, to, null, function () { outShow(state); }, rate);
   }
   function outPick(e) {
@@ -1866,25 +1884,35 @@
     if (a === "rit") outTo(OUTT.D, 3.2, "outdeck");
     else if (a === "fnd") outTo(OUTT.F, 1.7, "outfounders");
     else if (a === "sau") outTo(OUTT.S, 2.6, "outsauna");
-    else if (a === "pln") outTo(OUTT.P, 2.0, "outpier");
+    else if (a === "pln") outTo(OUTT.E, 3.8, "outend");
+    else if (a === "mat" || a === "ref") outToRoom(a === "mat" ? "yoga" : "pilates");
   }
   omA.addEventListener("click", outPick); omB.addEventListener("click", outPick);
-  function outBackStep() {   // one level back; from the house all the way to the desk
-    var s = jny.state;
-    if (s === "outhouse" || s === "outplay") { outBackFull(); return; }
-    if (jny.busy) return;
-    if (s === "outdeck") outTo(OUTT.H, 3.4, "outhouse");
-    else if (s === "outfounders") outTo(OUTT.H, 2.4, "outhouse");
-    else if (s === "outpier" || s === "outsauna") outTo(OUTT.D, 2.8, "outdeck");
+  Array.prototype.forEach.call(document.querySelectorAll("#omri .om-item"), function (b) { b.addEventListener("click", outPick); });
+  function whenState(s, cb) {   // wait until a journey state has been reached, then carry on
+    var n = 0, t = setInterval(function () { if (jny.state === s && !jny.busy) { clearInterval(t); cb(); } else if (++n > 200) clearInterval(t); }, 120);
   }
-  function outBackFull() {   // fast reverse to the desk, across both clips, never longer than OUT_BACK_S
-    if (!jny.active || (jny.state !== "outplay" && jny.state !== "outhouse")) return;
+  function outToRoom(room) {   // Mat Classes and MERI Reformer: back to the desk, then into the Move area and on into that room
+    if (jny.busy || jny.state !== "outdeck") return;
+    outBackFull(function () { go("stone"); whenState("yoin", function () { go(room); }); });
+  }
+  function outBackStep() {   // one level back; from the house or the lake view all the way to the desk
+    var s = jny.state;
+    if (s === "outhouse" || s === "outdeck" || s === "outplay") { outBackFull(); return; }
+    if (jny.busy) return;
+    if (s === "outfounders") outTo(OUTT.H, 2.4, "outhouse");
+    else if (s === "outsauna") outTo(OUTT.D, 2.8, "outdeck");
+    else if (s === "outend") outTo(OUTT.D, 6.0, "outdeck");
+  }
+  function outBackFull(after) {   // fast reverse to the desk, across both clips, never longer than OUT_BACK_S
+    if (!jny.active || (jny.state !== "outplay" && jny.state !== "outhouse" && jny.state !== "outdeck")) return;
     var walkOn = vid5.style.opacity === "1" && out.walk.ready, t5 = walkOn ? vid5.currentTime : 0;
     var t4 = walkOn ? out.zEnd : vid4.currentTime, started = out.zoom.ready && vid4.style.opacity === "1";
-    stage.classList.remove("s-omenu", "s-fcards"); jny.state = "outback"; ui(false, false); stage.style.cursor = "";
-    if (!walkOn && (!started || t4 < 0.05)) { jny.token++; vid4.style.opacity = 0; leave(); return; }
+    stage.classList.remove("s-omenu", "s-omri", "s-fcards"); jny.state = "outback"; ui(false, false); stage.style.cursor = "";
+    function done() { leave(); if (typeof after === "function") setTimeout(after, 150); }
+    if (!walkOn && (!started || t4 < 0.05)) { jny.token++; vid4.style.opacity = 0; done(); return; }
     var rate = Math.max(OUT_BACK, (t5 + t4) / OUT_BACK_S);
-    function finish() { vid4.style.opacity = 0; vid5.style.opacity = 0; leave(); }
+    function finish() { vid4.style.opacity = 0; vid5.style.opacity = 0; done(); }
     function reverseZoom() { playTo(vid4, t4, 0, null, finish, rate); }
     if (!walkOn) { reverseZoom(); return; }
     function toZoom() { vid4.style.opacity = 1; vid5.style.opacity = 0; reverseZoom(); }   // the walk is at its first frame: hand over to the zoom clip at its last frame and keep going
