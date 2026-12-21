@@ -1559,6 +1559,12 @@
       else { var p = px(HUBPT[k]); x = clamp(p.x, half, w - half); y = clamp(p.y, 100, h - 120);
         if (k === "stone" || k === "fika") { var pm = px(HUBPT.map), dd = Math.max(Math.abs(p.y - pm.y), 66); y = clamp(pm.y + (k === "stone" ? -dd : dd), 100, h - 120); } }   // the three left pills keep at least 66 px between them on small screens
       hubEls[k].style.setProperty("--hx", x.toFixed(1) + "px"); hubEls[k].style.setProperty("--hy", y.toFixed(1) + "px");
+      if (!mobile && k === "events") {   // on narrower desktop windows the Events pill would sit on the framed picture: move it down below the picture
+        var fq = px(FRAMEPT), fw2 = FRAMESZ.w * fq.s / 2 + 12, fh2 = FRAMESZ.h * fq.s / 2 + 12, er = hubEls[k].querySelector(".lt").getBoundingClientRect();
+        if (er.width && Math.abs(er.left + er.width / 2 - fq.x) < er.width / 2 + fw2 && Math.abs(er.top + er.height / 2 - fq.y) < er.height / 2 + fh2) {
+          y = clamp(y + (fq.y + fh2 + 8 - er.top), 100, h - 120); hubEls[k].style.setProperty("--hy", y.toFixed(1) + "px");
+        }
+      }
       hubEls[k].classList.toggle("on", on); hubEls[k].tabIndex = on ? 0 : -1;
     });
     var waEl = document.getElementById("wa"); if (waEl) { waEl.classList.toggle("on", on); waEl.tabIndex = on ? 0 : -1; }
