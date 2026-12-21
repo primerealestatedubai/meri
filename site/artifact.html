@@ -167,8 +167,9 @@
   #mem .c-rule { position: absolute; left: calc(var(--u) * 68); right: calc(var(--u) * 64); top: calc(var(--u) * 435); height: 1px; background: rgba(47, 27, 14, .2); }
   #mem .c-price { position: absolute; left: 0; right: 0; top: calc(var(--u) * 443); text-align: center; white-space: nowrap; font: 500 calc(var(--u) * 60) / 1 var(--display); font-variant-numeric: lining-nums; color: #2f1b0e; }
   #mem .c-price small { margin-left: calc(var(--u) * 12); font: 500 calc(var(--u) * 17) / 1 var(--text); letter-spacing: .18em; text-transform: uppercase; }
-  #mem .c-ses { position: absolute; left: 0; right: 0; top: calc(var(--u) * 510); margin: 0; text-align: center; font: 500 calc(var(--u) * 21) / 1 var(--text); letter-spacing: .24em; text-indent: .24em; text-transform: uppercase; color: #2f1b0e; }
-  #mem .c-acc { position: absolute; left: 0; right: 0; top: calc(var(--u) * 541); margin: 0; text-align: center; font: 400 calc(var(--u) * 22) / 1 var(--text); letter-spacing: .07em; color: #3d2c24; }
+  #mem .c-ses { position: absolute; left: 0; right: 0; top: calc(var(--u) * 507); margin: 0; text-align: center; font: 500 calc(var(--u) * 21) / 1 var(--text); letter-spacing: .24em; text-indent: .24em; text-transform: uppercase; color: #2f1b0e; }
+  #mem .c-acc { position: absolute; left: 0; right: 0; top: calc(var(--u) * 533); margin: 0; text-align: center; font: 400 calc(var(--u) * 22) / 1 var(--text); letter-spacing: .07em; color: #3d2c24; }
+  #mem .c-min { position: absolute; left: 0; right: 0; top: calc(var(--u) * 560); margin: 0; text-align: center; font: 500 calc(var(--u) * 15) / 1 var(--text); letter-spacing: .14em; text-indent: .14em; text-transform: uppercase; color: #7a4b2a; }
   #mem .c-tag { position: absolute; left: 50%; top: calc(var(--u) * -30); z-index: 2; height: calc(var(--u) * 42); padding: 0 calc(var(--u) * 30); display: flex; align-items: center; transform: translateX(-50%); border-radius: 999px; white-space: nowrap;
     background: linear-gradient(180deg, #fbf1e4, #f2e1cc); color: #2f1b0e; font: 500 calc(var(--u) * 18) / 1 var(--text); letter-spacing: .2em; text-indent: .2em; text-transform: uppercase;
     box-shadow: 0 calc(var(--u) * 6) calc(var(--u) * 16) rgba(60, 25, 10, .28), inset 0 0 0 1px rgba(255, 255, 255, .75); }
@@ -758,10 +759,10 @@
 
 
   /* ============ Events and About us pop-ups: same design family as Classes & Rituals ============ */
-  #ev { position: fixed; inset: 0; z-index: 31; display: none; place-items: center; padding: 12px; box-sizing: border-box; background: rgba(46, 24, 10, .4); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); opacity: 0; transition: opacity .35s; overflow: hidden; }
-  #ev.show { display: grid; } #ev.vis { opacity: 1; }
-  .ev-card { position: relative; box-sizing: border-box; border-radius: 30px; overflow: hidden; color: #2b1509; box-shadow: 0 40px 100px rgba(30, 12, 4, .5), inset 0 0 0 1px rgba(255, 255, 255, .45); transform: translateY(16px) scale(.98); transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
-  #ev.vis .ev-card { transform: none; }
+  #ev, #ab { position: fixed; inset: 0; z-index: 31; display: none; place-items: center; padding: 12px; box-sizing: border-box; background: rgba(46, 24, 10, .4); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); opacity: 0; transition: opacity .35s; overflow: hidden; }
+  #ev.show, #ab.show { display: grid; } #ev.vis, #ab.vis { opacity: 1; }
+  .ev-card, .ab-card { position: relative; box-sizing: border-box; border-radius: 30px; overflow: hidden; color: #2b1509; box-shadow: 0 40px 100px rgba(30, 12, 4, .5), inset 0 0 0 1px rgba(255, 255, 255, .45); transform: translateY(16px) scale(.98); transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+  #ev.vis .ev-card, #ab.vis .ab-card { transform: none; }
   .ev-x { position: absolute; top: 18px; right: 20px; z-index: 3; width: 42px; height: 42px; border: 0; border-radius: 50%; background: rgba(251, 241, 228, .92); color: #2b1509; font: 300 30px/1 var(--text); cursor: pointer; padding: 0 0 3px; transition: background .25s; box-shadow: 0 2px 10px rgba(40, 16, 6, .18); }
   .ev-x:hover, .ev-x:focus-visible { background: #fff; outline: none; }
   /* events */
@@ -809,6 +810,25 @@
   .ev-res:hover, .ev-res:focus-visible { filter: brightness(1.25); transform: translateY(-1px); outline: none; }
   .ev-note { flex: none; min-height: 20px; margin: 10px 0 0; text-align: center; font: 400 13.5px var(--text); color: #2b1509; }
   /* about us: one page, no scrolling on a computer (the card is scaled to fit the screen) */
+  .ab-card { flex: none; width: 1000px; background: #fff; }
+  .ab-x { position: absolute; top: 14px; right: 18px; z-index: 3; width: 46px; height: 46px; border: 0; background: none; color: #fff; font: 200 46px/1 var(--text); cursor: pointer; padding: 0 0 4px; text-shadow: 0 1px 8px rgba(10, 30, 60, .45); transition: transform .25s; }
+  .ab-x:hover, .ab-x:focus-visible { transform: scale(1.12); outline: none; }
+  .ab-hero { position: relative; height: 290px; overflow: hidden; }
+  .ab-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; display: block; }
+  .ab-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 30, 60, .28), rgba(8, 30, 60, 0) 55%); }
+  .ab-t { position: absolute; z-index: 1; left: 0; right: 0; top: 54px; text-align: center; color: #fff; }
+  .ab-k { font: 400 17px var(--text); letter-spacing: .5em; text-indent: .5em; text-transform: uppercase; }
+  .ab-h { margin: 8px 0 0; line-height: 0; filter: drop-shadow(0 2px 14px rgba(8, 30, 60, .35)); }
+  .ab-h img { display: block; height: 72px; width: auto; margin: 0 auto; }
+  .ab-body { padding: 18px 48px 36px; text-align: center; }
+  .ab-lh { margin: 6px 0 12px; font: normal 500 44px/1.1 var(--display); letter-spacing: .005em; color: #2b1509; }
+  .ab-p { max-width: 880px; margin: 0 auto; font: 400 15.5px/1.65 var(--text); color: #2b1d14; }
+  .ab-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 20px; margin-top: 24px; }
+  .ab-col { position: relative; }
+  .ab-col img { display: block; width: 100%; height: 236px; object-fit: cover; }
+  .ab-col h3 { margin: 14px 0 6px; font: 400 31px/1 var(--display); letter-spacing: .14em; text-indent: .14em; text-transform: uppercase; color: #2b1509; }
+  .ab-col p { margin: 0 auto; max-width: 250px; font: 400 15px/1.45 var(--text); color: #2b1d14; }
+  .ab-col + .ab-col::before { content: ""; position: absolute; left: -10px; top: 256px; bottom: 0; width: 1px; background: rgba(43, 21, 9, .22); }
   @media (max-width: 900px) {
     .ev-card { height: calc(100vh - 24px); height: calc(100dvh - 24px); padding: 22px 18px 18px; border-radius: 24px; overflow-y: auto; display: block; }
     .ev-card::before { opacity: .14; }
@@ -818,6 +838,10 @@
     .ev-item { grid-template-columns: 62px 1fr; } .ev-side { grid-column: 1 / -1; grid-template-columns: 1fr auto; align-items: center; justify-items: start; }
     .ev-date b { font-size: 30px; } .ev-t { font-size: 19px; }
     .ev-x { top: 14px; right: 14px; width: 36px; height: 36px; }
+    .ab-card { width: min(350px, calc(100vw - 24px)); border-radius: 24px; }
+    .ab-hero { height: 160px; } .ab-t { top: 30px; } .ab-k { font-size: 12px; } .ab-h img { height: 42px; } .ab-x { top: 8px; right: 10px; width: 38px; height: 38px; font-size: 38px; }
+    .ab-body { padding: 14px 18px 24px; } .ab-lh { font-size: 27px; } .ab-p { font-size: 14px; }
+    .ab-cols { grid-template-columns: 1fr; gap: 22px 0; margin-top: 18px; } .ab-col img { height: 150px; } .ab-col h3 { font-size: 26px; } .ab-col + .ab-col::before { display: none; }
   }
     /* the front desk buttons and the two top buttons have no icons; the room buttons and Classic view keep theirs */
   #stage #bar a svg.gi, #stage #hb-stone .lab .lt .gi, #stage #hb-map .lab .lt .gi, #stage #hb-fika .lab .lt .gi, #stage #hb-heat .lab .lt .gi, #stage #hb-events .lab .lt .gi, #stage #hb-about .lab .lt .gi, #stage #mem-btn .lab .lt .gi { display: none; }
@@ -878,16 +902,27 @@
   #wa.on { opacity: 1; visibility: visible; pointer-events: auto; }
   #stage.jny #wa, #stage.memopen #wa { opacity: 0; visibility: hidden; pointer-events: none; transition: none; }
   @media (max-width: 760px) { #wa { width: 46px; height: 46px; right: 14px; bottom: calc(var(--foot) + 70px + env(safe-area-inset-bottom, 0px)); } #wa svg { width: 24px; height: 24px; } }
+  /* About Us: scrollable, founders first */
+  .ab-x { background: rgba(43, 21, 9, .5); border-radius: 50%; line-height: 42px; padding: 0 0 2px; }
+  .ab-scroll { overflow-y: auto; max-height: var(--abh, none); overscroll-behavior: contain; scrollbar-width: thin; }
+  .ab-fd { margin: 0 48px; padding: 34px 0 30px; border-bottom: 1px solid rgba(43, 21, 9, .14); text-align: center; }
+  .ab-fh { margin: 0 0 24px; font: 400 40px/1.1 var(--display); letter-spacing: .01em; color: #2b1509; }
+  .ab-fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; text-align: left; align-items: start; }
+  .ab-f { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px 18px; align-items: center; align-content: start; }
+  .ab-f img { width: 120px; height: 120px; object-fit: cover; border-radius: 16px; display: block; }
+  .ab-f h4 { margin: 0; font: 400 30px/1.1 var(--display); color: #2b1509; }
+  .ab-ft { margin-top: 7px; font: 400 12.5px var(--text); letter-spacing: .26em; text-transform: uppercase; color: #6b5547; }
+  .ab-f p { grid-column: 1 / -1; margin: 0; font: 400 14.5px/1.62 var(--text); color: #2b1d14; }
+  @media (max-width: 760px) { .ab-scroll { max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); } .ab-fd { margin: 0 18px; padding: 22px 0 20px; } .ab-fh { font-size: 28px; margin-bottom: 18px; } .ab-fgrid { grid-template-columns: 1fr; gap: 26px 0; } .ab-f { grid-template-columns: 92px minmax(0, 1fr); } .ab-f img { width: 92px; height: 92px; } .ab-f h4 { font-size: 24px; } .ab-ft { font-size: 11px; } .ab-f p { font-size: 14px; } }
   /* ---- About: the walk outdoors, the two choices at the house, the founders inside ---- */
-  #outmenu { position: absolute; z-index: 9; left: max(28px, env(safe-area-inset-left, 0px)); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 16px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .5s, visibility .5s; }
+  #outmenu { position: absolute; z-index: 9; left: 50%; top: 42%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 16px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .5s, visibility .5s; }
   #stage.s-omenu #outmenu { opacity: 1; visibility: visible; pointer-events: auto; }
   .om-btn { min-width: 232px; padding: 12px 26px; border-radius: 999px; border: 1px solid rgba(255, 226, 160, .42); background: var(--gl-bg); -webkit-backdrop-filter: blur(3px) brightness(.5); backdrop-filter: blur(3px) brightness(.5); color: var(--paper); cursor: pointer; font: 400 14.3px var(--text); letter-spacing: .22em; text-transform: uppercase; text-align: center; box-shadow: 0 8px 22px rgba(28, 10, 2, .3), 0 0 18px rgba(255, 196, 90, .18); transition: transform .3s, box-shadow .3s; }
   .om-btn:hover, .om-btn:focus-visible { transform: scale(1.04); box-shadow: 0 8px 22px rgba(28, 10, 2, .3), 0 0 26px rgba(255, 210, 120, .4); outline: none; }
-  #fcards { position: absolute; inset: 0; z-index: 8; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .8s .2s, visibility .8s .2s; }
+  #fcards { position: absolute; inset: 0; z-index: 8; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .8s .2s, visibility .8s .2s; display: grid; grid-template-columns: repeat(2, minmax(0, 420px)); justify-content: center; align-content: center; gap: clamp(16px, 2.4vw, 36px); padding: 72px 3vw 96px; box-sizing: border-box; }
   #stage.s-fcards #fcards { opacity: 1; visibility: visible; }
-  .fc { position: absolute; top: 50%; transform: translateY(-50%); width: clamp(290px, 29vw, 440px); }
-  .fc.l { left: max(4.5vw, env(safe-area-inset-left, 0px)); } .fc.r { right: max(4.5vw, env(safe-area-inset-right, 0px)); }
-  .fc-in { padding: 22px 24px 24px; border-radius: 22px; border: 1px solid rgba(255, 226, 160, .38); background: linear-gradient(180deg, rgba(62, 34, 18, .8), rgba(36, 19, 9, .86)); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #fcefdc; box-shadow: 0 22px 60px rgba(18, 7, 3, .45), inset 0 1px 0 rgba(255, 240, 215, .22); animation: fcfloat 7s ease-in-out infinite; }
+  .fc { display: flex; min-width: 0; }
+  .fc-in { flex: 1; padding: 22px 24px 24px; border-radius: 22px; border: 1px solid rgba(255, 226, 160, .38); background: linear-gradient(180deg, rgba(62, 34, 18, .8), rgba(36, 19, 9, .86)); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #fcefdc; box-shadow: 0 22px 60px rgba(18, 7, 3, .45), inset 0 1px 0 rgba(255, 240, 215, .22); animation: fcfloat 7s ease-in-out infinite; }
   .fc.r .fc-in { animation-duration: 8.4s; animation-delay: -3.2s; }
   @keyframes fcfloat { 0%, 100% { transform: translateY(-7px); } 50% { transform: translateY(7px); } }
   .fc-h { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
@@ -897,9 +932,8 @@
   .fc p { margin: 0; font: 400 14.2px/1.6 var(--text); color: rgba(252, 239, 220, .94); }
   @media (prefers-reduced-motion: reduce) { .fc-in { animation: none; } }
   @media (max-width: 760px) {
-    #outmenu { left: max(14px, env(safe-area-inset-left, 0px)); gap: 12px; } .om-btn { min-width: 176px; padding: 11px 18px; font-size: 12px; letter-spacing: .16em; }
-    #fcards { display: flex; flex-direction: column; justify-content: center; gap: 12px; box-sizing: border-box; padding: 112px 14px calc(var(--foot) + 78px + env(safe-area-inset-bottom, 0px)); }
-    .fc { position: static; width: auto; transform: none; }
+    #outmenu { gap: 12px; } .om-btn { min-width: 176px; padding: 11px 18px; font-size: 12px; letter-spacing: .16em; }
+    #fcards { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 12px; padding: 112px 14px calc(var(--foot) + 78px + env(safe-area-inset-bottom, 0px)); }
     .fc-in { padding: 14px 16px 16px; border-radius: 18px; } .fc-h { gap: 12px; margin-bottom: 9px; } .fc-h img { width: 60px; height: 60px; border-radius: 12px; } .fc-h h3 { font-size: 22px; } .fc-t { font-size: 10.5px; margin-top: 4px; } .fc p { font-size: clamp(10.6px, 1.45vh, 12.2px); line-height: 1.5; }
   }
   /* the longer address: two rows on tablets, address wraps on phones */
@@ -1066,6 +1100,31 @@
         <p class="ev-note" id="ev-note" aria-live="polite"></p>
       </div>
     </div>
+    <div id="ab" role="dialog" aria-modal="true" aria-label="About MERI" aria-hidden="true">
+      <div class="ab-card">
+        <button class="ab-x" type="button" aria-label="Close">&times;</button>
+        <div class="ab-scroll">
+        <div class="ab-hero"><img src="assets/about-hero.webp" alt=""><div class="ab-t"><div class="ab-k">About</div><h2 class="ab-h"><img src="assets/logo.png" alt="MERI"></h2></div></div>
+        <section class="ab-fd" aria-labelledby="ab-fdh">
+          <h3 class="ab-fh" id="ab-fdh">The Founders</h3>
+          <div class="ab-fgrid">
+            <article class="ab-f"><img src="assets/founder-daniela.webp" alt="Daniela Sevelius"><div><h4>Daniela Sevelius</h4><div class="ab-ft">Co-Founder</div></div><p>Originally from Finland and now based in Madrid, Daniela brings a unique blend of Nordic roots and global perspective to Meri. With a professional background in real estate finance and development, she has a deep understanding of how space, structure, and energy influence the way we live and feel. Daniela grew up alongside Janna, and their shared vision of creating a sanctuary for restoration and ritual has evolved into what Meri is today, a reflection of their heritage, values, and devotion to intentional living.</p></article>
+            <article class="ab-f"><img src="assets/founder-janna.webp" alt="Janna Larma"><div><h4>Janna Larma</h4><div class="ab-ft">Co-Founder</div></div><p>Based in London and also originally from Finland, Janna brings a unique blend of movement, mindfulness, and modernity to Meri. With a professional background in the tech industry, she understands how fast-paced our world can be, and the importance of creating intentional spaces to slow down and reconnect. Janna grew up figure skating, and has always been drawn to the intelligence of the body and the rituals that restore it. Her deep love for sauna culture and building community around shared experiences is at the heart of Meri, a place where traditional practices meet contemporary living, and where wellness is woven into every detail.</p></article>
+          </div>
+        </section>
+        <div class="ab-body">
+          <h3 class="ab-lh">The Nordic Wellness Lifestyle.</h3>
+          <p class="ab-p">A sanctuary in the heart of Madrid, where movement, recovery and meaningful connection come together. Inspired by Nordic traditions, MERI invites you to find balance through intentional movement, restorative rituals and everyday moments of connection.</p>
+          <div class="ab-cols">
+            <div class="ab-col"><img src="assets/about-move.webp" alt=""><h3>Move</h3><p>Strength, balance and mindful movement.</p></div>
+            <div class="ab-col"><img src="assets/about-recover.webp" alt=""><h3>Recover</h3><p>Nordic sauna and cold plunge rituals.</p></div>
+            <div class="ab-col"><img src="assets/about-connect.webp" alt=""><h3>Connect</h3><p>Fika, community and meaningful moments.</p></div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+
     <div id="sm" role="dialog" aria-modal="true" aria-label="Studio map" aria-hidden="true">
       <button id="sm-x" type="button" aria-label="Close the studio map">&times;</button>
       <div id="sm-scroll"><div id="sm-wrap"><svg id="sm-base" viewBox="50 50 1580 745" aria-hidden="true"></svg><div id="sm-shade"></div><svg id="sm-svg" viewBox="50 50 1580 745" role="group" aria-label="Floor plan of the MERI studio"></svg></div></div>
@@ -1097,9 +1156,9 @@
       <div class="mem-wrap">
         <div class="mem-tabs" role="tablist" aria-label="Memberships or benefits"><span class="mt-ind"></span><button type="button" role="tab" id="mt-plans" data-view="plans" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.7"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.7"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.7"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.7"/></svg><span>Memberships</span></button><button type="button" role="tab" id="mt-ben" data-view="ben" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5h11M9 12h11M9 17.5h11M4 6.5h2M4 12h2M4 17.5h2"/></svg><span>Benefits</span></button></div>
         <div class="cards">
-        <article class="card" aria-label="Essential, 150 euros, 5 sessions, move or recover"><div class="c-in"><div class="c-photo"><img src="assets/mc-essential.webp" alt="" loading="eager" decoding="async"></div><div class="pane pane-plan"><h3 class="c-title">Essential</h3><p class="c-sub">Your Introduction to<br>Nordic Wellness.</p><div class="c-rule"></div><div class="c-price">&euro;150</div><p class="c-ses">5 sessions</p><p class="c-acc">Move or Recover</p><a class="book" href="#" aria-label="Start with Essential">Start with Essential <svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 8h19M15 2l6 6-6 6"/></svg></a></div><div class="pane pane-ben"><h3 class="c-title">Essential</h3><ul class="b-list lab"><li><span class="lb"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.8" y="5.2" width="16.4" height="15" rx="2.3"/><path d="M3.8 10h16.4M8.3 3.2v3.6M15.7 3.2v3.6"/></svg>Sessions</span><span class="vl">5 Sessions</span></li><li><span class="lb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6 3.6 8 12 12.4 20.4 8 12 3.6zM3.6 12 12 16.4 20.4 12M3.6 16 12 20.4 20.4 16"/></svg>Access</span><span class="vl">Move or Recover</span></li><li><span class="lb"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.4"/><path d="M3 10h18M6.5 15h4"/></svg>Session Value</span><span class="vl">&euro;30.00</span></li><li><span class="lb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.4 19.4c.4-3.2 2.7-5.2 5.6-5.2s5.2 2 5.6 5.2"/><circle cx="16.8" cy="9" r="2.4"/><path d="M15.8 14.2c2.6-.3 4.7 1.4 5 4.8"/></svg><span>Recovery<br>Guest Pass</span></span><span class="vl">&mdash;</span></li><li><span class="lb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v5a4.5 4.5 0 0 1-4.5 4.5h-2A4.5 4.5 0 0 1 5 14V9zM16 10h1.8a2.2 2.2 0 0 1 0 4.4H16M8 3.6c0 1.2 1 1.2 1 2.4M12 3.6c0 1.2 1 1.2 1 2.4"/></svg><span>Complimentary<br>FIKA F&amp;B</span></span><span class="vl">&mdash;</span></li><li><span class="lb"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.8" y="5.2" width="16.4" height="15" rx="2.3"/><path d="M3.8 10h16.4M8.3 3.2v3.6M15.7 3.2v3.6M9 15l2.2 2.2 4-4.4"/></svg><span>Priority MERI<br>Events Booking</span></span><span class="vl">&mdash;</span></li></ul></div></div></article>
-        <article class="card" aria-label="Balance, 220 euros a month, 8 sessions, move or recover"><span class="c-tag">Most popular</span><div class="c-in"><div class="c-photo"><img src="assets/mc-balance.webp" alt="" loading="eager" decoding="async"></div><div class="pane pane-plan"><h3 class="c-title">Balance</h3><p class="c-sub">A Routine to<br>Look Forward To.</p><div class="c-rule"></div><div class="c-price">&euro;220<small>/ month</small></div><p class="c-ses">8 sessions</p><p class="c-acc">Move or Recover</p><a class="book" href="#" aria-label="Choose Balance">Choose Balance <svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 8h19M15 2l6 6-6 6"/></svg></a></div><div class="pane pane-ben"><h3 class="c-title">Balance</h3><ul class="b-list"><li><span class="vl">8 Sessions</span></li><li><span class="vl">Move or Recover</span></li><li><span class="vl">&euro;27.50</span></li><li><span class="vl">Every 2 months</span></li><li><span class="vl">1 per month</span></li><li><span class="vl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6 9.8 17.4 19 7"/></svg>Yes</span></li></ul></div></div></article>
-        <article class="card" aria-label="Unlimited, 330 euros a month, unlimited sessions, move or recover"><div class="c-in"><div class="c-photo"><img src="assets/mc-unlimited.webp" alt="" loading="eager" decoding="async"></div><div class="pane pane-plan"><h3 class="c-title">Unlimited</h3><p class="c-sub">Wellness<br>Without Limits.</p><div class="c-rule"></div><div class="c-price">&euro;330<small>/ month</small></div><p class="c-ses">Unlimited sessions</p><p class="c-acc">Move or Recover</p><a class="book" href="#" aria-label="Choose Unlimited">Choose Unlimited <svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 8h19M15 2l6 6-6 6"/></svg></a></div><div class="pane pane-ben"><h3 class="c-title">Unlimited</h3><ul class="b-list"><li><span class="vl">Unlimited Sessions</span></li><li><span class="vl">Move or Recover</span></li><li><span class="vl">&euro;20 or less</span></li><li><span class="vl">Once a month</span></li><li><span class="vl">2 per month</span></li><li><span class="vl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6 9.8 17.4 19 7"/></svg>Yes</span></li></ul></div></div></article>
+        <article class="card" aria-label="Essential, 150 euros, 5 sessions, move or recover"><div class="c-in"><div class="c-photo"><img src="assets/mc-essential.webp" alt="" loading="eager" decoding="async"></div><div class="pane pane-plan"><h3 class="c-title">Essential</h3><p class="c-sub">Your Introduction to<br>Nordic Wellness.</p><div class="c-rule"></div><div class="c-price">&euro;150</div><p class="c-ses">5 sessions</p><p class="c-acc">Move or Recover</p><p class="c-min">No minimum commitment</p><a class="book" href="#" aria-label="Start with Essential">Start with Essential <svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 8h19M15 2l6 6-6 6"/></svg></a></div><div class="pane pane-ben"><h3 class="c-title">Essential</h3><ul class="b-list lab"><li><span class="lb"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.8" y="5.2" width="16.4" height="15" rx="2.3"/><path d="M3.8 10h16.4M8.3 3.2v3.6M15.7 3.2v3.6"/></svg>Sessions</span><span class="vl">5 Sessions</span></li><li><span class="lb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6 3.6 8 12 12.4 20.4 8 12 3.6zM3.6 12 12 16.4 20.4 12M3.6 16 12 20.4 20.4 16"/></svg>Access</span><span class="vl">Move or Recover</span></li><li><span class="lb"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.4"/><path d="M3 10h18M6.5 15h4"/></svg>Session Value</span><span class="vl">&euro;30.00</span></li><li><span class="lb"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.4 19.4c.4-3.2 2.7-5.2 5.6-5.2s5.2 2 5.6 5.2"/><circle cx="16.8" cy="9" r="2.4"/><path d="M15.8 14.2c2.6-.3 4.7 1.4 5 4.8"/></svg><span>Recovery<br>Guest Pass</span></span><span class="vl">&mdash;</span></li><li><span class="lb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v5a4.5 4.5 0 0 1-4.5 4.5h-2A4.5 4.5 0 0 1 5 14V9zM16 10h1.8a2.2 2.2 0 0 1 0 4.4H16M8 3.6c0 1.2 1 1.2 1 2.4M12 3.6c0 1.2 1 1.2 1 2.4"/></svg><span>Complimentary<br>FIKA F&amp;B</span></span><span class="vl">&mdash;</span></li><li><span class="lb"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.8" y="5.2" width="16.4" height="15" rx="2.3"/><path d="M3.8 10h16.4M8.3 3.2v3.6M15.7 3.2v3.6M9 15l2.2 2.2 4-4.4"/></svg><span>Priority MERI<br>Events Booking</span></span><span class="vl">&mdash;</span></li></ul></div></div></article>
+        <article class="card" aria-label="Balance, 220 euros a month, 8 sessions, move or recover"><span class="c-tag">Most popular</span><div class="c-in"><div class="c-photo"><img src="assets/mc-balance.webp" alt="" loading="eager" decoding="async"></div><div class="pane pane-plan"><h3 class="c-title">Balance</h3><p class="c-sub">A Routine to<br>Look Forward To.</p><div class="c-rule"></div><div class="c-price">&euro;220<small>/ month</small></div><p class="c-ses">8 sessions</p><p class="c-acc">Move or Recover</p><p class="c-min">3-month minimum</p><a class="book" href="#" aria-label="Choose Balance">Choose Balance <svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 8h19M15 2l6 6-6 6"/></svg></a></div><div class="pane pane-ben"><h3 class="c-title">Balance</h3><ul class="b-list"><li><span class="vl">8 Sessions</span></li><li><span class="vl">Move or Recover</span></li><li><span class="vl">&euro;27.50</span></li><li><span class="vl">Every 2 months</span></li><li><span class="vl">1 per month</span></li><li><span class="vl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6 9.8 17.4 19 7"/></svg>Yes</span></li></ul></div></div></article>
+        <article class="card" aria-label="Unlimited, 330 euros a month, unlimited sessions, move or recover"><div class="c-in"><div class="c-photo"><img src="assets/mc-unlimited.webp" alt="" loading="eager" decoding="async"></div><div class="pane pane-plan"><h3 class="c-title">Unlimited</h3><p class="c-sub">Wellness<br>Without Limits.</p><div class="c-rule"></div><div class="c-price">&euro;330<small>/ month</small></div><p class="c-ses">Unlimited sessions</p><p class="c-acc">Move or Recover</p><p class="c-min">3-month minimum</p><a class="book" href="#" aria-label="Choose Unlimited">Choose Unlimited <svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 8h19M15 2l6 6-6 6"/></svg></a></div><div class="pane pane-ben"><h3 class="c-title">Unlimited</h3><ul class="b-list"><li><span class="vl">Unlimited Sessions</span></li><li><span class="vl">Move or Recover</span></li><li><span class="vl">&euro;20 or less</span></li><li><span class="vl">Once a month</span></li><li><span class="vl">2 per month</span></li><li><span class="vl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6 9.8 17.4 19 7"/></svg>Yes</span></li></ul></div></div></article>
         </div>
       </div>
     </div>
@@ -1493,8 +1552,7 @@
     }
   }
   Object.keys(hubEls).forEach(function (k) {
-    if (k === "events") { hubEls[k].addEventListener("click", function () { var fn = window.meriEvents; if (fn) fn(); }); return; }
-    if (k === "about") { hubEls[k].addEventListener("click", function () { goOut(); }); return; }
+    if (k === "events" || k === "about") { hubEls[k].addEventListener("click", function () { var fn = window[k === "events" ? "meriEvents" : "meriAbout"]; if (fn) fn(); }); return; }
     var b = hubEls[k];
     b.addEventListener("mouseenter", function () { if (!jny.active) stage.classList.add("lean-" + k); });
     b.addEventListener("mouseleave", function () { stage.classList.remove("lean-" + k); });
@@ -1778,7 +1836,7 @@
       if (Math.abs(vid5.currentTime) > 0.01) { vid5.addEventListener("seeked", go, { once: true }); vid5.currentTime = 0; } else go();
     }, function () { if (jny.state !== "outplay") return; toast("The walk is not available right now."); outBackFull(); });
   }
-  var OUTM = { outhouse: [["MERI Rituals", "rit"], ["Founders", "fnd"]], outdeck: [["Sauna", "sau"], ["Cold Plunge", "pln"]] };
+  var OUTM = { outhouse: [["About Founders", "fnd"], ["About MERI", "rit"]], outdeck: [["Sauna", "sau"], ["Cold Plunge", "pln"]] };
   function outShow(state) {   // arrive at a stop: show its choices and its Back label
     jny.state = state; jny.busy = false;
     var m = OUTM[state];
@@ -1886,7 +1944,7 @@
   function atDesk() { return !jny.active && memState === "idle" && !galOpen && !auto.raf && (window.scrollY || 0) >= maxScroll() - 3; }
   function overlayOpen(t) {
     if (t && t.closest && t.closest('dialog, [role="dialog"]')) return true;
-    return !!document.querySelector('dialog[open], #cr[aria-hidden="false"], #sm[aria-hidden="false"], #svc[aria-hidden="false"], #fm[aria-hidden="false"], #gm[aria-hidden="false"], #ev[aria-hidden="false"], #mem[aria-hidden="false"]');
+    return !!document.querySelector('dialog[open], #cr[aria-hidden="false"], #sm[aria-hidden="false"], #svc[aria-hidden="false"], #fm[aria-hidden="false"], #gm[aria-hidden="false"], #ev[aria-hidden="false"], #ab[aria-hidden="false"], #mem[aria-hidden="false"]');
   }
   function nudgeScroll(dy) {
     var max = maxScroll(), y = window.scrollY || 0;
@@ -2362,6 +2420,35 @@
     if (e.key !== "Tab") e.stopPropagation();
   }, true);
   ["wheel", "touchmove"].forEach(function (t) { ev.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
+
+  // ---- About us pop-up (opens from the About us pill on the front desk). Placeholder text; replace it with the real story.
+  var ab = document.getElementById("ab"), abOpen = false;
+  function fitAb() {   // on a computer the whole page is shown at once: the card is scaled down to fit the screen
+    var card = ab.querySelector(".ab-card"); card.style.zoom = 1; card.style.removeProperty("--abh");
+    if (window.innerWidth < 760) return;
+    var z = Math.max(0.4, Math.min(1, (window.innerWidth - 24) / card.offsetWidth));   // only the width is fitted; the page scrolls inside the card
+    card.style.zoom = z.toFixed(3); card.style.setProperty("--abh", Math.floor((window.innerHeight - 24) / z) + "px");
+  }
+  window.addEventListener("resize", function () { if (abOpen) fitAb(); });
+  function openAb() {
+    if (abOpen) return; abOpen = true;
+    ab.classList.add("show"); ab.setAttribute("aria-hidden", "false"); fitAb();
+    requestAnimationFrame(function () { requestAnimationFrame(function () { ab.classList.add("vis"); }); });
+    ab.querySelector(".ab-x").focus({ preventScroll: true });
+  }
+  function closeAb() {
+    if (!abOpen) return; abOpen = false; ab.classList.remove("vis"); ab.setAttribute("aria-hidden", "true");
+    setTimeout(function () { if (!abOpen) ab.classList.remove("show"); }, 380);
+  }
+  window.meriAbout = openAb;
+  ab.querySelector(".ab-x").addEventListener("click", closeAb);
+  ab.addEventListener("click", function (e) { if (e.target === ab) closeAb(); });
+  window.addEventListener("keydown", function (e) {
+    if (!abOpen) return;
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeAb(); return; }
+    if (e.key !== "Tab") e.stopPropagation();
+  }, true);
+  ["wheel", "touchmove"].forEach(function (t) { ab.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
 
   // every Book now in the boxes
   document.addEventListener("click", function (e) {
