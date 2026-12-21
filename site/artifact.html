@@ -759,10 +759,10 @@
 
 
   /* ============ Events and About us pop-ups: same design family as Classes & Rituals ============ */
-  #ev, #ab { position: fixed; inset: 0; z-index: 31; display: none; place-items: center; padding: 12px; box-sizing: border-box; background: rgba(46, 24, 10, .4); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); opacity: 0; transition: opacity .35s; overflow: hidden; }
-  #ev.show, #ab.show { display: grid; } #ev.vis, #ab.vis { opacity: 1; }
-  .ev-card, .ab-card { position: relative; box-sizing: border-box; border-radius: 30px; overflow: hidden; color: #2b1509; box-shadow: 0 40px 100px rgba(30, 12, 4, .5), inset 0 0 0 1px rgba(255, 255, 255, .45); transform: translateY(16px) scale(.98); transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
-  #ev.vis .ev-card, #ab.vis .ab-card { transform: none; }
+  #ev { position: fixed; inset: 0; z-index: 31; display: none; place-items: center; padding: 12px; box-sizing: border-box; background: rgba(46, 24, 10, .4); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); opacity: 0; transition: opacity .35s; overflow: hidden; }
+  #ev.show { display: grid; } #ev.vis { opacity: 1; }
+  .ev-card { position: relative; box-sizing: border-box; border-radius: 30px; overflow: hidden; color: #2b1509; box-shadow: 0 40px 100px rgba(30, 12, 4, .5), inset 0 0 0 1px rgba(255, 255, 255, .45); transform: translateY(16px) scale(.98); transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+  #ev.vis .ev-card { transform: none; }
   .ev-x { position: absolute; top: 18px; right: 20px; z-index: 3; width: 42px; height: 42px; border: 0; border-radius: 50%; background: rgba(251, 241, 228, .92); color: #2b1509; font: 300 30px/1 var(--text); cursor: pointer; padding: 0 0 3px; transition: background .25s; box-shadow: 0 2px 10px rgba(40, 16, 6, .18); }
   .ev-x:hover, .ev-x:focus-visible { background: #fff; outline: none; }
   /* events */
@@ -810,25 +810,6 @@
   .ev-res:hover, .ev-res:focus-visible { filter: brightness(1.25); transform: translateY(-1px); outline: none; }
   .ev-note { flex: none; min-height: 20px; margin: 10px 0 0; text-align: center; font: 400 13.5px var(--text); color: #2b1509; }
   /* about us: one page, no scrolling on a computer (the card is scaled to fit the screen) */
-  .ab-card { flex: none; width: 1000px; background: #fff; }
-  .ab-x { position: absolute; top: 14px; right: 18px; z-index: 3; width: 46px; height: 46px; border: 0; background: none; color: #fff; font: 200 46px/1 var(--text); cursor: pointer; padding: 0 0 4px; text-shadow: 0 1px 8px rgba(10, 30, 60, .45); transition: transform .25s; }
-  .ab-x:hover, .ab-x:focus-visible { transform: scale(1.12); outline: none; }
-  .ab-hero { position: relative; height: 290px; overflow: hidden; }
-  .ab-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; display: block; }
-  .ab-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 30, 60, .28), rgba(8, 30, 60, 0) 55%); }
-  .ab-t { position: absolute; z-index: 1; left: 0; right: 0; top: 54px; text-align: center; color: #fff; }
-  .ab-k { font: 400 17px var(--text); letter-spacing: .5em; text-indent: .5em; text-transform: uppercase; }
-  .ab-h { margin: 8px 0 0; line-height: 0; filter: drop-shadow(0 2px 14px rgba(8, 30, 60, .35)); }
-  .ab-h img { display: block; height: 72px; width: auto; margin: 0 auto; }
-  .ab-body { padding: 18px 48px 36px; text-align: center; }
-  .ab-lh { margin: 6px 0 12px; font: normal 500 44px/1.1 var(--display); letter-spacing: .005em; color: #2b1509; }
-  .ab-p { max-width: 880px; margin: 0 auto; font: 400 15.5px/1.65 var(--text); color: #2b1d14; }
-  .ab-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 20px; margin-top: 24px; }
-  .ab-col { position: relative; }
-  .ab-col img { display: block; width: 100%; height: 236px; object-fit: cover; }
-  .ab-col h3 { margin: 14px 0 6px; font: 400 31px/1 var(--display); letter-spacing: .14em; text-indent: .14em; text-transform: uppercase; color: #2b1509; }
-  .ab-col p { margin: 0 auto; max-width: 250px; font: 400 15px/1.45 var(--text); color: #2b1d14; }
-  .ab-col + .ab-col::before { content: ""; position: absolute; left: -10px; top: 256px; bottom: 0; width: 1px; background: rgba(43, 21, 9, .22); }
   @media (max-width: 900px) {
     .ev-card { height: calc(100vh - 24px); height: calc(100dvh - 24px); padding: 22px 18px 18px; border-radius: 24px; overflow-y: auto; display: block; }
     .ev-card::before { opacity: .14; }
@@ -838,10 +819,6 @@
     .ev-item { grid-template-columns: 62px 1fr; } .ev-side { grid-column: 1 / -1; grid-template-columns: 1fr auto; align-items: center; justify-items: start; }
     .ev-date b { font-size: 30px; } .ev-t { font-size: 19px; }
     .ev-x { top: 14px; right: 14px; width: 36px; height: 36px; }
-    .ab-card { width: min(350px, calc(100vw - 24px)); border-radius: 24px; }
-    .ab-hero { height: 160px; } .ab-t { top: 30px; } .ab-k { font-size: 12px; } .ab-h img { height: 42px; } .ab-x { top: 8px; right: 10px; width: 38px; height: 38px; font-size: 38px; }
-    .ab-body { padding: 14px 18px 24px; } .ab-lh { font-size: 27px; } .ab-p { font-size: 14px; }
-    .ab-cols { grid-template-columns: 1fr; gap: 22px 0; margin-top: 18px; } .ab-col img { height: 150px; } .ab-col h3 { font-size: 26px; } .ab-col + .ab-col::before { display: none; }
   }
     /* the front desk buttons and the two top buttons have no icons; the room buttons and Classic view keep theirs */
   #stage #bar a svg.gi, #stage #hb-stone .lab .lt .gi, #stage #hb-map .lab .lt .gi, #stage #hb-fika .lab .lt .gi, #stage #hb-heat .lab .lt .gi, #stage #hb-events .lab .lt .gi, #stage #hb-about .lab .lt .gi, #stage #mem-btn .lab .lt .gi { display: none; }
@@ -903,17 +880,6 @@
   #stage.jny #wa, #stage.memopen #wa { opacity: 0; visibility: hidden; pointer-events: none; transition: none; }
   @media (max-width: 760px) { #wa { width: 46px; height: 46px; right: 14px; bottom: calc(var(--foot) + 70px + env(safe-area-inset-bottom, 0px)); } #wa svg { width: 24px; height: 24px; } }
   /* About Us: scrollable, founders first */
-  .ab-x { background: rgba(43, 21, 9, .5); border-radius: 50%; line-height: 42px; padding: 0 0 2px; }
-  .ab-scroll { overflow-y: auto; max-height: var(--abh, none); overscroll-behavior: contain; scrollbar-width: thin; }
-  .ab-fd { margin: 0 48px; padding: 34px 0 30px; border-bottom: 1px solid rgba(43, 21, 9, .14); text-align: center; }
-  .ab-fh { margin: 0 0 24px; font: 400 40px/1.1 var(--display); letter-spacing: .01em; color: #2b1509; }
-  .ab-fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; text-align: left; align-items: start; }
-  .ab-f { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px 18px; align-items: center; align-content: start; }
-  .ab-f img { width: 120px; height: 120px; object-fit: cover; border-radius: 16px; display: block; }
-  .ab-f h4 { margin: 0; font: 400 30px/1.1 var(--display); color: #2b1509; }
-  .ab-ft { margin-top: 7px; font: 400 12.5px var(--text); letter-spacing: .26em; text-transform: uppercase; color: #6b5547; }
-  .ab-f p { grid-column: 1 / -1; margin: 0; font: 400 14.5px/1.62 var(--text); color: #2b1d14; }
-  @media (max-width: 760px) { .ab-scroll { max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); } .ab-fd { margin: 0 18px; padding: 22px 0 20px; } .ab-fh { font-size: 28px; margin-bottom: 18px; } .ab-fgrid { grid-template-columns: 1fr; gap: 26px 0; } .ab-f { grid-template-columns: 92px minmax(0, 1fr); } .ab-f img { width: 92px; height: 92px; } .ab-f h4 { font-size: 24px; } .ab-ft { font-size: 11px; } .ab-f p { font-size: 14px; } }
   /* ---- About: the walk outdoors, the two choices at the house, the founders inside ---- */
   #outmenu { position: absolute; z-index: 9; left: 51.5%; top: 73.9%; transform: translate(-50%, -50%); display: flex; flex-direction: row; align-items: center; gap: 16px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .5s, visibility .5s; }
   #stage.s-omenu #outmenu { opacity: 1; visibility: visible; pointer-events: auto; }
@@ -1116,30 +1082,6 @@
           <div class="ev-list" id="ev-list"></div>
         </div>
         <p class="ev-note" id="ev-note" aria-live="polite"></p>
-      </div>
-    </div>
-    <div id="ab" role="dialog" aria-modal="true" aria-label="About MERI" aria-hidden="true">
-      <div class="ab-card">
-        <button class="ab-x" type="button" aria-label="Close">&times;</button>
-        <div class="ab-scroll">
-        <div class="ab-hero"><img src="assets/about-hero.webp" alt=""><div class="ab-t"><div class="ab-k">About</div><h2 class="ab-h"><img src="assets/logo.png" alt="MERI"></h2></div></div>
-        <section class="ab-fd" aria-labelledby="ab-fdh">
-          <h3 class="ab-fh" id="ab-fdh">The Founders</h3>
-          <div class="ab-fgrid">
-            <article class="ab-f"><img src="assets/founder-daniela.webp" alt="Daniela Sevelius"><div><h4>Daniela Sevelius</h4><div class="ab-ft">Co-Founder</div></div><p>Originally from Finland and now based in Madrid, Daniela brings a unique blend of Nordic roots and global perspective to Meri. With a professional background in real estate finance and development, she has a deep understanding of how space, structure, and energy influence the way we live and feel. Daniela grew up alongside Janna, and their shared vision of creating a sanctuary for restoration and ritual has evolved into what Meri is today, a reflection of their heritage, values, and devotion to intentional living.</p></article>
-            <article class="ab-f"><img src="assets/founder-janna.webp" alt="Janna Larma"><div><h4>Janna Larma</h4><div class="ab-ft">Co-Founder</div></div><p>Based in London and also originally from Finland, Janna brings a unique blend of movement, mindfulness, and modernity to Meri. With a professional background in the tech industry, she understands how fast-paced our world can be, and the importance of creating intentional spaces to slow down and reconnect. Janna grew up figure skating, and has always been drawn to the intelligence of the body and the rituals that restore it. Her deep love for sauna culture and building community around shared experiences is at the heart of Meri, a place where traditional practices meet contemporary living, and where wellness is woven into every detail.</p></article>
-          </div>
-        </section>
-        <div class="ab-body">
-          <h3 class="ab-lh">The Nordic Wellness Lifestyle.</h3>
-          <p class="ab-p">A sanctuary in the heart of Madrid, where movement, recovery and meaningful connection come together. Inspired by Nordic traditions, MERI invites you to find balance through intentional movement, restorative rituals and everyday moments of connection.</p>
-          <div class="ab-cols">
-            <div class="ab-col"><img src="assets/about-move.webp" alt=""><h3>Move</h3><p>Strength, balance and mindful movement.</p></div>
-            <div class="ab-col"><img src="assets/about-recover.webp" alt=""><h3>Recover</h3><p>Nordic sauna and cold plunge rituals.</p></div>
-            <div class="ab-col"><img src="assets/about-connect.webp" alt=""><h3>Connect</h3><p>Fika, community and meaningful moments.</p></div>
-          </div>
-        </div>
-        </div>
       </div>
     </div>
 
@@ -1577,7 +1519,8 @@
     }
   }
   Object.keys(hubEls).forEach(function (k) {
-    if (k === "events" || k === "about") { hubEls[k].addEventListener("click", function () { var fn = window[k === "events" ? "meriEvents" : "meriAbout"]; if (fn) fn(); }); return; }
+    if (k === "about") { hubEls[k].addEventListener("click", function () { goOut(); }); return; }
+    if (k === "events") { hubEls[k].addEventListener("click", function () { if (window.meriEvents) window.meriEvents(); }); return; }
     var b = hubEls[k];
     b.addEventListener("mouseenter", function () { if (!jny.active) stage.classList.add("lean-" + k); });
     b.addEventListener("mouseleave", function () { stage.classList.remove("lean-" + k); });
@@ -1985,7 +1928,7 @@
   function atDesk() { return !jny.active && memState === "idle" && !galOpen && !auto.raf && (window.scrollY || 0) >= maxScroll() - 3; }
   function overlayOpen(t) {
     if (t && t.closest && t.closest('dialog, [role="dialog"]')) return true;
-    return !!document.querySelector('dialog[open], #cr[aria-hidden="false"], #sm[aria-hidden="false"], #svc[aria-hidden="false"], #fm[aria-hidden="false"], #gm[aria-hidden="false"], #ev[aria-hidden="false"], #ab[aria-hidden="false"], #mem[aria-hidden="false"]');
+    return !!document.querySelector('dialog[open], #cr[aria-hidden="false"], #sm[aria-hidden="false"], #svc[aria-hidden="false"], #fm[aria-hidden="false"], #gm[aria-hidden="false"], #ev[aria-hidden="false"], #mem[aria-hidden="false"]');
   }
   function nudgeScroll(dy) {
     var max = maxScroll(), y = window.scrollY || 0;
@@ -2461,35 +2404,6 @@
     if (e.key !== "Tab") e.stopPropagation();
   }, true);
   ["wheel", "touchmove"].forEach(function (t) { ev.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
-
-  // ---- About us pop-up (opens from the About us pill on the front desk). Placeholder text; replace it with the real story.
-  var ab = document.getElementById("ab"), abOpen = false;
-  function fitAb() {   // on a computer the whole page is shown at once: the card is scaled down to fit the screen
-    var card = ab.querySelector(".ab-card"); card.style.zoom = 1; card.style.removeProperty("--abh");
-    if (window.innerWidth < 760) return;
-    var z = Math.max(0.4, Math.min(1, (window.innerWidth - 24) / card.offsetWidth));   // only the width is fitted; the page scrolls inside the card
-    card.style.zoom = z.toFixed(3); card.style.setProperty("--abh", Math.floor((window.innerHeight - 24) / z) + "px");
-  }
-  window.addEventListener("resize", function () { if (abOpen) fitAb(); });
-  function openAb() {
-    if (abOpen) return; abOpen = true;
-    ab.classList.add("show"); ab.setAttribute("aria-hidden", "false"); fitAb();
-    requestAnimationFrame(function () { requestAnimationFrame(function () { ab.classList.add("vis"); }); });
-    ab.querySelector(".ab-x").focus({ preventScroll: true });
-  }
-  function closeAb() {
-    if (!abOpen) return; abOpen = false; ab.classList.remove("vis"); ab.setAttribute("aria-hidden", "true");
-    setTimeout(function () { if (!abOpen) ab.classList.remove("show"); }, 380);
-  }
-  window.meriAbout = openAb;
-  ab.querySelector(".ab-x").addEventListener("click", closeAb);
-  ab.addEventListener("click", function (e) { if (e.target === ab) closeAb(); });
-  window.addEventListener("keydown", function (e) {
-    if (!abOpen) return;
-    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeAb(); return; }
-    if (e.key !== "Tab") e.stopPropagation();
-  }, true);
-  ["wheel", "touchmove"].forEach(function (t) { ab.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
 
   // every Book now in the boxes
   document.addEventListener("click", function (e) {
