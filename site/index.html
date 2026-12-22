@@ -1308,7 +1308,7 @@
     root.setProperty("--tint", (0.1 * veil).toFixed(3));
     root.setProperty("--bar", (1 - veil).toFixed(3));
     root.setProperty("--railo", (1 - veil).toFixed(3));
-    var idleOp = s.intro ? 1 - ease(clamp(st.u * 3, 0, 1)) : 0;
+    var idleOp = s.intro ? 1 - ease(clamp(st.u * 1.8, 0, 1)) : 0;   // the first-screen loop fades out softly into the landing as the visitor clicks
     root.setProperty("--idle", idleOp.toFixed(3));
     if (idleOp > 0.01 && !idlePlaying && !reduce) { idlePlaying = true; var pr = idle.play(); if (pr && pr.catch) pr.catch(function () { idlePlaying = false; }); }
     if (idleOp <= 0.01 && idlePlaying) { idle.pause(); idlePlaying = false; }
