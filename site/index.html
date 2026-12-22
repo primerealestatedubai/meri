@@ -2987,6 +2987,45 @@
     #stage:not(.jny).foot-open #foot { opacity: 1; visibility: visible; pointer-events: auto; bottom: calc(46px + 182px + 10px + env(safe-area-inset-bottom, 0px)); }
     #wa { width: 40px; height: 40px; right: 14px; bottom: calc(46px + env(safe-area-inset-bottom, 0px)); } #wa svg { width: 22px; height: 22px; }
   }
+  /* ===== phone: every choice on every screen is a pill in the same two-column grid as the front desk menu (outlined, light glass, small capitals) ===== */
+  @media (max-width: 760px) {
+    :root { --pc-l: 20px; --pc-w: calc(50% - 26px); --pc-b0: calc(var(--foot) + 20px + env(safe-area-inset-bottom, 0px)); --pc-b1: calc(var(--pc-b0) + 50px); --pc-b2: calc(var(--pc-b0) + 100px); }
+    /* the look of one pill */
+    #jnui .jn-back, #stage .hub-btn.spot.for-spa .tip, #stage .hub-btn.spot.pillbtn .lab .lt, #outmenu .om-btn, #lakebtns .om-btn, #stage button.cue.pc {
+      box-sizing: border-box; height: 40px; min-width: 0; width: 100%; padding: 0 4px !important; margin: 0; display: flex; align-items: center; justify-content: center; gap: 0;
+      border-radius: 999px; border: 1px solid rgba(255, 238, 214, .78) !important; background: rgba(104, 62, 38, .3) !important; box-shadow: none !important; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+      color: var(--paper); font: 400 clamp(9.4px, 2.75vw, 11.2px) var(--text) !important; letter-spacing: .1em !important; text-indent: 0 !important; text-transform: uppercase; white-space: nowrap; text-align: center; text-shadow: none; }
+    #jnui .jn-back::before, #jnui .jn-back::after, #stage .hub-btn.spot.for-spa .tip::before, #stage .hub-btn.spot.pillbtn .lt::before, #stage .hub-btn.spot.pillbtn .lt::after { display: none !important; }
+    #jnui .jn-back .gi, #jnui .jn-back .ga, #jnui .jn-back img, #stage .hub-btn.spot.pillbtn .lt .gi { display: none !important; }
+    #jnui .jn-back:active, #stage .hub-btn.spot:active .lt, #stage .hub-btn.spot:active .tip, #outmenu .om-btn:active, #lakebtns .om-btn:active { background: rgba(255, 238, 205, .2); border-color: #fff3df; }
+    /* the bottom row: Move / Recover on the left, Back on the right (Back alone fills the row) */
+    #jnui { left: var(--pc-l); right: var(--pc-l); bottom: var(--pc-b0); padding: 0; display: block; }
+    #jnui .jn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; width: 100%; padding: 0; box-sizing: border-box; }
+    #jnui .jn-back { grid-column: 1 / -1; transform: none !important; }
+    #jnui .jn-move, #jnui .jn-recov { display: none !important; } #jnui.mv .jn-move { display: flex !important; }
+    #jnui.mv #jn-back, #jnui.rv #jn-back, #stage.s-fika #jnui #jn-back { grid-column: 2; }
+    #jnui.mv .jn-move { grid-column: 1; }
+    #stage.jny.jtext #jnui { bottom: var(--pc-b0); }
+    /* the choices above it: the room pills, two per row */
+    #stage .hub-btn.spot { transform: none !important; margin: 0; left: var(--pc-l) !important; top: auto !important; width: var(--pc-w); height: 40px; border-radius: 999px; background: none; box-shadow: none; }
+    #stage .hub-btn.spot::after { display: none; } #stage .hub-btn.spot { border: 0 !important; background: none !important; box-shadow: none !important; outline: none; }
+    #stage .hub-btn.spot .ring, #stage .hub-btn.spot .hl { display: none; }
+    #stage .hub-btn.spot .tip, #stage .hub-btn.spot.for-spa .tip, #stage .hub-btn.spot.for-yoin .tip { position: static !important; display: flex; opacity: 1; transform: none !important; left: auto !important; margin: 0 !important; pointer-events: none !important; }
+    #stage .hub-btn.spot .lab { position: static; display: block; transform: none; margin: 0; }
+    #stage .hub-btn.spot.pillbtn .lab .lt { min-width: 0; }
+    /* Move: Mat Classes, MERI Reformer, and Recover beside Back */
+    #stage .hub-btn.spot.for-yoin.pillbtn { display: block !important; }
+    #stage #sp-recov { bottom: var(--pc-b0); }
+    #stage #sp-yoga { bottom: var(--pc-b1); } #stage #sp-sculpt { bottom: var(--pc-b1); left: auto !important; right: var(--pc-l); }
+    /* Recover: Sauna, Cold Plunge */
+    #stage #sp-fire { bottom: var(--pc-b1); } #stage #sp-water { bottom: var(--pc-b1); left: auto !important; right: var(--pc-l); }
+    /* Fika room: Fika Cafe, Gatherings on one row, Playlist beside Back */
+    #stage #sp-fmenu { bottom: var(--pc-b1); } #stage #sp-gather { bottom: var(--pc-b1); left: auto !important; right: var(--pc-l); } #stage #sp-playlist { bottom: var(--pc-b0); }
+    /* About: the two choices at the house, the two stops on the terrace */
+    #outmenu, #lakebtns { position: absolute; left: var(--pc-l); right: var(--pc-l); top: auto; bottom: var(--pc-b1); inset: auto var(--pc-l) var(--pc-b1) var(--pc-l); transform: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+    #lakebtns .lk { position: static; transform: none !important; left: auto; top: auto; }
+    #outmenu .om-btn:hover, #lakebtns .om-btn:hover { transform: none; box-shadow: none; }
+  }
 </style>
 <dialog id="meri-calendar" aria-labelledby="meri-calendar-title">
   <header>
