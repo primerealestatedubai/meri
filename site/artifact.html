@@ -538,6 +538,7 @@
   .jn-move .gi { width: 22px; height: 22px; }
   /* in-scene pills on the yoga entrance */
   .hub-btn.spot.pillbtn { z-index: 7; }
+  @media (min-width: 761px) { #stage .hub-btn.spot.for-fika.pillbtn .lab .lt { font-size: 16.5px; padding: 13px 27px 13px 24px; } }   /* the three Fika room pills are a little larger than the other room pills */
   .hub-btn.spot.for-spa .tip { padding: 8px 18px !important; font: 400 12.2px var(--text) !important; letter-spacing: .24em !important; text-indent: 0 !important; }
   .hub-btn.spot.for-yoga, .hub-btn.spot.for-pil { display: none !important; }
   /* ---- room boxes (Mat Classes, MERI Reformer) ---- */
@@ -724,11 +725,13 @@
   }
 
   /* ============ Gatherings pop-up: same design as Classes & Rituals ============ */
-  #gm { position: fixed; inset: 0; z-index: 31; display: none; place-items: center; padding: 12px; box-sizing: border-box; background: rgba(46, 24, 10, .4); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); opacity: 0; transition: opacity .35s; overflow: hidden; }
-  #gm.show { display: grid; } #gm.vis { opacity: 1; }
+  #gm, #pm { position: fixed; inset: 0; z-index: 31; display: none; place-items: center; padding: 12px; box-sizing: border-box; background: rgba(46, 24, 10, .4); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); opacity: 0; transition: opacity .35s; overflow: hidden; }
+  #gm.show, #pm.show { display: grid; } #gm.vis, #pm.vis { opacity: 1; }
   .gm-card { position: relative; flex: none; width: 640px; box-sizing: border-box; border-radius: 30px; background: linear-gradient(180deg, #fbebdd, #f5e1d1); color: #2b1810; padding: 14px 14px 30px; overflow: hidden;
     box-shadow: 0 40px 100px rgba(30, 12, 4, .5), inset 0 0 0 1px rgba(255, 255, 255, .45); transform: translateY(16px) scale(.98); transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
-  #gm.vis .gm-card { transform: none; }
+  #gm.vis .gm-card, #pm.vis .gm-card { transform: none; }
+  .gm-ph.pl { display: grid; place-items: center; background: radial-gradient(120% 140% at 20% 10%, #e9b985 0%, #b8703a 48%, #5e2f14 100%); }
+  .gm-ph.pl svg { position: relative; z-index: 1; width: 92px; height: 92px; fill: none; stroke: #fbebdd; stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; opacity: .95; }
   .gm-ph { position: relative; height: 210px; border-radius: 20px; overflow: hidden; }
   .gm-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
   .gm-ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(40, 18, 8, 0) 45%, rgba(40, 18, 8, .5)); }
@@ -750,7 +753,7 @@
   .gm-cta:hover, .gm-cta:focus-visible { filter: brightness(1.1); transform: translateY(-1px); outline: none; }
   .gm-note { min-height: 20px; margin: 10px 0 0; text-align: center; font: 400 13.5px var(--text); color: #6b4020; }
   @media (max-width: 760px) {
-    #gm .gm-card { width: min(350px, calc(100vw - 24px)); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; padding: 10px 10px 20px; border-radius: 24px; }
+    #gm .gm-card, #pm .gm-card { width: min(350px, calc(100vw - 24px)); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; padding: 10px 10px 20px; border-radius: 24px; }
     .gm-ph { height: 140px; border-radius: 16px; } .gm-x { top: 16px; right: 16px; width: 36px; height: 36px; }
     .gm-body { padding: 14px 10px 0; } .gm-h { font-size: 30px; } .gm-lead { font-size: 14.5px; }
     .gm-list li { grid-template-columns: 28px 1fr; gap: 10px; padding: 8px 0; } .gm-list b { font-size: 18px; } .gm-list span { font-size: 13px; }
@@ -955,6 +958,7 @@
     #bmenu button { padding: 13px 14px; border: 0; border-radius: 12px; background: none; color: var(--paper); text-align: left; font: 400 12px var(--text); letter-spacing: .16em; text-transform: uppercase; cursor: pointer; }
     #bmenu button:active { background: rgba(255, 238, 205, .14); }
     .hub-btn.pillbtn, #mem-btn { display: none !important; }
+    .hub-btn.spot.for-fika.pillbtn { display: block !important; }
     #mhub { position: absolute; z-index: 9; left: 15%; right: 15%; bottom: calc(46px + env(safe-area-inset-bottom, 0px)); display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .5s, visibility .5s; }
     #mhub.on { opacity: 1; visibility: visible; pointer-events: auto; }
     #stage.jny #mhub, #stage.memopen #mhub { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
@@ -1018,8 +1022,9 @@
       <button class="hub-btn spot for-yoin pillbtn" id="sp-recov" type="button" data-go="recov" aria-label="Recover" tabindex="-1"><span class="lab top"><span class="lt"><svg class="gi gf" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.90 3.13C13.35 3.04 12.77 2.99 12.16 3.02C11.56 3.05 10.89 3.15 10.29 3.30C9.70 3.45 9.15 3.66 8.59 3.92C8.03 4.18 7.45 4.52 6.95 4.88C6.44 5.24 5.98 5.65 5.56 6.09C5.14 6.53 4.77 7.00 4.43 7.52C4.10 8.04 3.77 8.66 3.55 9.23C3.32 9.79 3.16 10.37 3.06 10.92C2.96 11.47 2.93 12.00 2.96 12.52C2.99 13.05 3.09 13.55 3.26 14.05C3.43 14.55 3.67 15.08 3.97 15.54C4.26 16.01 4.64 16.48 5.03 16.85C5.41 17.21 5.84 17.51 6.27 17.75C6.71 17.99 7.17 18.16 7.65 18.28C8.14 18.39 8.65 18.46 9.18 18.46C9.71 18.45 10.30 18.37 10.82 18.25C11.34 18.13 11.82 17.95 12.30 17.74C12.77 17.52 13.22 17.25 13.64 16.96C14.06 16.66 14.46 16.32 14.81 15.95C15.16 15.58 15.49 15.16 15.74 14.74C16.00 14.32 16.19 13.89 16.33 13.46C16.47 13.03 16.56 12.62 16.58 12.18C16.61 11.75 16.57 11.28 16.48 10.85C16.39 10.43 16.21 9.98 16.03 9.62C15.86 9.26 15.65 8.98 15.40 8.70C15.16 8.43 14.87 8.16 14.58 7.96C14.28 7.75 13.99 7.59 13.66 7.46C13.33 7.34 12.97 7.24 12.61 7.20C12.24 7.16 11.85 7.16 11.47 7.21C11.10 7.26 10.74 7.36 10.38 7.50C10.01 7.64 9.62 7.84 9.29 8.05C8.96 8.27 8.64 8.56 8.40 8.80C8.15 9.05 7.98 9.27 7.81 9.52C7.64 9.78 7.49 10.06 7.37 10.34C7.26 10.63 7.16 10.94 7.11 11.23C7.06 11.52 7.04 11.78 7.07 12.07C7.10 12.35 7.18 12.68 7.28 12.95C7.38 13.22 7.50 13.46 7.67 13.69C7.84 13.92 8.05 14.16 8.28 14.34C8.50 14.52 8.79 14.68 9.01 14.78C9.24 14.89 9.40 14.93 9.60 14.96C9.81 15.00 10.04 15.02 10.24 15.01C10.45 15.00 10.65 14.96 10.85 14.91C11.05 14.85 11.25 14.77 11.44 14.67C11.63 14.57 11.83 14.44 12.00 14.30C12.17 14.16 12.33 13.99 12.47 13.82C12.61 13.65 12.73 13.46 12.82 13.26C12.92 13.07 13.00 12.88 13.04 12.66C13.09 12.43 13.12 12.14 13.10 11.90C13.08 11.66 13.01 11.42 12.90 11.23C12.80 11.04 12.62 10.86 12.46 10.75C12.29 10.65 12.08 10.59 11.90 10.60C11.73 10.60 11.54 10.67 11.41 10.77C11.27 10.87 11.14 11.05 11.09 11.20C11.04 11.34 11.04 11.47 11.10 11.64C11.17 11.81 11.41 12.07 11.48 12.21C11.56 12.35 11.57 12.35 11.56 12.46C11.54 12.57 11.50 12.74 11.42 12.87C11.34 13.00 11.22 13.14 11.08 13.24C10.93 13.34 10.75 13.43 10.57 13.47C10.39 13.51 10.18 13.51 10.00 13.48C9.81 13.44 9.63 13.36 9.46 13.25C9.29 13.14 9.11 12.95 8.99 12.80C8.87 12.65 8.81 12.52 8.75 12.36C8.69 12.21 8.65 12.04 8.63 11.87C8.60 11.70 8.60 11.51 8.63 11.33C8.65 11.15 8.63 11.04 8.75 10.79C8.87 10.53 9.09 10.08 9.35 9.79C9.61 9.49 10.03 9.20 10.33 9.02C10.62 8.84 10.86 8.78 11.13 8.71C11.40 8.64 11.67 8.60 11.93 8.60C12.20 8.59 12.46 8.62 12.71 8.67C12.95 8.73 13.17 8.82 13.39 8.94C13.61 9.07 13.84 9.23 14.03 9.42C14.21 9.60 14.39 9.82 14.52 10.05C14.66 10.28 14.77 10.52 14.85 10.79C14.93 11.05 14.99 11.33 15.01 11.64C15.03 11.95 15.02 12.28 14.95 12.62C14.89 12.97 14.77 13.35 14.62 13.69C14.46 14.03 14.26 14.36 14.03 14.67C13.79 14.98 13.51 15.29 13.21 15.55C12.91 15.81 12.57 16.06 12.23 16.26C11.89 16.45 11.57 16.60 11.20 16.73C10.83 16.85 10.39 16.95 10.01 17.00C9.63 17.04 9.31 17.06 8.92 17.01C8.52 16.95 8.04 16.84 7.64 16.66C7.23 16.49 6.85 16.26 6.51 15.97C6.16 15.68 5.81 15.31 5.55 14.94C5.28 14.56 5.06 14.14 4.90 13.71C4.74 13.27 4.63 12.79 4.58 12.34C4.54 11.90 4.56 11.47 4.63 11.02C4.70 10.56 4.85 10.06 5.02 9.62C5.20 9.18 5.36 8.84 5.67 8.39C5.97 7.94 6.43 7.37 6.87 6.94C7.31 6.52 7.78 6.16 8.29 5.85C8.80 5.54 9.36 5.27 9.93 5.08C10.50 4.89 11.11 4.76 11.70 4.70C12.30 4.64 12.89 4.65 13.48 4.73C14.06 4.81 14.69 4.98 15.23 5.20C15.78 5.42 16.29 5.71 16.74 6.06C17.20 6.40 17.67 6.92 17.96 7.26C18.26 7.60 18.35 7.79 18.51 8.08C18.67 8.37 18.81 8.66 18.93 8.98C19.05 9.31 19.17 9.69 19.25 10.03C19.33 10.38 19.38 10.73 19.41 11.05C19.44 11.37 19.44 11.64 19.43 11.95C19.41 12.26 19.37 12.59 19.30 12.90C19.24 13.21 19.16 13.50 19.05 13.82C18.94 14.14 18.81 14.48 18.64 14.81C18.47 15.13 18.26 15.48 18.03 15.79C17.81 16.10 17.57 16.40 17.30 16.68C17.04 16.95 16.75 17.22 16.45 17.47C16.14 17.72 15.79 17.96 15.46 18.17C15.14 18.37 14.83 18.54 14.49 18.70C14.15 18.86 13.80 19.01 13.43 19.14C13.05 19.26 12.65 19.38 12.23 19.47C11.81 19.57 11.21 19.64 10.93 19.71C10.66 19.77 10.69 19.80 10.59 19.87C10.50 19.95 10.41 20.05 10.37 20.16C10.33 20.26 10.32 20.39 10.35 20.49C10.39 20.60 10.47 20.72 10.56 20.80C10.66 20.88 10.59 20.96 10.92 20.95C11.25 20.95 11.96 20.90 12.54 20.78C13.12 20.67 13.83 20.47 14.41 20.26C14.99 20.04 15.52 19.81 16.04 19.52C16.56 19.23 17.07 18.87 17.53 18.51C17.98 18.15 18.39 17.76 18.76 17.33C19.13 16.91 19.47 16.45 19.77 15.95C20.06 15.46 20.34 14.87 20.54 14.35C20.73 13.83 20.85 13.35 20.94 12.84C21.02 12.33 21.07 11.84 21.05 11.29C21.02 10.75 20.93 10.14 20.80 9.59C20.67 9.04 20.50 8.53 20.26 8.01C20.02 7.50 19.71 6.95 19.38 6.49C19.05 6.02 18.67 5.61 18.27 5.24C17.87 4.87 17.45 4.56 16.99 4.28C16.53 4.00 16.01 3.74 15.49 3.55C14.98 3.36 14.46 3.22 13.90 3.13Z"/></svg><b>Recover</b></span></span></button>
       <button class="hub-btn spot for-yoga" id="sp-yinfo" type="button" data-go="yinfo" aria-label="Mat Classes details" tabindex="-1"><span class="ring"></span><span class="ring r2"></span><span class="hl"><img src="assets/ic-stone.png" alt=""></span><span class="tip">Mat Classes</span></button>
       <button class="hub-btn spot for-pil" id="sp-pinfo" type="button" data-go="pinfo" aria-label="MERI Reformer details" tabindex="-1"><span class="ring"></span><span class="ring r2"></span><span class="hl"><img src="assets/ic-stone.png" alt=""></span><span class="tip">MERI Reformer</span></button>
-      <button class="hub-btn spot for-spa for-fika" id="sp-fmenu" type="button" data-go="fmenu" aria-label="Fika Cafe menu" tabindex="-1"><span class="ring"></span><span class="ring r2"></span><span class="hl"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h11v4.2A4.8 4.8 0 0 1 11.2 19h-1.4A4.8 4.8 0 0 1 5 14.2z"/><path d="M16 11.2h1.4a2.4 2.4 0 0 1 0 4.8h-1.8"/><path d="M8 3.8c-.9 1.2.9 1.9 0 3.2M12 3.8c-.9 1.2.9 1.9 0 3.2"/><path d="M4 21h13"/></svg></span><span class="tip">Fika Caf&eacute;</span></button>
-      <button class="hub-btn spot for-spa for-fika gather" id="sp-gather" type="button" data-go="gather" aria-label="Gatherings: join our community" tabindex="-1"><span class="ring"></span><span class="ring r2"></span><span class="hl"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.4 19.4c.4-3.2 2.7-5.2 5.6-5.2s5.2 2 5.6 5.2"/><circle cx="16.8" cy="9" r="2.4"/><path d="M15.8 14.2c2.6-.3 4.7 1.4 5 4.8"/></svg></span><span class="tip">Gatherings</span></button>
+      <button class="hub-btn spot for-fika pillbtn" id="sp-fmenu" type="button" data-go="fmenu" aria-label="Fika Cafe menu" tabindex="-1"><span class="lab top"><span class="lt"><b>Fika Caf&eacute;</b></span></span></button>
+      <button class="hub-btn spot for-fika pillbtn" id="sp-gather" type="button" data-go="gather" aria-label="Gatherings: join our community" tabindex="-1"><span class="lab top"><span class="lt"><b>Gatherings</b></span></span></button>
+      <button class="hub-btn spot for-fika pillbtn" id="sp-playlist" type="button" data-go="playlist" aria-label="MERI playlist on Spotify" tabindex="-1"><span class="lab top"><span class="lt"><b>Playlist</b></span></span></button>
     <a id="wa" href="https://wa.me/34663496381" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 20.4l1.2-4.3A8.4 8.4 0 1 1 8 19.3z"/><path d="M9.2 8.1c.3-.5.8-.4 1 0l.8 1.7c.1.3 0 .5-.2.7l-.5.6c.8 1.4 1.8 2.3 3.2 3l.6-.6c.2-.2.5-.3.7-.1l1.6.9c.4.2.5.7.1 1.1-.9 1-2.2 1.1-3.5.5-2.2-1-3.9-2.7-4.8-4.9-.4-1 0-1.8.5-2.4z"/></svg></a>
     <div id="mhub" aria-label="Menu"><button type="button" data-t="stone">Move | Classes</button><button type="button" data-t="heat">Recover</button><button type="button" data-t="fika">Connect | Cafe</button><button type="button" data-t="mem">Memberships</button><button type="button" data-t="map">Studio Map</button><button type="button" data-t="events">Events</button><button type="button" data-t="about">About Us</button><button type="button" data-t="contact" id="mh-contact" aria-expanded="false">Contact</button></div>
     <footer id="foot" aria-label="MERI contact details">
@@ -1084,6 +1089,25 @@
           </ul>
           <button class="gm-cta" id="gm-join" type="button"><span>Join our community</span><svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8h23M18.5 2 25 8l-6.5 6"/></svg></button>
           <p class="gm-note" id="gm-note" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+
+    <div id="pm" role="dialog" aria-modal="true" aria-label="MERI playlist" aria-hidden="true">
+      <div class="gm-card">
+        <div class="gm-ph pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></div>
+        <button class="gm-x" type="button" aria-label="Close">&times;</button>
+        <div class="gm-body">
+          <div class="gm-k"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>MERI sound</div>
+          <h2 class="gm-h">MERI on Spotify</h2>
+          <p class="gm-lead">The sound of the studio, put together by the MERI team for you: for your practice, your recovery and your cup of tea.</p>
+          <ul class="gm-list">
+            <li><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-6 6-6 9 0s6 6 9 0"/></svg><div><b>Move</b><span>Warm, steady music for mat and reformer sessions.</span></div></li>
+            <li><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg><div><b>Recover</b><span>Slow, soft sound for the sauna, the plunge and the rest in between.</span></div></li>
+            <li><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h11v4.2A4.8 4.8 0 0 1 11.2 19h-1.4A4.8 4.8 0 0 1 5 14.2z"/><path d="M16 11.2h1.4a2.4 2.4 0 0 1 0 4.8h-1.8"/></svg><div><b>Connect</b><span>Easy tracks for tea, good company and the walk home.</span></div></li>
+          </ul>
+          <button class="gm-cta" id="pm-go" type="button"><span>Open the playlist on Spotify</span><svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8h23M18.5 2 25 8l-6.5 6"/></svg></button>
+          <p class="gm-note" id="pm-note" aria-live="polite"></p>
         </div>
       </div>
     </div>
@@ -1165,7 +1189,7 @@
   // The Pilates stretch starts on the same yoga-entrance view that the yoga stretch passes through,
   // and the video's first frame is the same view as the tour at the front desk, so every hand-over
   // between stretches and between the two videos is invisible.
-  var T2 = { desk: 0, yogaIn: 72.5 / 24, fika1: 169.5 / 24, yoga0: 174.5 / 24, yoga: 294 / 24, pil0: 299.5 / 24, pil1: 443 / 24 };   // 4 repeated frames follow the Fika pan and the yoga clip, so a playback that runs a frame past its stop never shows the next scene   // each start is half a frame in, so a seek lands on that frame and never on the one before it
+  var T2 = { desk: 0, yogaIn: 72.5 / 24, fika1: 140.5 / 24, yoga0: 145.5 / 24, yoga: 265 / 24, pil0: 270.5 / 24, pil1: 414 / 24 };   // 4 repeated frames follow the Fika pan and the yoga clip, so a playback that runs a frame past its stop never shows the next scene   // each start is half a frame in, so a seek lands on that frame and never on the one before it
 
   // Timeline: each step is one stretch of scrolling, in screen heights x 100.
   // from > to plays the video in reverse. `text` names the stop whose copy shows.
@@ -1498,16 +1522,17 @@
   var HEATRATE = JRATE;
   var MOVERATE = 2.5;   // front desk to the Move area entrance: a 3 second pan, played a little faster
   var FIKARATE = 2.0, FIKABACK = 2.4;   // the Fika Cafe pan, going and coming back
-  // How much the picture moves from one frame to the next in the desk, Move area and Fika pans (frames 0 to 169, in pixels at 480 wide).
+  // How much the picture moves from one frame to the next in the desk, Move area and Fika pans (frames 0 to 140, in pixels at 480 wide).
   // The pan to the Move area slows to a stop and the pan to the cafe starts from a stop, so between the two the picture almost stands still;
   // the Connect journey plays that stretch faster, so the movement to the cafe keeps one even speed. Outside the stretch the speed is untouched.
-  var FIKA_M = [0.1, 0.2, 0.4, 0.5, 0.7, 0.9, 1.1, 1.4, 1.8, 2.0, 2.4, 2.6, 3.0, 3.4, 3.6, 3.9, 4.4, 4.5, 4.9, 5.2, 5.5, 6.0, 6.4, 6.5, 7.1, 7.6, 7.9, 8.4, 8.6, 10.0, 11.0, 11.5, 12.1, 13.2, 13.8, 14.5, 14.2, 14.4, 14.6, 14.7, 14.2, 13.9, 13.3, 12.7, 11.9, 11.4, 10.6, 10.1, 9.6, 9.2, 8.9, 8.5, 8.1, 7.9, 7.4, 7.1, 6.9, 6.4, 5.9, 5.8, 5.3, 4.9, 4.5, 4.1, 3.8, 3.6, 2.9, 2.6, 2.4, 2.1, 1.6, 1.2, 0.9, 0.6, 0.4, 0.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1, 0.1, 0.2, 0.3, 0.4, 0.6, 0.7, 0.9, 1.0, 1.2, 1.4, 1.6, 1.9, 2.1, 2.4, 2.8, 3.1, 3.4, 3.8, 4.2, 4.6, 5.1, 5.4, 5.9, 6.3, 6.7, 7.2, 7.6, 8.1, 8.6, 9.1, 9.6, 10.1, 10.5, 11.1, 11.6, 12.1, 12.6, 13.0, 13.4, 13.9, 14.1, 14.4, 14.5, 14.4, 14.4, 14.1, 13.9, 13.4, 13.0, 12.7, 12.4, 12.1, 11.8, 11.4, 11.0, 10.6, 10.1, 9.6, 9.1, 8.7, 8.2, 7.7, 7.3, 6.8, 6.4, 5.9, 5.4, 5.1, 4.7, 4.4, 4.0, 3.7, 3.4, 3.1, 2.8, 2.6, 2.3, 2.1, 1.8, 1.6, 1.4, 1.3, 1.1, 0.9, 0.7, 0.6, 0.4, 0.3];
-  function fikaBoost(t) { var i = t * 24; if (i < 40 || i > 125) return 1; var a = Math.floor(i), fr = i - a, m = FIKA_M[a] * (1 - fr) + FIKA_M[Math.min(a + 1, FIKA_M.length - 1)] * fr; return Math.min(5, Math.max(1, 11 / Math.max(m, 0.5))); }
+  var FIKA_M = [0.1, 0.2, 0.4, 0.5, 0.7, 0.9, 1.1, 1.4, 1.8, 2.0, 2.4, 2.6, 3.0, 3.4, 3.6, 3.9, 4.4, 4.5, 4.9, 5.2, 5.5, 6.0, 6.4, 6.5, 7.1, 7.6, 7.9, 8.4, 8.6, 10.0, 11.0, 11.5, 12.1, 13.2, 13.8, 14.5, 14.2, 14.4, 14.6, 14.7, 14.2, 13.9, 13.3, 12.7, 11.9, 11.4, 10.6, 10.1, 9.6, 9.2, 8.9, 8.5, 8.1, 7.9, 7.4, 7.1, 6.9, 6.4, 5.9, 5.8, 5.3, 4.9, 4.5, 4.1, 3.8, 3.6, 2.9, 2.6, 2.4, 2.1, 1.6, 1.2, 0.9, 3.6, 4.5, 5.4, 5.7, 5.7, 5.6, 6.2, 5.7, 5.9, 6.0, 7.5, 9.0, 10.6, 12.3, 13.9, 15.2, 16.7, 18.4, 20.3, 22.1, 23.8, 24.9, 26.7, 27.6, 28.0, 27.7, 27.4, 27.2, 25.9, 24.2, 22.1, 20.1, 17.4, 14.8, 12.2, 10.1, 8.2, 6.6, 5.5, 4.7, 4.1, 3.7, 3.3, 2.8, 2.4, 2.1, 1.7, 1.4, 1.2, 1.1, 0.9, 0.9, 0.8, 0.8, 0.8, 0.7, 0.6, 0.5, 0.4, 0.4, 0.3, 0.2, 0.2, 0.2, 0.1, 0.1, 0.1, 0.0];
+  var FIKA_HI = 108;   // from here to the end of the pan the picture is already slower than the even speed, so it plays untouched
+  function fikaBoost(t) { var i = t * 24; if (i < 40 || i > FIKA_HI) return 1; var a = Math.floor(i), fr = i - a, m = FIKA_M[a] * (1 - fr) + FIKA_M[Math.min(a + 1, FIKA_M.length - 1)] * fr; return Math.min(5, Math.max(i >= 73 ? 0.4 : 1, 11 / Math.max(m, 0.5))); }   // in the cafe pan (from frame 73) the fast turn is also slowed down, so the whole move keeps one even speed
   function fikaRate(t) { return MOVERATE * fikaBoost(t); }
   function fikaBackRate(t) { return FIKABACK * fikaBoost(t); }
   var SPARATE = 3.0;   // lockers to the sauna and cold plunge room: slower than the other moves
-  var SPOTPT = { plunge: { x: 1315, y: 672 }, sauna: { x: 910, y: 500 }, yoga: { x: 1339, y: 540 }, pilates: { x: 330, y: 600 }, recov: { x: 1722, y: 540 }, fmenu: { x: 1472, y: 722 }, gather: { x: 256, y: 342 }, yinfo: null, pinfo: null };   // icon places on the room frames (1920x1080)
-  var SPOTS = { plunge: document.getElementById("sp-water"), sauna: document.getElementById("sp-fire"), yoga: document.getElementById("sp-yoga"), pilates: document.getElementById("sp-sculpt"), recov: document.getElementById("sp-recov"), fmenu: document.getElementById("sp-fmenu"), gather: document.getElementById("sp-gather"), yinfo: document.getElementById("sp-yinfo"), pinfo: document.getElementById("sp-pinfo") };
+  var SPOTPT = { plunge: { x: 1315, y: 672 }, sauna: { x: 910, y: 500 }, yoga: { x: 1339, y: 540 }, pilates: { x: 330, y: 600 }, recov: { x: 1722, y: 540 }, fmenu: { x: 1285, y: 638 }, gather: { x: 330, y: 262 }, playlist: { x: 1494, y: 421 }, yinfo: null, pinfo: null };   // icon places on the room frames (1920x1080)
+  var SPOTS = { plunge: document.getElementById("sp-water"), sauna: document.getElementById("sp-fire"), yoga: document.getElementById("sp-yoga"), pilates: document.getElementById("sp-sculpt"), recov: document.getElementById("sp-recov"), fmenu: document.getElementById("sp-fmenu"), gather: document.getElementById("sp-gather"), playlist: document.getElementById("sp-playlist"), yinfo: document.getElementById("sp-yinfo"), pinfo: document.getElementById("sp-pinfo") };
   function heatRate(t) { var a = T.hall - 0.6, b = T.hall + 0.3; if (t <= a) return HEATRATE; if (t >= b) return SPARATE; return HEATRATE + (SPARATE - HEATRATE) * ((t - a) / (b - a)); }
   var FRAMEPT = { x: 1581, y: 424 }, FRAMESZ = { w: 130, h: 172 };   // the framed birch photograph on the desk wall, on the 1920x1080 desk frame
   var frameEl = document.getElementById("hb-frame");
@@ -1606,7 +1631,7 @@
     var w = window.innerWidth, h = window.innerHeight, mobile = w < 760;
     Object.keys(SPOTS).forEach(function (k) {
       var b0 = SPOTS[k], half, p = SPOTPT[k] ? px(SPOTPT[k]) : { x: w / 2, y: h * 0.68 }, half = b0.classList.contains("pillbtn") ? b0.offsetWidth / 2 + 12 : (mobile ? 76 : 60), x = clamp(p.x, half, w - half), y = clamp(p.y, 90, h - 130);
-      var MS = mobile && ({ pilates: [0.5, 0.385], yoga: [0.5, 0.455], recov: [0.5, 0.525], fmenu: [0.72, 0.62], gather: [0.26, 0.33] })[k];
+      var MS = mobile && ({ pilates: [0.5, 0.385], yoga: [0.5, 0.455], recov: [0.5, 0.525], fmenu: [0.6, 0.62], gather: [0.3, 0.3], playlist: [0.7, 0.46] })[k];
       if (MS) { x = clamp(w * MS[0], half, w - half); y = h * MS[1]; }
       var b = SPOTS[k];
       b.style.setProperty("--hx", x.toFixed(1) + "px"); b.style.setProperty("--hy", y.toFixed(1) + "px");
@@ -1625,7 +1650,7 @@
     stage.classList.toggle("s-spa", room === "spa"); stage.classList.toggle("s-yoin", room === "yoin"); stage.classList.toggle("s-hall", room === "hall");
     stage.classList.toggle("s-yoga", room === "yoga"); stage.classList.toggle("s-pil", room === "pil"); stage.classList.toggle("s-fika", room === "fika");
     jnui.classList.toggle("mv", room === "spa"); jnui.classList.toggle("rv", room === "yoin");
-    var on = { plunge: room === "spa", sauna: room === "spa", yoga: room === "yoin", pilates: room === "yoin", recov: room === "yoin", fmenu: room === "fika", gather: room === "fika", yinfo: false, pinfo: false };
+    var on = { plunge: room === "spa", sauna: room === "spa", yoga: room === "yoin", pilates: room === "yoin", recov: room === "yoin", fmenu: room === "fika", gather: room === "fika", playlist: room === "fika", yinfo: false, pinfo: false };
     Object.keys(SPOTS).forEach(function (k) { SPOTS[k].tabIndex = on[k] ? 0 : -1; });
   }
   // Service pop-up: photos on the left, benefits and a booking button on the right. Placeholder copy and photos;
@@ -1912,6 +1937,7 @@
     }
     if (where === "fmenu" && jny.state === "fika") { if (window.meriFika) window.meriFika(); return; }
     if (where === "gather" && jny.state === "fika") { if (window.meriGather) window.meriGather(); return; }
+    if (where === "playlist" && jny.state === "fika") { if (window.meriPlaylist) window.meriPlaylist(); return; }
     if (where === "heat" && jny.state === "hub") {
       enter(); ui(false, false); vid2.style.opacity = 0;
       // one continuous run from the desk through the hallway into the sauna and cold plunge room, no stop; the speed eases from the corridor speed to the room speed around the lockers
@@ -1966,7 +1992,7 @@
   function atDesk() { return !jny.active && memState === "idle" && !galOpen && !auto.raf && (window.scrollY || 0) >= maxScroll() - 3; }
   function overlayOpen(t) {
     if (t && t.closest && t.closest('dialog, [role="dialog"]')) return true;
-    return !!document.querySelector('dialog[open], #cr[aria-hidden="false"], #sm[aria-hidden="false"], #svc[aria-hidden="false"], #fm[aria-hidden="false"], #gm[aria-hidden="false"], #ev[aria-hidden="false"], #mem[aria-hidden="false"]');
+    return !!document.querySelector('dialog[open], #cr[aria-hidden="false"], #sm[aria-hidden="false"], #svc[aria-hidden="false"], #fm[aria-hidden="false"], #gm[aria-hidden="false"], #pm[aria-hidden="false"], #ev[aria-hidden="false"], #mem[aria-hidden="false"]');
   }
   function nudgeScroll(dy) {
     var max = maxScroll(), y = window.scrollY || 0;
@@ -2378,6 +2404,43 @@
   }, true);
   ["wheel", "touchmove"].forEach(function (t) { gm.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
 
+
+  // ---- Playlist pop-up: opens from the Playlist pill in the Fika Cafe view. PLAYLIST_URL is where "Open the playlist on Spotify" goes
+  // (the MERI playlist link); leave it empty until it is ready and the button shows a short note instead.
+  var PLAYLIST_URL = "";
+  var pm = document.getElementById("pm"), pmOpen = false, pmNoteT = 0;
+  function fitPm() {
+    var card = pm.querySelector(".gm-card"); card.style.zoom = 1;
+    if (window.innerWidth < 760) return;
+    var w = card.offsetWidth, h = card.offsetHeight;
+    var s = Math.min(1, (window.innerWidth - 24) / w, (window.innerHeight - 24) / h);
+    card.style.zoom = Math.max(0.45, s).toFixed(3);
+  }
+  window.addEventListener("resize", function () { if (pmOpen) fitPm(); });
+  function openPm() {
+    if (pmOpen) return; pmOpen = true; document.getElementById("pm-note").textContent = "";
+    pm.classList.add("show"); pm.setAttribute("aria-hidden", "false"); fitPm();
+    requestAnimationFrame(function () { requestAnimationFrame(function () { pm.classList.add("vis"); }); });
+    document.getElementById("pm-go").focus({ preventScroll: true });
+  }
+  function closePm() {
+    if (!pmOpen) return; pmOpen = false; pm.classList.remove("vis"); pm.setAttribute("aria-hidden", "true");
+    setTimeout(function () { if (!pmOpen) pm.classList.remove("show"); }, 380);
+  }
+  window.meriPlaylist = openPm;
+  pm.querySelector(".gm-x").addEventListener("click", closePm);
+  pm.addEventListener("click", function (e) { if (e.target === pm) closePm(); });
+  document.getElementById("pm-go").addEventListener("click", function () {
+    if (PLAYLIST_URL) { window.open(PLAYLIST_URL, "_blank", "noopener"); return; }
+    var n = document.getElementById("pm-note"); n.textContent = "The playlist link is coming soon.";
+    clearTimeout(pmNoteT); pmNoteT = setTimeout(function () { n.textContent = ""; }, 3000);
+  });
+  window.addEventListener("keydown", function (e) {
+    if (!pmOpen) return;
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closePm(); return; }
+    if (e.key !== "Tab") e.stopPropagation();
+  }, true);
+  ["wheel", "touchmove"].forEach(function (t) { pm.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
 
   // ---- Events pop-up (opens from the Events pill on the front desk). Placeholder events, set as days from today so the
   // calendar always looks current; replace the list below with the real programme.
