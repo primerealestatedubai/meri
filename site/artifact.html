@@ -493,8 +493,7 @@
   /* pill content: icon and caps text */
   .hub-btn.pillbtn .lab .lt, #mem-btn .lab .lt { display: inline-flex; align-items: center; gap: 13px; padding: 10px 24px 10px 17px; border-radius: 999px; font: 400 14.3px var(--text); letter-spacing: .22em; text-indent: 0; text-transform: uppercase; white-space: nowrap; }
   .pillbtn .lt b, #mem-btn .lt b { font-weight: 400; }
-  #hb-stone .lt, #hb-map .lt, #hb-fika .lt { min-width: var(--pw, clamp(150px, 12.6vw, 210px)); justify-content: center; }
-  @media (min-width: 761px) { #hb-fika { display: none !important; } }   /* the Connect | Cafe pill is hidden for now on desktop (the Events pill sits in its place under Studio Map); remove this line to bring it back */
+  #hb-stone .lt, #hb-map .lt, #hb-fika .lt, #hb-events .lt { min-width: var(--pw, clamp(150px, 12.6vw, 210px)); justify-content: center; }
   /* thin glowing chevrons next to the desk pills */
   /* direction arrows: two chevrons that glow one after the other, in the direction of travel */
   .chev { position: absolute; width: 12px; height: 12px; pointer-events: none; }
@@ -667,7 +666,7 @@
     #stage:not(.jny) #panel { bottom: calc(76px + var(--foot) + env(safe-area-inset-bottom, 0px)); }
     .rbox { max-height: 60vh; } #sb .rb-row { padding: 9px 6px; } #sb .rb-ico { margin-bottom: 6px; } #sb .rb-meta, .rb-meta { padding: 10px 4px; margin-bottom: 10px; }
     .hub-btn.pillbtn .lab .lt, #mem-btn .lab .lt { font-size: 12.4px; letter-spacing: .16em; padding: 8px 15px 8px 12px; gap: 9px; } .pillbtn .lt .gi, #mem-btn .lt .gi { width: 18px; height: 18px; }
-    #hb-stone .lt, #hb-map .lt, #hb-fika .lt { min-width: var(--pw, 0px); }
+    #hb-stone .lt, #hb-map .lt, #hb-fika .lt, #hb-events .lt { min-width: var(--pw, 0px); }
     #bar a { padding: 8px 12px 8px 10px; font-size: 10.6px; letter-spacing: .08em; gap: 7px; line-height: 16px; } #bar a svg.gi { width: 16px; height: 16px; } .bar-links { gap: 8px; }
     #stage.jny.s-yoin #classic { bottom: calc(76px + var(--foot) + env(safe-area-inset-bottom, 0px)); }
     .jn-row { padding: 0 14px; } #classic { left: 14px; }
@@ -902,8 +901,8 @@
     button.cue { padding: 13px 22px; letter-spacing: .2em; }
     .jn-back { padding: 10px 19px 10px 15px; letter-spacing: .16em; gap: 11px; }
     .cr-book { width: 209px; }
-    #stage #hb-stone .lab .lt, #stage #hb-map .lab .lt, #stage #hb-fika .lab .lt { padding-left: 13px; padding-right: 13px; } #stage #hb-heat .lab .lt { padding-left: 20px; padding-right: 20px; }
-    #hb-stone .lt, #hb-map .lt, #hb-fika .lt { min-width: 217px; }
+    #stage #hb-stone .lab .lt, #stage #hb-map .lab .lt, #stage #hb-fika .lab .lt, #stage #hb-events .lab .lt { padding-left: 13px; padding-right: 13px; } #stage #hb-heat .lab .lt { padding-left: 20px; padding-right: 20px; }
+    #hb-stone .lt, #hb-map .lt, #hb-fika .lt, #hb-events .lt { min-width: 217px; }
   }
   /* Discover MERI: 25% smaller */
   #pt.sectra { font-size: clamp(25px, calc(3.75vw + 1px), 46px); }
@@ -1601,8 +1600,8 @@
   Array.prototype.forEach.call(document.querySelectorAll("#foot a[data-soon]"), function (a) { a.addEventListener("click", function (e) { e.preventDefault(); }); });   // the social links are set later
   var hubEls = { stone: document.getElementById("hb-stone"), map: document.getElementById("hb-map"), fika: document.getElementById("hb-fika"), heat: document.getElementById("hb-heat"), events: document.getElementById("hb-events"), about: document.getElementById("hb-about") };
   var jnui = document.getElementById("jnui"), jnBack = document.getElementById("jn-back");
-  var HUBPT = { stone: { x: 197, y: 257 }, map: { x: 200, y: 325 }, fika: { x: 198, y: 393 }, heat: { x: 892, y: 288 }, events: { x: 198, y: 461 }, about: { x: 1586, y: 584 } };
-  var MEMPT = { x: 480, y: 530 };   // the Memberships pill over the desk   // where each icon sits on the 1920x1080 desk frame
+  var HUBPT = { stone: { x: 197, y: 257 }, map: { x: 200, y: 325 }, fika: { x: 198, y: 393 }, heat: { x: 892, y: 288 }, events: { x: 198, y: 475 }, about: { x: 1586, y: 584 } };
+  var MEMPT = { x: 560, y: 540 };   // the Memberships pill over the desk   // where each icon sits on the 1920x1080 desk frame
   var JRATE = 3.9;                                                       // playback speed of every journey, three times the first version
   var HEATRATE = JRATE;
   var MOVERATE = 2.5;   // front desk to the Move area entrance: a 3 second pan, played a little faster
@@ -1623,7 +1622,7 @@
   var frameEl = document.getElementById("hb-frame");
   var jny = { active: false, state: "hub", busy: false, token: 0, seeking: false };
   function equalPills() {   // the three left pills get the width of the widest one
-    var ls = [hubEls.stone, hubEls.map, hubEls.fika].map(function (b) { var l = b.querySelector(".lt"); l.style.setProperty("--pw", "0px"); return l; });
+    var ls = [hubEls.stone, hubEls.map, hubEls.fika, hubEls.events].map(function (b) { var l = b.querySelector(".lt"); l.style.setProperty("--pw", "0px"); return l; });
     var m = 0; ls.forEach(function (l) { m = Math.max(m, l.offsetWidth); });
     ls.forEach(function (l) { l.style.setProperty("--pw", m + "px"); });
   }
@@ -1635,7 +1634,8 @@
       var half = hubEls[k].offsetWidth / 2 + 34;
       if (mobile) { var MOB = { stone: [0.3, 0.28], map: [0.3, 0.35], fika: [0.3, 0.42], heat: [0.7, 0.24], events: [0.36, 0.62], about: [0.74, 0.485] }[k]; x = clamp(w * MOB[0], half, w - half); y = h * MOB[1]; }
       else { var p = px(HUBPT[k]); x = clamp(p.x, half, w - half); y = clamp(p.y, 100, h - 120);
-        if (k === "stone" || k === "fika") { var pm = px(HUBPT.map), dd = Math.max(Math.abs(p.y - pm.y), 66); y = clamp(pm.y + (k === "stone" ? -dd : dd), 100, h - 120); } }   // the three left pills keep at least 66 px between them on small screens
+        if (k === "stone" || k === "fika") { var pm = px(HUBPT.map), dd = Math.max(Math.abs(p.y - pm.y), 66); y = clamp(pm.y + (k === "stone" ? -dd : dd), 100, h - 120); }
+        if (k === "events") { var pm2 = px(HUBPT.map), pf = px(HUBPT.fika), dd2 = Math.max(Math.abs(pf.y - pm2.y), 66); y = clamp(pm2.y + 2.2 * dd2, 100, h - 120); } }   // the left pills keep at least 66 px between them on small screens; Events is the fourth, one step under Connect
       hubEls[k].style.setProperty("--hx", x.toFixed(1) + "px"); hubEls[k].style.setProperty("--hy", y.toFixed(1) + "px");
       if (!mobile && k === "events") {   // on narrower desktop windows the Events pill would sit on the framed picture: move it down below the picture
         var fq = px(FRAMEPT), fw2 = FRAMESZ.w * fq.s / 2 + 12, fh2 = FRAMESZ.h * fq.s / 2 + 12, er = hubEls[k].querySelector(".lt").getBoundingClientRect();

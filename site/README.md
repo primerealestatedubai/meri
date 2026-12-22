@@ -59,6 +59,6 @@ Phone front desk (22 Dec, built to the owner's mock-up): on screens up to 760 px
 
 22 Dec, memberships: the three cards in the box are 4 percent wider (404 design units, was 389) and 7 percent taller (706, was 662) with the texts spread out for more air; the Benefits rows are a little taller; the gap between cards is smaller (12 to 22 px) so all three sit inside the box. All sizes scale with the card width as before.
 
-22 Dec, front desk: the Events pill moved from the right side to the left column, one step under where Connect | Cafe sits (`HUBPT.events` = 198, 461). The Connect | Cafe pill is hidden on desktop for now by one CSS line (`@media (min-width: 761px) { #hb-fika { display: none !important; } }`); remove it to bring Connect back. The phone grid is unchanged.
+22 Dec, front desk: the Events pill moved from the right side to the left column, one step under where Connect | Cafe sits (`HUBPT.events` = 198, 461). Connect | Cafe stays visible (it was hidden for a moment, then restored); Events is the fourth pill in the column, the same width as the other three (`equalPills` includes it), with Memberships moved right (`MEMPT` 560, 540) to keep clear. The phone grid is unchanged.
 
 22 Dec, prices: every Mat class (Yoga Flow, Mat Sculpt Fire, Mat Weights Stone, Mat Pilates) and MERI Reformer is now EUR 33 in the Mat Classes box, the MERI Reformer box and Classes & Rituals (Yoga Flow was 30 in the Mat Classes box, the Reformer box said 35).
