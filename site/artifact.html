@@ -1798,7 +1798,7 @@
   // and from the house it plays everything in reverse to the desk. Both clips load in the background as soon as the page is ready
   // (the small zoom clip first), so the click starts at once.
   var OUT_RATE = 3.5, OUT_BACK = 7.0, OUT_BACK_S = 2.4;
-  var OUTT = { H: 6.0, F: 10.0417, D: 14.0833, X: 22.125, S: 28.1667, P: 28.2083, E: 32.2083 };   // times in the walk clip (six 1080p segments joined): the house, the founders' living room, the terrace/deck, the sauna exterior (end of segment 4), the sauna room (end of segment 5, the branch), the start of the island segment 6, the wide island view
+  var OUTT = { H: 5.0, F: 10.0, D: 15.0, X: 20.0417, S: 26.125, P: 26.1667, E: 30.1667 };   // times in the walk clip (six 1080p segments joined): the house, the founders' living room, the terrace/deck, the sauna exterior (end of segment 4), the sauna room (end of segment 5, the branch), the start of the island segment 6, the wide island view
   var vid5 = document.getElementById("vid5");
   var out = { zoom: { el: vid4, src: "assets/out-zoom.mp4", ready: false, loading: false, cbs: [], fails: [] }, walk: { el: vid5, src: "assets/out-walk.mp4", ready: false, loading: false, cbs: [], fails: [] }, timer: 0, zEnd: 6.95 };
   var omA = document.getElementById("om-a"), omB = document.getElementById("om-b");
@@ -1892,7 +1892,7 @@
   }
   omA.addEventListener("click", outPick); omB.addEventListener("click", outPick);
   Array.prototype.forEach.call(document.querySelectorAll("#lakebtns .lk"), function (b) { b.addEventListener("click", outPick); });
-  var LAKEPT = { sau: { x: 330, y: 470 }, pln: { x: 832, y: 538 } };   // on the 1920x1080 terrace frame: by the sauna hut, over the boardwalk
+  var LAKEPT = { sau: { x: 340, y: 545 }, pln: { x: 815, y: 578 } };   // on the 1920x1080 terrace frame: by the sauna hut, over the boardwalk
   function placeLake() {
     var w = window.innerWidth, h = window.innerHeight, mobile = w < 760;
     ["sau", "pln"].forEach(function (k, i) {
