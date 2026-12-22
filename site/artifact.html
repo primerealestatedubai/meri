@@ -1023,6 +1023,8 @@
     #jnui #jn-back .ga, #jnui #jn-back span { color: #2b1509 !important; }
     #jnui #jn-back:active, #mhub button[data-t="contact"]:active { filter: brightness(.96); background: var(--cream-pill) padding-box, linear-gradient(135deg, #fffaf0, #ecd0a8 50%, #fff3df) border-box !important; border-color: transparent !important; }
   }
+  /* the Gatherings option is removed from the Fika Cafe room for now (desktop and phone); the pop-up code is still in the page */
+  #stage #sp-gather { display: none !important; }
   /* ===== Contact pop-up (opens from Contact us): same cream card as Gatherings, with a form ===== */
   #ct { position: fixed; inset: 0; z-index: 31; display: none; place-items: center; padding: 12px; box-sizing: border-box; background: rgba(46, 24, 10, .4); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); opacity: 0; transition: opacity .35s; overflow: hidden; }
   #ct.show { display: grid; } #ct.vis { opacity: 1; }
@@ -1747,7 +1749,7 @@
     stage.classList.toggle("s-spa", room === "spa"); stage.classList.toggle("s-yoin", room === "yoin"); stage.classList.toggle("s-hall", room === "hall");
     stage.classList.toggle("s-yoga", room === "yoga"); stage.classList.toggle("s-pil", room === "pil"); stage.classList.toggle("s-fika", room === "fika");
     jnui.classList.toggle("mv", room === "spa"); jnui.classList.toggle("rv", room === "yoin");
-    var on = { plunge: room === "spa", sauna: room === "spa", yoga: room === "yoin", pilates: room === "yoin", recov: room === "yoin", fmenu: room === "fika", gather: room === "fika", playlist: room === "fika", yinfo: false, pinfo: false };
+    var on = { plunge: room === "spa", sauna: room === "spa", yoga: room === "yoin", pilates: room === "yoin", recov: room === "yoin", fmenu: room === "fika", gather: false, playlist: room === "fika", yinfo: false, pinfo: false };
     Object.keys(SPOTS).forEach(function (k) { SPOTS[k].tabIndex = on[k] ? 0 : -1; });
   }
   // Service pop-up: photos on the left, benefits and a booking button on the right. Placeholder copy and photos;
@@ -2351,9 +2353,9 @@
 
   // ---- Mat Classes box: four options, each with a detail bubble on hover (tap on phones)
   var YOGA = [
-    { ic: "waves", t: "Yoga Flow", d: "A dynamic sequence of fluid movements combining strength, mobility and balance.", m: "60 min", p: "\u20ac33" },
-    { ic: "pebbles", t: "Mat Sculpt Fire", d: "Full-body toning and conditioning, built from slow, controlled work on the mat.", m: "50 min", p: "\u20ac33" },
     { ic: "dumbbell", t: "Mat Weights Stone", d: "Weight-based strength training that builds power, tone and endurance.", m: "50 min", p: "\u20ac33" },
+    { ic: "pebbles", t: "Mat Sculpt Fire", d: "Full-body toning and conditioning, built from slow, controlled work on the mat.", m: "50 min", p: "\u20ac33" },
+    { ic: "waves", t: "Yoga Flow", d: "A dynamic sequence of fluid movements combining strength, mobility and balance.", m: "60 min", p: "\u20ac33" },
     { ic: "layers", t: "Mat Pilates", d: "Core, control and alignment in a focused, low-impact Pilates flow.", m: "50 min", p: "\u20ac33" }
   ];
   var coarse = window.matchMedia && window.matchMedia("(hover: none)").matches;
