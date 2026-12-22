@@ -129,7 +129,7 @@
   @keyframes memPulse { 0% { transform: scale(1); opacity: .85; } 100% { transform: scale(2.2); opacity: 0; } }
   @keyframes memDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: .6; } }
 
-  #mem { position: absolute; inset: 0; z-index: 12; display: grid; place-items: center; overflow: hidden; visibility: hidden; pointer-events: none; --cw: min(24vw, 300px, calc((100vh - 140px) * .52)); }
+  #mem { position: absolute; inset: 0; z-index: 12; display: grid; place-items: center; overflow: hidden; visibility: hidden; pointer-events: none; --cw: min(24vw, 300px, calc((100vh - 140px) * .49)); }
   #mem.open { visibility: visible; pointer-events: auto; }
   #mem .mem-shade { position: absolute; inset: 0; opacity: 0; transition: opacity .7s ease; pointer-events: none;
     background: radial-gradient(ellipse at 50% 55%, rgba(20, 12, 7, .12), rgba(20, 12, 7, .5) 100%); }
@@ -139,11 +139,11 @@
     opacity: 0; transform: scale(.8); transition: opacity .5s .5s, transform .5s .5s, background .3s; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
   #mem.cards .mem-x { opacity: 1; transform: none; }
   #mem .mem-x:hover, #mem .mem-x:focus-visible { background: rgba(255, 226, 160, .22); outline: none; }
-  #mem .cards { position: relative; z-index: 3; display: flex; align-items: center; justify-content: center; gap: clamp(14px, 2.4vw, 34px); padding: 3vh 4vw 9vh; }
+  #mem .cards { position: relative; z-index: 3; display: flex; align-items: center; justify-content: center; gap: clamp(12px, 1.5vw, 22px); padding: 3vh 4vw 9vh; }
   #mem { --u: calc(var(--cw) / 389); }   /* one pixel of the card design (the design card is 389 px wide); every size below scales with --cw */
   #mem .mem-wrap { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--u) * 30); padding: 3vh 4vw 9vh; }
   #mem .cards { padding: 0; }
-  #mem .card { position: relative; width: var(--cw); aspect-ratio: 389 / 662; opacity: 0; --i: 0; --dx: 0px; --dy: 0px; --rot: 0deg; filter: drop-shadow(0 calc(var(--u) * 26) calc(var(--u) * 44) rgba(0, 0, 0, .5)); will-change: transform, opacity; }
+  #mem .card { position: relative; width: calc(var(--u) * 404); aspect-ratio: 404 / 706; opacity: 0; --i: 0; --dx: 0px; --dy: 0px; --rot: 0deg; filter: drop-shadow(0 calc(var(--u) * 26) calc(var(--u) * 44) rgba(0, 0, 0, .5)); will-change: transform, opacity; }
   #mem .card:nth-child(1) { --i: 0; --rot: -8deg; }
   #mem .card:nth-child(2) { --i: 1; --rot: 0deg; }
   #mem .card:nth-child(3) { --i: 2; --rot: 8deg; }
@@ -161,20 +161,20 @@
   #mem .pane { position: absolute; inset: 0; transition: opacity .35s ease, visibility .35s; }
   #mem[data-view="plans"] .pane-ben, #mem[data-view="ben"] .pane-plan { opacity: 0; visibility: hidden; }
   #mem .c-title { position: absolute; left: 0; right: 0; margin: 0; text-align: center; font: 500 calc(var(--u) * 42) / 1 var(--display); letter-spacing: .05em; text-transform: uppercase; color: #2f1b0e; }
-  #mem .pane-plan .c-title { top: calc(var(--u) * 318); }
+  #mem .pane-plan .c-title { top: calc(var(--u) * 326); }
   #mem .pane-ben .c-title { top: calc(var(--u) * 259); }
-  #mem .c-sub { position: absolute; left: 50%; top: calc(var(--u) * 367); width: calc(var(--u) * 300); margin: 0; transform: translateX(-50%); text-align: center; font: 400 calc(var(--u) * 22) / 1.18 var(--text); color: #3d2c24; text-wrap: balance; }
-  #mem .c-rule { position: absolute; left: calc(var(--u) * 68); right: calc(var(--u) * 64); top: calc(var(--u) * 435); height: 1px; background: rgba(47, 27, 14, .2); }
-  #mem .c-price { position: absolute; left: 0; right: 0; top: calc(var(--u) * 443); text-align: center; white-space: nowrap; font: 500 calc(var(--u) * 60) / 1 var(--display); font-variant-numeric: lining-nums; color: #2f1b0e; }
+  #mem .c-sub { position: absolute; left: 50%; top: calc(var(--u) * 379); width: calc(var(--u) * 300); margin: 0; transform: translateX(-50%); text-align: center; font: 400 calc(var(--u) * 22) / 1.18 var(--text); color: #3d2c24; text-wrap: balance; }
+  #mem .c-rule { position: absolute; left: calc(var(--u) * 68); right: calc(var(--u) * 64); top: calc(var(--u) * 452); height: 1px; background: rgba(47, 27, 14, .2); }
+  #mem .c-price { position: absolute; left: 0; right: 0; top: calc(var(--u) * 466); text-align: center; white-space: nowrap; font: 500 calc(var(--u) * 60) / 1 var(--display); font-variant-numeric: lining-nums; color: #2f1b0e; }
   #mem .c-price small { margin-left: calc(var(--u) * 12); font: 500 calc(var(--u) * 17) / 1 var(--text); letter-spacing: .18em; text-transform: uppercase; }
-  #mem .c-ses { position: absolute; left: 0; right: 0; top: calc(var(--u) * 507); margin: 0; text-align: center; font: 500 calc(var(--u) * 21) / 1 var(--text); letter-spacing: .24em; text-indent: .24em; text-transform: uppercase; color: #2f1b0e; }
-  #mem .c-acc { position: absolute; left: 0; right: 0; top: calc(var(--u) * 533); margin: 0; text-align: center; font: 400 calc(var(--u) * 22) / 1 var(--text); letter-spacing: .07em; color: #3d2c24; }
-  #mem .c-min { position: absolute; left: 0; right: 0; top: calc(var(--u) * 560); margin: 0; text-align: center; font: 500 calc(var(--u) * 15) / 1 var(--text); letter-spacing: .04em; text-indent: .04em; text-transform: none; color: #7a4b2a; }
+  #mem .c-ses { position: absolute; left: 0; right: 0; top: calc(var(--u) * 536); margin: 0; text-align: center; font: 500 calc(var(--u) * 21) / 1 var(--text); letter-spacing: .24em; text-indent: .24em; text-transform: uppercase; color: #2f1b0e; }
+  #mem .c-acc { position: absolute; left: 0; right: 0; top: calc(var(--u) * 566); margin: 0; text-align: center; font: 400 calc(var(--u) * 22) / 1 var(--text); letter-spacing: .07em; color: #3d2c24; }
+  #mem .c-min { position: absolute; left: 0; right: 0; top: calc(var(--u) * 598); margin: 0; text-align: center; font: 500 calc(var(--u) * 15) / 1 var(--text); letter-spacing: .04em; text-indent: .04em; text-transform: none; color: #7a4b2a; }
   #mem .c-tag { position: absolute; left: 50%; top: calc(var(--u) * -30); z-index: 2; height: calc(var(--u) * 42); padding: 0 calc(var(--u) * 30); display: flex; align-items: center; transform: translateX(-50%); border-radius: 999px; white-space: nowrap;
     background: linear-gradient(180deg, #fbf1e4, #f2e1cc); color: #2f1b0e; font: 500 calc(var(--u) * 18) / 1 var(--text); letter-spacing: .2em; text-indent: .2em; text-transform: uppercase;
     box-shadow: 0 calc(var(--u) * 6) calc(var(--u) * 16) rgba(60, 25, 10, .28), inset 0 0 0 1px rgba(255, 255, 255, .75); }
   /* the checkout link: the team's script finds it as "#mem .book" (href holds the plan), so the class and href stay */
-  #mem .book { position: absolute; left: calc(var(--u) * 25); right: calc(var(--u) * 25); top: calc(var(--u) * 583); height: calc(var(--u) * 55); display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 14); border-radius: 999px; text-decoration: none; cursor: pointer;
+  #mem .book { position: absolute; left: calc(var(--u) * 25); right: calc(var(--u) * 25); top: calc(var(--u) * 626); height: calc(var(--u) * 55); display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 14); border-radius: 999px; text-decoration: none; cursor: pointer;
     background: linear-gradient(180deg, #34190b, #2b1509); color: #fbeee0; font: 500 calc(var(--u) * 19) / 1 var(--text); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
     box-shadow: 0 calc(var(--u) * 7) calc(var(--u) * 16) rgba(58, 32, 14, .36), inset 0 1px 0 rgba(255, 255, 255, .2); transition: transform .25s, filter .25s, box-shadow .25s; }
   #mem .book svg { flex: none; width: calc(var(--u) * 24); height: calc(var(--u) * 16); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; }
@@ -185,8 +185,8 @@
   #mem .b-list { position: absolute; left: calc(var(--u) * 26); right: calc(var(--u) * 22); top: calc(var(--u) * 310); margin: 0; padding: 0; list-style: none; }
   #mem .b-list li { display: flex; align-items: center; justify-content: center; height: var(--rh); border-bottom: 1px solid rgba(47, 27, 14, .17); color: #3d2c24; font: 400 calc(var(--u) * 21) / 1.1 var(--text); }
   #mem .b-list li:last-child { border-bottom: 0; }
-  #mem .b-list li:nth-child(1) { --rh: calc(var(--u) * 49); } #mem .b-list li:nth-child(2) { --rh: calc(var(--u) * 49); } #mem .b-list li:nth-child(3) { --rh: calc(var(--u) * 48); }
-  #mem .b-list li:nth-child(4) { --rh: calc(var(--u) * 54); } #mem .b-list li:nth-child(5) { --rh: calc(var(--u) * 58); } #mem .b-list li:nth-child(6) { --rh: calc(var(--u) * 62); }
+  #mem .b-list li:nth-child(1) { --rh: calc(var(--u) * 55); } #mem .b-list li:nth-child(2) { --rh: calc(var(--u) * 55); } #mem .b-list li:nth-child(3) { --rh: calc(var(--u) * 54); }
+  #mem .b-list li:nth-child(4) { --rh: calc(var(--u) * 60); } #mem .b-list li:nth-child(5) { --rh: calc(var(--u) * 64); } #mem .b-list li:nth-child(6) { --rh: calc(var(--u) * 68); }
   #mem .b-list.lab li { justify-content: space-between; }
   #mem .b-list .lb { display: flex; align-items: center; gap: calc(var(--u) * 13); max-width: 55%; font: 400 calc(var(--u) * 18.5) / 1.18 var(--text); color: #2f1b0e; }
   #mem .b-list svg { flex: none; width: calc(var(--u) * 28); height: calc(var(--u) * 28); fill: none; stroke: #6b4220; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
