@@ -859,6 +859,39 @@
   #stage .hub-btn.for-yoin .lt .gi { display: none; }
   #yb .rb-row .gi, #sb .rb-row .gi, #sb .rb-ico, #sb .rb-meta .t .gi { display: none; }
   #yb .rb-row, #sb .rb-row { grid-template-columns: 1fr 14px; }
+  /* the founders: one story panel on the right of the living room */
+  #fcards { position: absolute; inset: 0; z-index: 8; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .8s .2s, visibility .8s .2s; }
+  #stage.s-fcards #fcards { opacity: 1; visibility: visible; }
+  .fstory { position: absolute; right: 2.6vw; top: 50.5%; transform: translateY(-50%); width: min(792px, 51.6vw); box-sizing: border-box; display: grid; grid-template-columns: 36% minmax(0, 1fr); gap: clamp(17px, 1.8vw, 26px); padding: clamp(16px, 1.56vw, 23px); border-radius: 28px; border: 1px solid rgba(255, 226, 170, .5); background: linear-gradient(180deg, rgba(98, 60, 38, .9), rgba(74, 42, 24, .93)); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: #fcefdc; box-shadow: 0 24px 60px rgba(24, 8, 2, .45), inset 0 1px 0 rgba(255, 238, 205, .25); pointer-events: auto; }
+  .fs-ph { position: relative; min-height: 300px; }
+  .fs-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; border-radius: 18px; display: block; }
+  .fs-t h3 { margin: 2px 0 4px; font: 400 clamp(31px, 3.12vw, 45px)/1.05 var(--display); color: #fff3e0; }
+  .fs-n { font: 400 clamp(17px, 1.68vw, 24px)/1.2 var(--display); color: #f6e3c4; }
+  .fs-r { margin: 12px 0 13px; padding: 0 0 10px; border-bottom: 1px solid rgba(255, 226, 170, .38); font: 400 clamp(12.5px, 1.08vw, 15px) var(--text); letter-spacing: .3em; text-transform: uppercase; color: #f0d9b3; }
+  .fs-t p { margin: 0 0 11px; font: 400 clamp(12.9px, 1.03vw, 16px)/1.5 var(--text); color: rgba(252, 239, 220, .95); }
+  .fs-t p:last-child { margin-bottom: 0; }
+  /* About MERI at the lake: the two choices sit by the sauna hut and the boardwalk */
+  #lakebtns { position: absolute; inset: 0; z-index: 9; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .5s, visibility .5s; }
+  #stage.s-lake #lakebtns { opacity: 1; visibility: visible; }
+  #lakebtns .lk { position: absolute; left: var(--lx, 50%); top: var(--ly, 50%); transform: translate(-50%, -50%); min-width: 0; white-space: nowrap; pointer-events: auto; }
+  #lakebtns .lk:hover, #lakebtns .lk:focus-visible { transform: translate(-50%, -50%) scale(1.04); }
+  @media (max-width: 760px) {
+    .fstory { left: 14px; right: 14px; top: 96px; transform: none; width: auto; grid-template-columns: minmax(0, 1fr); max-height: calc(100vh - 96px - var(--foot) - 78px); max-height: calc(100dvh - 96px - var(--foot) - 78px); overflow-y: auto; padding: 14px; border-radius: 20px; }
+    .fs-ph { min-height: 0; height: clamp(96px, 15vh, 150px); } .fs-t h3 { font-size: 28px; } .fs-n { font-size: 17px; } .fs-t p { font-size: 12.4px; }
+  }
+  /* Mat Classes and MERI Reformer boxes: darker glass, every option is an outlined pill */
+  #yb, #sb { background: linear-gradient(180deg, rgba(104, 64, 40, .88), rgba(82, 48, 28, .92)) padding-box, var(--gl-bd) border-box; }
+  #yb .rb-item, #sb .rb-item { border-top: 0; margin: 0 0 12px; }
+  #yb .rb-item:last-child, #sb .rb-item:last-child { margin-bottom: 0; }
+  #yb .rb-row, #sb .rb-row { padding: 15px 26px; border: 1px solid rgba(255, 238, 214, .58); border-radius: 999px; cursor: pointer; }
+  #yb .rb-item.on .rb-row, #yb .rb-row:focus-visible, #sb .rb-item.on .rb-row, #sb .rb-row:focus-visible { background: rgba(255, 238, 205, .18); border-color: rgba(255, 238, 214, .95); }
+  #sb .rb-list { border-top: 0; margin-bottom: 4px; }
+  #sb .rb-tip { top: calc(50% - 56px); padding: 22px 26px; } #sb .rb-tip::before { top: 46px; } #sb .rb-tip p { margin: 0; }
+  @media (min-width: 761px) {
+    #yb { top: clamp(110px, 27vh, 300px); } #sb { top: clamp(110px, 23vh, 280px); }
+    #sb h3 { white-space: nowrap; font-size: clamp(24px, 2.35vw, 36px); }
+  }
+  @media (max-width: 760px) { #yb .rb-row, #sb .rb-row { padding: 12px 20px; } #yb .rb-item, #sb .rb-item { margin-bottom: 9px; } }
   /* CTA buttons about 10% narrower on desktop and laptop */
   @media (min-width: 761px) {
     #stage #bar a { padding-left: 17px; padding-right: 17px; letter-spacing: .17em; }
@@ -885,40 +918,11 @@
   #stage.s-omenu #outmenu { opacity: 1; visibility: visible; pointer-events: auto; }
   .om-btn { min-width: 232px; padding: 12px 26px; border-radius: 999px; border: 1px solid rgba(255, 226, 160, .42); background: var(--gl-bg); -webkit-backdrop-filter: blur(3px) brightness(.5); backdrop-filter: blur(3px) brightness(.5); color: var(--paper); cursor: pointer; font: 400 14.3px var(--text); letter-spacing: .22em; text-transform: uppercase; text-align: center; box-shadow: 0 8px 22px rgba(28, 10, 2, .3), 0 0 18px rgba(255, 196, 90, .18); transition: transform .3s, box-shadow .3s; }
   .om-btn:hover, .om-btn:focus-visible { transform: scale(1.04); box-shadow: 0 8px 22px rgba(28, 10, 2, .3), 0 0 26px rgba(255, 210, 120, .4); outline: none; }
-  #fcards { position: absolute; inset: 0; z-index: 8; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .8s .2s, visibility .8s .2s; display: grid; grid-template-columns: repeat(2, minmax(0, 420px)); justify-content: center; align-content: center; gap: clamp(16px, 2.4vw, 36px); padding: 72px 3vw 96px; box-sizing: border-box; }
-  #stage.s-fcards #fcards { opacity: 1; visibility: visible; }
-  .fc { display: flex; min-width: 0; }
-  .fc-in { flex: 1; padding: 22px 24px 24px; border-radius: 22px; border: 1px solid rgba(255, 226, 160, .38); background: linear-gradient(180deg, rgba(62, 34, 18, .8), rgba(36, 19, 9, .86)); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: #fcefdc; box-shadow: 0 22px 60px rgba(18, 7, 3, .45), inset 0 1px 0 rgba(255, 240, 215, .22); }
-  .fc-h { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
-  .fc-h img { width: 92px; height: 92px; border-radius: 16px; object-fit: cover; flex: none; display: block; }
-  .fc-h h3 { margin: 0; font: 400 28px/1.1 var(--display); color: #fff3e0; }
-  .fc-t { margin-top: 7px; font: 400 12px var(--text); letter-spacing: .26em; text-transform: uppercase; color: #f0d3a8; }
-  .fc p { margin: 0; font: 400 14.2px/1.6 var(--text); color: rgba(252, 239, 220, .94); }
-  @media (prefers-reduced-motion: reduce) { .fc-in { animation: none; } }
   @media (max-width: 760px) {
     #outmenu { gap: 12px; flex-direction: column; left: 50%; top: 42%; } .om-btn { min-width: 176px; padding: 11px 18px; font-size: 12px; letter-spacing: .16em; }
-    #fcards { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 12px; padding: 112px 14px calc(var(--foot) + 78px + env(safe-area-inset-bottom, 0px)); }
-    .fc-in { padding: 14px 16px 16px; border-radius: 18px; } .fc-h { gap: 12px; margin-bottom: 9px; } .fc-h img { width: 60px; height: 60px; border-radius: 12px; } .fc-h h3 { font-size: 22px; } .fc-t { font-size: 10.5px; margin-top: 4px; } .fc p { font-size: clamp(10.6px, 1.45vh, 12.2px); line-height: 1.5; }
   }
   /* About MERI: the pop-up over the view of the lake, with the four rituals (cream glass, same family as Classes & Rituals) */
-  #omri { position: absolute; inset: 0; z-index: 9; display: grid; place-items: center; padding: 64px 3vw 96px; box-sizing: border-box; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .6s, visibility .6s; }
-  #stage.s-omri #omri { opacity: 1; visibility: visible; }
-  .om-card { pointer-events: auto; width: min(1000px, 100%); box-sizing: border-box; padding: 30px 36px 34px; border-radius: 28px; background: linear-gradient(180deg, rgba(252, 241, 227, .95), rgba(244, 227, 207, .94)); border: 1px solid rgba(255, 255, 255, .6); -webkit-backdrop-filter: blur(18px) saturate(1.1); backdrop-filter: blur(18px) saturate(1.1); color: #2b1810; text-align: center; box-shadow: 0 30px 80px rgba(20, 8, 3, .5), 0 0 0 1px rgba(176, 124, 68, .28), inset 0 1px 0 rgba(255, 255, 255, .8); }
-  .om-card h2 { margin: 0; font: 500 clamp(28px, 3.1vw, 42px)/1.08 var(--display); letter-spacing: .05em; text-transform: uppercase; color: #2b1810; }
-  .om-card h2::after { content: ""; display: block; width: 64px; height: 1px; margin: 14px auto 0; background: linear-gradient(90deg, transparent, #b07c44, transparent); }
-  .om-card > p { max-width: 700px; margin: 16px auto 26px; font: 400 15px/1.7 var(--text); color: #3d2c24; }
-  .om-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-  .om-item { display: flex; flex-direction: column; cursor: pointer; text-align: left; padding: 7px 7px 15px; overflow: hidden; border: 0; border-radius: 20px; background: linear-gradient(180deg, #f9ece1, #f2dfd0); box-shadow: 0 6px 18px rgba(120, 70, 40, .14), inset 0 0 0 1px rgba(255, 255, 255, .6); color: #2b1810; font: inherit; transition: transform .3s, box-shadow .3s, filter .3s; }
-  .om-item.om-static { cursor: default; }
-  .om-item.om-static:hover { transform: none; box-shadow: none; filter: none; }
-  .om-item:hover, .om-item:focus-visible { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(120, 70, 40, .24), 0 0 0 1px rgba(176, 124, 68, .45), inset 0 0 0 1px rgba(255, 255, 255, .7); filter: brightness(1.02); outline: none; }
-  .om-item img { display: block; width: 100%; height: 116px; object-fit: cover; border-radius: 14px; margin-bottom: 13px; }
-  .om-item .n { display: block; padding: 0 9px; font: 500 22px/1.15 var(--display); color: #2b1810; }
-  .om-item .s { display: block; padding: 6px 9px 0; font: 400 12.8px/1.45 var(--text); color: #5a4538; }
   @media (max-width: 760px) {
-    #omri { padding: 70px 12px calc(var(--foot) + 78px + env(safe-area-inset-bottom, 0px)); }
-    .om-card { padding: 20px 16px 18px; border-radius: 22px; } .om-card h2 { font-size: 24px; } .om-card h2::after { margin-top: 10px; width: 48px; } .om-card > p { font-size: clamp(11.4px, 1.6vh, 13px); line-height: 1.55; margin: 12px auto 14px; }
-    .om-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .om-item { padding: 5px 5px 10px; border-radius: 16px; } .om-item img { height: 62px; border-radius: 11px; margin-bottom: 8px; } .om-item .n { font-size: 16px; padding: 0 7px; } .om-item .s { font-size: 10.8px; padding: 3px 7px 0; }
   }
   /* the longer address: two rows on tablets, address wraps on phones */
   @media (max-width: 1100px) and (min-width: 561px) {
@@ -940,7 +944,29 @@
     #foot .ft-addr svg { margin-top: 1px; }
   }
   @media (max-width: 380px) { #foot { font-size: 9.8px; padding: 4px 12px; } #foot .ft-ct { gap: 8px; } #foot .ft-soc { gap: 2px 6px; grid-template-columns: repeat(2, 20px); } #foot .ft-soc a { width: 20px; height: 20px; } }
-  </style>
+    /* phone front desk: top bar with the menu, then the title and an eight-button grid (desktop keeps the pills over the picture) */
+  #mhub, #b-menu, #bmenu { display: none; }
+  @media (max-width: 760px) {
+    #bar #b-class { display: none; }
+    #b-menu { display: inline-flex; flex-direction: column; justify-content: center; gap: 6px; width: 42px; height: 40px; padding: 0 9px; margin-left: 4px; background: none; border: 0; cursor: pointer; pointer-events: auto; }
+    #b-menu span { display: block; height: 2px; border-radius: 2px; background: var(--paper); }
+    #bmenu { position: absolute; right: 12px; top: 64px; z-index: 40; flex-direction: column; min-width: 190px; padding: 8px; border-radius: 18px; border: 1px solid rgba(255, 226, 160, .45); background: rgba(52, 28, 14, .94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 14px 34px rgba(18, 7, 3, .45); pointer-events: auto; }
+    #bmenu.show { display: flex; }
+    #bmenu button { padding: 13px 14px; border: 0; border-radius: 12px; background: none; color: var(--paper); text-align: left; font: 400 12px var(--text); letter-spacing: .16em; text-transform: uppercase; cursor: pointer; }
+    #bmenu button:active { background: rgba(255, 238, 205, .14); }
+    .hub-btn.pillbtn, #mem-btn { display: none !important; }
+    #mhub { position: absolute; z-index: 9; left: 15%; right: 15%; bottom: calc(46px + env(safe-area-inset-bottom, 0px)); display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .5s, visibility .5s; }
+    #mhub.on { opacity: 1; visibility: visible; pointer-events: auto; }
+    #stage.jny #mhub, #stage.memopen #mhub { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+    #mhub button { height: 38px; padding: 0 4px; border-radius: 999px; border: 1px solid rgba(255, 238, 214, .78); background: rgba(104, 62, 38, .3); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); color: var(--paper); font: 400 clamp(9.4px, 2.75vw, 11.2px) var(--text); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    #mhub button:active, #mhub button[aria-expanded="true"] { background: rgba(255, 238, 205, .2); border-color: #fff3df; }
+    #stage:not(.jny) #pd { display: block; font-size: 8.6px !important; letter-spacing: .2em !important; text-indent: .2em; white-space: nowrap; }
+    #stage:not(.jny) #panel { bottom: calc(46px + 182px + 26px + env(safe-area-inset-bottom, 0px)); }
+    #stage:not(.jny) #foot { opacity: 0; visibility: hidden; pointer-events: none; }
+    #stage:not(.jny).foot-open #foot { opacity: 1; visibility: visible; pointer-events: auto; bottom: calc(46px + 182px + 10px + env(safe-area-inset-bottom, 0px)); }
+    #wa { width: 40px; height: 40px; right: 14px; bottom: calc(46px + env(safe-area-inset-bottom, 0px)); } #wa svg { width: 22px; height: 22px; }
+  }
+</style>
 
 <div id="track">
   <div id="stage">
@@ -953,7 +979,7 @@
     <div id="scrim"></div>
     <div id="veil"></div>
 
-    <div id="bar"><img src="assets/logo.png" alt="MERI"><nav class="bar-links"><a href="#" id="b-class" aria-haspopup="dialog"><svg class="gi gf" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M11.20 22.46C10.84 22.43 10.31 22.33 9.89 22.22C6.32 21.27 3.51 17.87 3.41 14.36C3.37 13.08 3.64 11.97 4.34 10.46C4.61 9.87 5.44 8.46 5.64 8.24C5.84 8.02 6.29 7.94 6.56 8.07C6.75 8.15 6.84 8.25 7.36 8.90C7.63 9.23 7.86 9.52 7.88 9.54C7.91 9.58 7.95 9.50 8.07 9.16C8.44 8.12 8.82 7.25 9.51 5.82C10.37 4.04 10.51 3.66 10.71 2.52C10.82 1.90 10.92 1.72 11.26 1.57C11.46 1.48 11.74 1.48 11.94 1.59C12.40 1.82 13.35 2.80 13.87 3.57C14.73 4.85 15.23 6.18 15.66 8.35L15.81 9.08L16.47 8.29C17.22 7.38 17.28 7.33 17.66 7.33C17.84 7.33 17.90 7.35 18.02 7.42C18.23 7.54 18.28 7.61 18.52 8.06C18.64 8.28 18.89 8.76 19.09 9.12C19.99 10.81 20.43 12.04 20.57 13.35C20.62 13.84 20.59 14.92 20.51 15.36C20.21 16.99 19.53 18.36 18.41 19.65C17.05 21.20 15.00 22.26 12.96 22.47C12.59 22.51 11.59 22.50 11.20 22.46ZM12.87 21.01C15.50 20.70 17.73 18.98 18.73 16.49C19.48 14.62 19.34 12.71 18.30 10.61C18.01 10.03 17.57 9.23 17.53 9.24C17.52 9.25 17.21 9.59 16.85 10.01C15.82 11.19 15.83 11.18 15.44 11.18C15.18 11.18 15.02 11.11 14.86 10.92C14.70 10.74 14.69 10.70 14.53 9.77C13.96 6.46 13.43 5.12 12.05 3.51L11.96 3.41L11.91 3.64C11.72 4.42 11.51 4.92 10.76 6.45C9.89 8.19 9.53 9.06 9.09 10.46C9.00 10.74 8.91 11.04 8.88 11.12C8.73 11.54 8.23 11.74 7.82 11.55C7.63 11.46 7.59 11.42 6.85 10.49C6.57 10.14 6.33 9.85 6.31 9.85C6.24 9.84 5.68 10.89 5.41 11.51C5.22 11.96 5.02 12.58 4.93 13.04C4.81 13.56 4.78 14.38 4.86 14.92C5.00 15.86 5.37 16.80 5.94 17.65C6.28 18.16 6.48 18.40 6.94 18.87C8.17 20.12 9.77 20.89 11.43 21.03C11.77 21.06 12.51 21.05 12.87 21.01Z"/></svg><span>Classes &amp; Rituals</span></a><a href="#book" id="book"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.8" y="5.2" width="16.4" height="15" rx="2.3"/><path d="M3.8 10h16.4M8.3 3.2v3.6M15.7 3.2v3.6"/><path d="M8 13.6h.01M12 13.6h.01M16 13.6h.01M8 17h.01M12 17h.01" stroke-width="2.2"/></svg><span>Book a session</span></a></nav></div>
+    <div id="bar"><img src="assets/logo.png" alt="MERI"><nav class="bar-links"><a href="#" id="b-class" aria-haspopup="dialog"><svg class="gi gf" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M11.20 22.46C10.84 22.43 10.31 22.33 9.89 22.22C6.32 21.27 3.51 17.87 3.41 14.36C3.37 13.08 3.64 11.97 4.34 10.46C4.61 9.87 5.44 8.46 5.64 8.24C5.84 8.02 6.29 7.94 6.56 8.07C6.75 8.15 6.84 8.25 7.36 8.90C7.63 9.23 7.86 9.52 7.88 9.54C7.91 9.58 7.95 9.50 8.07 9.16C8.44 8.12 8.82 7.25 9.51 5.82C10.37 4.04 10.51 3.66 10.71 2.52C10.82 1.90 10.92 1.72 11.26 1.57C11.46 1.48 11.74 1.48 11.94 1.59C12.40 1.82 13.35 2.80 13.87 3.57C14.73 4.85 15.23 6.18 15.66 8.35L15.81 9.08L16.47 8.29C17.22 7.38 17.28 7.33 17.66 7.33C17.84 7.33 17.90 7.35 18.02 7.42C18.23 7.54 18.28 7.61 18.52 8.06C18.64 8.28 18.89 8.76 19.09 9.12C19.99 10.81 20.43 12.04 20.57 13.35C20.62 13.84 20.59 14.92 20.51 15.36C20.21 16.99 19.53 18.36 18.41 19.65C17.05 21.20 15.00 22.26 12.96 22.47C12.59 22.51 11.59 22.50 11.20 22.46ZM12.87 21.01C15.50 20.70 17.73 18.98 18.73 16.49C19.48 14.62 19.34 12.71 18.30 10.61C18.01 10.03 17.57 9.23 17.53 9.24C17.52 9.25 17.21 9.59 16.85 10.01C15.82 11.19 15.83 11.18 15.44 11.18C15.18 11.18 15.02 11.11 14.86 10.92C14.70 10.74 14.69 10.70 14.53 9.77C13.96 6.46 13.43 5.12 12.05 3.51L11.96 3.41L11.91 3.64C11.72 4.42 11.51 4.92 10.76 6.45C9.89 8.19 9.53 9.06 9.09 10.46C9.00 10.74 8.91 11.04 8.88 11.12C8.73 11.54 8.23 11.74 7.82 11.55C7.63 11.46 7.59 11.42 6.85 10.49C6.57 10.14 6.33 9.85 6.31 9.85C6.24 9.84 5.68 10.89 5.41 11.51C5.22 11.96 5.02 12.58 4.93 13.04C4.81 13.56 4.78 14.38 4.86 14.92C5.00 15.86 5.37 16.80 5.94 17.65C6.28 18.16 6.48 18.40 6.94 18.87C8.17 20.12 9.77 20.89 11.43 21.03C11.77 21.06 12.51 21.05 12.87 21.01Z"/></svg><span>Classes &amp; Rituals</span></a><a href="#book" id="book"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.8" y="5.2" width="16.4" height="15" rx="2.3"/><path d="M3.8 10h16.4M8.3 3.2v3.6M15.7 3.2v3.6"/><path d="M8 13.6h.01M12 13.6h.01M16 13.6h.01M8 17h.01M12 17h.01" stroke-width="2.2"/></svg><span>Book a session</span></a><button id="b-menu" type="button" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><span></span><span></span><span></span></button></nav><div id="bmenu" role="menu"><button type="button" role="menuitem">Classes &amp; Rituals</button></div></div>
 
     <div id="intro">
       <div>
@@ -995,6 +1021,7 @@
       <button class="hub-btn spot for-spa for-fika" id="sp-fmenu" type="button" data-go="fmenu" aria-label="Fika Cafe menu" tabindex="-1"><span class="ring"></span><span class="ring r2"></span><span class="hl"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h11v4.2A4.8 4.8 0 0 1 11.2 19h-1.4A4.8 4.8 0 0 1 5 14.2z"/><path d="M16 11.2h1.4a2.4 2.4 0 0 1 0 4.8h-1.8"/><path d="M8 3.8c-.9 1.2.9 1.9 0 3.2M12 3.8c-.9 1.2.9 1.9 0 3.2"/><path d="M4 21h13"/></svg></span><span class="tip">Fika Caf&eacute;</span></button>
       <button class="hub-btn spot for-spa for-fika gather" id="sp-gather" type="button" data-go="gather" aria-label="Gatherings: join our community" tabindex="-1"><span class="ring"></span><span class="ring r2"></span><span class="hl"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.4 19.4c.4-3.2 2.7-5.2 5.6-5.2s5.2 2 5.6 5.2"/><circle cx="16.8" cy="9" r="2.4"/><path d="M15.8 14.2c2.6-.3 4.7 1.4 5 4.8"/></svg></span><span class="tip">Gatherings</span></button>
     <a id="wa" href="https://wa.me/34663496381" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 20.4l1.2-4.3A8.4 8.4 0 1 1 8 19.3z"/><path d="M9.2 8.1c.3-.5.8-.4 1 0l.8 1.7c.1.3 0 .5-.2.7l-.5.6c.8 1.4 1.8 2.3 3.2 3l.6-.6c.2-.2.5-.3.7-.1l1.6.9c.4.2.5.7.1 1.1-.9 1-2.2 1.1-3.5.5-2.2-1-3.9-2.7-4.8-4.9-.4-1 0-1.8.5-2.4z"/></svg></a>
+    <div id="mhub" aria-label="Menu"><button type="button" data-t="stone">Move | Classes</button><button type="button" data-t="heat">Recover</button><button type="button" data-t="fika">Connect | Cafe</button><button type="button" data-t="mem">Memberships</button><button type="button" data-t="map">Studio Map</button><button type="button" data-t="events">Events</button><button type="button" data-t="about">About Us</button><button type="button" data-t="contact" id="mh-contact" aria-expanded="false">Contact</button></div>
     <footer id="foot" aria-label="MERI contact details">
       <a class="ft-i ft-addr" href="https://maps.app.goo.gl/FnvnXz7d2WHh62Q78" target="_blank" rel="noopener" aria-label="Open the address in Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Vel&aacute;squez 94 (Entrance on Juan Bravo side), Salamanca, Madrid, 28006</span></a>
       <i class="ft-sep" aria-hidden="true"></i>
@@ -1103,10 +1130,9 @@
     </div>
     <div id="hallcue"><span>Scroll to continue</span><i></i></div>
     <div id="outmenu" aria-label="Choose where to go"><button class="om-btn" id="om-a" type="button"></button><button class="om-btn" id="om-b" type="button"></button></div>
-    <div id="omri" aria-label="About MERI"><div class="om-card"><h2>MERI Coming to Life</h2><p>Meri was born from the shared vision of two founders brought together by a deep respect for their Finnish heritage and passion for sauna culture, love of Nordic design and longing for community. Their vision is to create spaces where modern life slows down and presence takes root. Together, they&rsquo;ve shaped Meri as an expression of balance - where tradition meets, and where every detail invites restoration.</p><div class="om-grid"><button class="om-item" type="button" data-a="sau"><img src="assets/cr-finnish.webp" alt=""><span class="n">Finnish Sauna</span><span class="s">Traditional Nordic heat therapy</span></button><button class="om-item" type="button" data-a="pln"><img src="assets/cr-plunge.webp" alt=""><span class="n">Cold Plunge</span><span class="s">Cold-water immersion</span></button><div class="om-item om-static"><img src="assets/cr-flow.webp" alt=""><span class="n">Mat Classes</span><span class="s">Four ways to build strength, tone and balance</span></div><div class="om-item om-static"><img src="assets/cr-sculptformer.webp" alt=""><span class="n">MERI Reformer</span><span class="s">Pilates-based strength on MERI&rsquo;s signature machine</span></div></div></div></div>
-    <div id="fcards" aria-label="The founders">
-      <article class="fc l"><div class="fc-in"><div class="fc-h"><img src="assets/founder-daniela.webp" alt="Daniela Sevelius"><div><h3>Daniela Sevelius</h3><div class="fc-t">Co-Founder</div></div></div><p>Originally from Finland and now based in Madrid, Daniela brings a unique blend of Nordic roots and global perspective to Meri. With a professional background in real estate finance and development, she has a deep understanding of how space, structure, and energy influence the way we live and feel. Daniela grew up alongside Janna, and their shared vision of creating a sanctuary for restoration and ritual has evolved into what Meri is today, a reflection of their heritage, values, and devotion to intentional living.</p></div></article>
-      <article class="fc r"><div class="fc-in"><div class="fc-h"><img src="assets/founder-janna.webp" alt="Janna Larma"><div><h3>Janna Larma</h3><div class="fc-t">Co-Founder</div></div></div><p>Based in London and also originally from Finland, Janna brings a unique blend of movement, mindfulness, and modernity to Meri. With a professional background in the tech industry, she understands how fast-paced our world can be, and the importance of creating intentional spaces to slow down and reconnect. Janna grew up figure skating, and has always been drawn to the intelligence of the body and the rituals that restore it. Her deep love for sauna culture and building community around shared experiences is at the heart of Meri, a place where traditional practices meet contemporary living, and where wellness is woven into every detail.</p></div></article>
+    <div id="lakebtns" aria-label="Choose where to go"><button class="om-btn lk" id="lk-sau" type="button" data-a="sau">Finnish Sauna</button><button class="om-btn lk" id="lk-pln" type="button" data-a="pln">Cold Plunge</button></div>
+    <div id="fcards" aria-label="Our story">
+      <article class="fstory"><div class="fs-ph"><img src="assets/founders.webp" alt="Daniela Sevelius and Janna Larma, co-founders of Meri"></div><div class="fs-t"><h3>Our Story</h3><div class="fs-n">Daniela Sevelius &amp; Janna Larma</div><div class="fs-r">Co-Founders</div><p>Meri was founded by lifelong friends Daniela and Janna, brought together by a deep respect for their Finnish heritage, a love of sauna culture and Nordic design, and a shared longing for meaningful community.</p><p>Rooted in Nordic wellness traditions, Meri creates experiences where life slows down, presence deepens, and connection feels natural. Our work is inspired by the rituals we grew up with &ndash; sauna, cold water, movement, stillness, and time spent together.</p><p>Alongside our wellness club in Madrid and future locations worldwide, Meri is also a platform for global retreats and events, designed to share Nordic wellness rituals across cultures and places.</p></div></article>
     </div>
     <div id="jnui" aria-hidden="true">
       <div class="jn-row"><button class="jn-back jn-move" id="jn-move" type="button"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.8" rx="3.2" ry="2.1"/><ellipse cx="12" cy="11.4" rx="5.3" ry="2.9"/><ellipse cx="12" cy="17.9" rx="7.6" ry="3.3"/></svg><span>Move</span></button><button class="jn-back" id="jn-back" type="button"><span class="jl">Back to reception</span><svg class="ga" viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8h23M18.5 2 25 8l-6.5 6"/></svg></button><button class="jn-back jn-recov" id="jn-recov" type="button" tabindex="-1"><span>Recover</span></button></div>
@@ -1466,7 +1492,7 @@
   Array.prototype.forEach.call(document.querySelectorAll("#foot a[data-soon]"), function (a) { a.addEventListener("click", function (e) { e.preventDefault(); }); });   // the social links are set later
   var hubEls = { stone: document.getElementById("hb-stone"), map: document.getElementById("hb-map"), fika: document.getElementById("hb-fika"), heat: document.getElementById("hb-heat"), events: document.getElementById("hb-events"), about: document.getElementById("hb-about") };
   var jnui = document.getElementById("jnui"), jnBack = document.getElementById("jn-back");
-  var HUBPT = { stone: { x: 197, y: 257 }, map: { x: 200, y: 325 }, fika: { x: 198, y: 393 }, heat: { x: 892, y: 288 }, events: { x: 1722, y: 400 }, about: { x: 1592, y: 296 } };
+  var HUBPT = { stone: { x: 197, y: 257 }, map: { x: 200, y: 325 }, fika: { x: 198, y: 393 }, heat: { x: 892, y: 288 }, events: { x: 1586, y: 558 }, about: { x: 1376, y: 558 } };
   var MEMPT = { x: 372, y: 540 };   // the Memberships pill over the desk   // where each icon sits on the 1920x1080 desk frame
   var JRATE = 3.9;                                                       // playback speed of every journey, three times the first version
   var HEATRATE = JRATE;
@@ -1511,6 +1537,7 @@
       hubEls[k].classList.toggle("on", on); hubEls[k].tabIndex = on ? 0 : -1;
     });
     var waEl = document.getElementById("wa"); if (waEl) { waEl.classList.toggle("on", on); waEl.tabIndex = on ? 0 : -1; }
+    var mhEl = document.getElementById("mhub"); if (mhEl) { mhEl.classList.toggle("on", on); if (!on) { stage.classList.remove("foot-open"); } }
     if (frameEl) {   // the picture on the wall: only where it is really on screen
       var fp = px(FRAMEPT), fon = on && !mobile && fp.x > 40 && fp.x < w - 40 && fp.y > 80 && fp.y < h - 40;
       frameEl.style.setProperty("--fx", fp.x.toFixed(1) + "px"); frameEl.style.setProperty("--fy", fp.y.toFixed(1) + "px");
@@ -1810,24 +1837,24 @@
     jny.state = state; jny.busy = false;
     var m = OUTM[state];
     if (m) { omA.textContent = m[0][0]; omA.setAttribute("data-a", m[0][1]); omB.textContent = m[1][0]; omB.setAttribute("data-a", m[1][1]); }
-    stage.classList.toggle("s-omenu", !!m); stage.classList.toggle("s-omri", state === "outdeck"); stage.classList.toggle("s-fcards", state === "outfounders");
-    ui(false, true, (state === "outhouse" || state === "outdeck") ? "Back to reception" : state === "outfounders" ? "Back to the house" : "Back to About MERI");
+    stage.classList.toggle("s-omenu", !!m); stage.classList.toggle("s-lake", state === "outdeck"); stage.classList.toggle("s-fcards", state === "outfounders");
+    ui(false, true, state === "outhouse" ? "Back to reception" : (state === "outfounders" || state === "outdeck") ? "Back to the house" : "Back to About MERI");
   }
   function outTo(to, rate, state) {   // fast-forward (or rewind) the walk to another stop
     if (jny.busy) return;
-    stage.classList.remove("s-omenu", "s-omri", "s-fcards"); ui(false, false);
+    stage.classList.remove("s-omenu", "s-lake", "s-fcards"); ui(false, false);
     playTo(vid5, vid5.currentTime, to, null, function () { outShow(state); }, rate);
   }
   function outToEnd() {   // Cold Plunge: along the shore to the sauna exterior (segment 4), then straight on to the island view (segment 6), which starts on the same exterior frame
     if (jny.busy) return;
-    stage.classList.remove("s-omenu", "s-omri", "s-fcards"); ui(false, false);
+    stage.classList.remove("s-omenu", "s-lake", "s-fcards"); ui(false, false);
     playTo(vid5, vid5.currentTime, OUTT.X, null, function () {
       playTo(vid5, OUTT.P, OUTT.E, null, function () { outShow("outend"); }, 2.2);
     }, 2.6);
   }
   function outBackEnd() {   // reverse of the above: the island view back to the sauna exterior, then back along the shore to the terrace
     if (jny.busy) return;
-    stage.classList.remove("s-omenu", "s-omri", "s-fcards"); ui(false, false);
+    stage.classList.remove("s-omenu", "s-lake", "s-fcards"); ui(false, false);
     playTo(vid5, vid5.currentTime, OUTT.P, null, function () {
       playTo(vid5, OUTT.X, OUTT.D, null, function () { outShow("outdeck"); }, 2.8);
     }, 3.0);
@@ -1840,12 +1867,23 @@
     else if (a === "pln") outToEnd();
   }
   omA.addEventListener("click", outPick); omB.addEventListener("click", outPick);
-  Array.prototype.forEach.call(document.querySelectorAll("#omri .om-item[data-a=sau], #omri .om-item[data-a=pln]"), function (b) { b.addEventListener("click", outPick); });
+  Array.prototype.forEach.call(document.querySelectorAll("#lakebtns .lk"), function (b) { b.addEventListener("click", outPick); });
+  var LAKEPT = { sau: { x: 330, y: 470 }, pln: { x: 832, y: 538 } };   // on the 1920x1080 terrace frame: by the sauna hut, over the boardwalk
+  function placeLake() {
+    var w = window.innerWidth, h = window.innerHeight, mobile = w < 760;
+    ["sau", "pln"].forEach(function (k, i) {
+      var el = document.getElementById("lk-" + k), x, y;
+      if (mobile) { x = w / 2; y = h * (0.40 + i * 0.1); } else { var p = px(LAKEPT[k]); x = Math.min(Math.max(p.x, 110), w - 110); y = p.y; }
+      el.style.setProperty("--lx", x.toFixed(1) + "px"); el.style.setProperty("--ly", y.toFixed(1) + "px");
+    });
+  }
+  window.addEventListener("resize", placeLake); placeLake();
   function outBackStep() {   // one level back; from the house or the lake view all the way to the desk
     var s = jny.state;
-    if (s === "outhouse" || s === "outdeck" || s === "outplay") { outBackFull(); return; }
+    if (s === "outhouse" || s === "outplay") { outBackFull(); return; }
     if (jny.busy) return;
     if (s === "outfounders") outTo(OUTT.H, 2.4, "outhouse");
+    else if (s === "outdeck") outTo(OUTT.H, 3.0, "outhouse");
     else if (s === "outsauna") outTo(OUTT.D, 2.8, "outdeck");
     else if (s === "outend") outBackEnd();
   }
@@ -1853,7 +1891,7 @@
     if (!jny.active || (jny.state !== "outplay" && jny.state !== "outhouse" && jny.state !== "outdeck")) return;
     var walkOn = vid5.style.opacity === "1" && out.walk.ready, t5 = walkOn ? vid5.currentTime : 0;
     var t4 = walkOn ? out.zEnd : vid4.currentTime, started = out.zoom.ready && vid4.style.opacity === "1";
-    stage.classList.remove("s-omenu", "s-omri", "s-fcards"); jny.state = "outback"; ui(false, false); stage.style.cursor = "";
+    stage.classList.remove("s-omenu", "s-lake", "s-fcards"); jny.state = "outback"; ui(false, false); stage.style.cursor = "";
     function done() { leave(); if (typeof after === "function") setTimeout(after, 150); }
     if (!walkOn && (!started || t4 < 0.05)) { jny.token++; vid4.style.opacity = 0; done(); return; }
     var rate = Math.max(OUT_BACK, (t5 + t4) / OUT_BACK_S);
@@ -2193,34 +2231,39 @@
   var YOGA = [
     { ic: "waves", t: "Yoga Flow", d: "A dynamic sequence of fluid movements combining strength, mobility and balance.", m: "60 min", p: "\u20ac30" },
     { ic: "pebbles", t: "Mat Sculpt", d: "Full-body toning and conditioning, built from slow, controlled work on the mat.", m: "50 min", p: "\u20ac33" },
-    { ic: "dumbbell", t: "Mat Strength", d: "Weight-based strength training that builds power, tone and endurance.", m: "50 min", p: "\u20ac33" },
+    { ic: "dumbbell", t: "Mat Weights", d: "Weight-based strength training that builds power, tone and endurance.", m: "50 min", p: "\u20ac33" },
     { ic: "layers", t: "Mat Pilates", d: "Core, control and alignment in a focused, low-impact Pilates flow.", m: "50 min", p: "\u20ac33" }
   ];
-  var yl = document.getElementById("yb-list"), coarse = window.matchMedia && window.matchMedia("(hover: none)").matches, cur = null;
+  var coarse = window.matchMedia && window.matchMedia("(hover: none)").matches;
   function narrow() { return window.innerWidth < 760; }
+  function bindTips(list, box, base) {   // every option shows its detail bubble on hover (tap on phones)
+    var cur = null;
+    function fit(item) {
+      var tip = item.querySelector(".rb-tip"); tip.style.top = "";
+      if (narrow()) return;
+      requestAnimationFrame(function () {
+        var r = tip.getBoundingClientRect(), over = r.bottom - (window.innerHeight - 18), under = 18 - r.top, dy = 0;
+        if (over > 0) dy = -over; else if (under > 0) dy = under;
+        if (dy) tip.style.top = "calc(50% - " + base + "px + " + dy + "px)";
+        tip.style.setProperty("--ny", (-dy) + "px");
+      });
+    }
+    function show(item) { if (cur && cur !== item) cur.classList.remove("on"); cur = item; item.classList.add("on"); fit(item); }
+    function hide(item) { item.classList.remove("on"); if (cur === item) cur = null; }
+    Array.prototype.forEach.call(list.children, function (item) {
+      var row = item.querySelector(".rb-row");
+      if (!coarse) { item.addEventListener("mouseenter", function () { show(item); }); item.addEventListener("mouseleave", function () { hide(item); }); }
+      row.addEventListener("focus", function () { show(item); });
+      row.addEventListener("click", function () { if (item.classList.contains("on") && (coarse || narrow())) hide(item); else show(item); });
+    });
+    box.addEventListener("mouseleave", function () { if (cur) hide(cur); });
+  }
+  var yl = document.getElementById("yb-list");
   yl.innerHTML = YOGA.map(function (o) {
     return '<li class="rb-item"><button type="button" class="rb-row">' + gi(o.ic) + '<span>' + o.t + '</span><i class="rc"></i></button>' +
       '<div class="rb-tip" role="tooltip"><h4>' + o.t + '</h4><p>' + o.d + '</p><div class="rb-meta"><span class="t">' + gi("clock") + o.m + '</span><span class="sep"></span><span class="p">' + o.p + '</span></div><button type="button" class="rb-book" data-book="yoga">Book now</button></div></li>';
   }).join("");
-  function fit(item) {
-    var tip = item.querySelector(".rb-tip"); tip.style.top = "";
-    if (narrow()) return;
-    requestAnimationFrame(function () {
-      var r = tip.getBoundingClientRect(), over = r.bottom - (window.innerHeight - 18), under = 18 - r.top, dy = 0;
-      if (over > 0) dy = -over; else if (under > 0) dy = under;
-      if (dy) tip.style.top = "calc(50% - 84px + " + dy + "px)";
-      tip.style.setProperty("--ny", (-dy) + "px");
-    });
-  }
-  function show(item) { if (cur && cur !== item) cur.classList.remove("on"); cur = item; item.classList.add("on"); fit(item); }
-  function hide(item) { item.classList.remove("on"); if (cur === item) cur = null; }
-  Array.prototype.forEach.call(yl.children, function (item) {
-    var row = item.querySelector(".rb-row");
-    if (!coarse) { item.addEventListener("mouseenter", function () { show(item); }); item.addEventListener("mouseleave", function () { hide(item); }); }
-    row.addEventListener("focus", function () { show(item); });
-    row.addEventListener("click", function () { if (item.classList.contains("on") && (coarse || narrow())) hide(item); else show(item); });
-  });
-  document.getElementById("yb").addEventListener("mouseleave", function () { if (cur) hide(cur); });
+  bindTips(yl, document.getElementById("yb"), 84);
 
   // ---- MERI Reformer box
   var SC = [
@@ -2229,8 +2272,9 @@
     { ic: "pulse", t: "The Benefits", d: "Strength, stability and control." }
   ];
   document.getElementById("sb-list").innerHTML = SC.map(function (o) {
-    return '<li class="rb-item"><div class="rb-row">' + gi(o.ic) + '<div class="rt"><b>' + o.t + '</b><span>' + o.d + '</span></div><i class="rc"></i></div></li>';
+    return '<li class="rb-item"><button type="button" class="rb-row"><span>' + o.t + '</span><i class="rc"></i></button><div class="rb-tip" role="tooltip"><h4>' + o.t + '</h4><p>' + o.d + '</p></div></li>';
   }).join("");
+  bindTips(document.getElementById("sb-list"), document.getElementById("sb"), 56);
 
 
   // ---- Fika Cafe menu: opens from the cup icon in the Fika Cafe view
@@ -2405,6 +2449,26 @@
     if (e.key !== "Tab") e.stopPropagation();
   }, true);
   ["wheel", "touchmove"].forEach(function (t) { ev.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
+
+  // phone front desk: the grid buttons press the real (hidden) buttons, so every route stays as it was; Contact shows the contact bar
+  (function () {
+    var mh = document.getElementById("mhub"), mb = document.getElementById("b-menu"), bm = document.getElementById("bmenu");
+    var MH = { stone: "hb-stone", heat: "hb-heat", fika: "hb-fika", mem: "mem-btn", map: "hb-map", events: "hb-events", about: "hb-about" };
+    function closeFoot() { stage.classList.remove("foot-open"); var c = document.getElementById("mh-contact"); if (c) c.setAttribute("aria-expanded", "false"); }
+    function closeMenu() { if (bm) bm.classList.remove("show"); if (mb) mb.setAttribute("aria-expanded", "false"); }
+    if (mh) mh.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("button[data-t]"); if (!b) return;
+      var t = b.getAttribute("data-t");
+      if (t === "contact") { var open = !stage.classList.contains("foot-open"); stage.classList.toggle("foot-open", open); b.setAttribute("aria-expanded", open ? "true" : "false"); return; }
+      closeFoot(); var el = document.getElementById(MH[t]); if (el) el.click();
+    });
+    if (mb) mb.addEventListener("click", function (e) { e.stopPropagation(); var on = !bm.classList.contains("show"); bm.classList.toggle("show", on); mb.setAttribute("aria-expanded", on ? "true" : "false"); });
+    if (bm) bm.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("button"); if (!b) return; closeMenu(); var el = document.getElementById("b-class"); if (el) el.click(); });
+    document.addEventListener("click", function (e) {
+      if (bm && bm.classList.contains("show") && !(e.target.closest && e.target.closest("#bmenu, #b-menu"))) closeMenu();
+      if (stage.classList.contains("foot-open") && !(e.target.closest && e.target.closest("#foot, #mhub"))) closeFoot();
+    });
+  })();
 
   // every Book now in the boxes
   document.addEventListener("click", function (e) {
