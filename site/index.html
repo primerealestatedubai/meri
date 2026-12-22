@@ -910,7 +910,7 @@
     #hb-stone .lt, #hb-map .lt, #hb-fika .lt { min-width: 217px; }
   }
   /* Discover MERI: 25% smaller */
-  #pt.sectra { font-size: clamp(24px, 3.75vw, 45px); }
+  #pt.sectra { font-size: clamp(25px, calc(3.75vw + 1px), 46px); }
   /* WhatsApp chat button */
   #wa { position: absolute; z-index: 12; right: max(24px, env(safe-area-inset-right, 0px)); bottom: calc(var(--foot) + 92px + env(safe-area-inset-bottom, 0px)); width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; color: #fcefdc; text-decoration: none;
     background: linear-gradient(180deg, #34190b, #2b1509); border: 1px solid rgba(255, 226, 160, .42); box-shadow: 0 0 18px rgba(255, 196, 90, .22), 0 8px 20px rgba(20, 8, 4, .3); transition: transform .3s, box-shadow .3s; }
@@ -1092,6 +1092,27 @@
           </ul>
           <button class="gm-cta" id="pm-go" type="button"><span>Open the playlist on Spotify</span><svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8h23M18.5 2 25 8l-6.5 6"/></svg></button>
           <p class="gm-note" id="pm-note" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+
+    <div id="ct" role="dialog" aria-modal="true" aria-label="Contact us" aria-hidden="true">
+      <div class="gm-card">
+        <button class="gm-x" type="button" aria-label="Close">&times;</button>
+        <div class="gm-body">
+          <div class="gm-k"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="5.5" width="17.6" height="13" rx="2.2"/><path d="M4 7.5l8 6 8-6"/></svg>Contact</div>
+          <h2 class="gm-h">Get in touch</h2>
+          <p class="gm-lead">Tell us a little about you and what you are looking for. We will get back to you soon.</p>
+          <form id="ct-form" novalidate>
+            <div class="ct-f"><label for="ct-fn">First name</label><input id="ct-fn" name="first" type="text" autocomplete="given-name" required></div>
+            <div class="ct-f"><label for="ct-ln">Last name</label><input id="ct-ln" name="last" type="text" autocomplete="family-name" required></div>
+            <div class="ct-f"><label for="ct-em">Email</label><input id="ct-em" name="email" type="email" autocomplete="email" required></div>
+            <div class="ct-f"><label for="ct-ph">Mobile number</label><input id="ct-ph" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+            <div class="ct-f w"><label for="ct-tp">I am interested in</label><select id="ct-tp" name="topic"><option>General question</option><option>Memberships</option><option>Classes &amp; rituals</option><option>Sauna &amp; cold plunge</option><option>Events &amp; gatherings</option><option>Private bookings</option></select></div>
+            <div class="ct-f w"><label for="ct-ms">Message</label><textarea id="ct-ms" name="message" required></textarea></div>
+            <button class="gm-cta" id="ct-send" type="submit"><span>Send message</span><svg viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8h23M18.5 2 25 8l-6.5 6"/></svg></button>
+            <p class="gm-note" id="ct-note" aria-live="polite"></p>
+          </form>
         </div>
       </div>
     </div>
@@ -1500,8 +1521,8 @@
   Array.prototype.forEach.call(document.querySelectorAll("#foot a[data-soon]"), function (a) { a.addEventListener("click", function (e) { e.preventDefault(); }); });   // the social links are set later
   var hubEls = { stone: document.getElementById("hb-stone"), map: document.getElementById("hb-map"), fika: document.getElementById("hb-fika"), heat: document.getElementById("hb-heat"), events: document.getElementById("hb-events"), about: document.getElementById("hb-about") };
   var jnui = document.getElementById("jnui"), jnBack = document.getElementById("jn-back");
-  var HUBPT = { stone: { x: 197, y: 257 }, map: { x: 200, y: 325 }, fika: { x: 198, y: 393 }, heat: { x: 892, y: 288 }, events: { x: 1586, y: 558 }, about: { x: 1376, y: 558 } };
-  var MEMPT = { x: 372, y: 540 };   // the Memberships pill over the desk   // where each icon sits on the 1920x1080 desk frame
+  var HUBPT = { stone: { x: 197, y: 257 }, map: { x: 200, y: 325 }, fika: { x: 198, y: 393 }, heat: { x: 892, y: 288 }, events: { x: 1376, y: 584 }, about: { x: 1586, y: 584 } };
+  var MEMPT = { x: 480, y: 530 };   // the Memberships pill over the desk   // where each icon sits on the 1920x1080 desk frame
   var JRATE = 3.9;                                                       // playback speed of every journey, three times the first version
   var HEATRATE = JRATE;
   var MOVERATE = 2.5;   // front desk to the Move area entrance: a 3 second pan, played a little faster
@@ -1515,7 +1536,7 @@
   function fikaRate(t) { return MOVERATE * fikaBoost(t); }
   function fikaBackRate(t) { return FIKABACK * fikaBoost(t); }
   var SPARATE = 3.0;   // lockers to the sauna and cold plunge room: slower than the other moves
-  var SPOTPT = { plunge: { x: 1315, y: 672 }, sauna: { x: 910, y: 500 }, yoga: { x: 1339, y: 540 }, pilates: { x: 330, y: 600 }, recov: { x: 1722, y: 540 }, fmenu: { x: 1285, y: 638 }, gather: { x: 330, y: 262 }, playlist: { x: 1494, y: 421 }, yinfo: null, pinfo: null };   // icon places on the room frames (1920x1080)
+  var SPOTPT = { plunge: { x: 1315, y: 672 }, sauna: { x: 910, y: 500 }, yoga: { x: 1339, y: 540 }, pilates: { x: 330, y: 600 }, recov: { x: 1722, y: 540 }, fmenu: { x: 1295, y: 710 }, gather: { x: 330, y: 335 }, playlist: { x: 1578, y: 440 }, yinfo: null, pinfo: null };   // icon places on the room frames (1920x1080)
   var SPOTS = { plunge: document.getElementById("sp-water"), sauna: document.getElementById("sp-fire"), yoga: document.getElementById("sp-yoga"), pilates: document.getElementById("sp-sculpt"), recov: document.getElementById("sp-recov"), fmenu: document.getElementById("sp-fmenu"), gather: document.getElementById("sp-gather"), playlist: document.getElementById("sp-playlist"), yinfo: document.getElementById("sp-yinfo"), pinfo: document.getElementById("sp-pinfo") };
   function heatRate(t) { var a = T.hall - 0.6, b = T.hall + 0.3; if (t <= a) return HEATRATE; if (t >= b) return SPARATE; return HEATRATE + (SPARATE - HEATRATE) * ((t - a) / (b - a)); }
   var FRAMEPT = { x: 1581, y: 424 }, FRAMESZ = { w: 130, h: 172 };   // the framed birch photograph on the desk wall, on the 1920x1080 desk frame
@@ -2180,8 +2201,8 @@
   var CR = {
     move: [
       { t: "Yoga Flow", s: "Choreographed Bodyweight Sculpt & Flow", m: "60 min", p: "\u20ac33", img: "assets/cr-flow.webp", k: "yoga" },
-      { t: "Mat Sculpt", s: "Full-Body Toning & Conditioning", m: "50 min", p: "\u20ac33", img: "assets/cr-sculpt.webp", k: "yoga" },
-      { t: "Mat Weights", s: "Weight-Based Strength Training", m: "50 min", p: "\u20ac33", img: "assets/cr-strength.webp", k: "yoga" },
+      { t: "Mat Sculpt Fire", s: "Full-Body Toning & Conditioning", m: "50 min", p: "\u20ac33", img: "assets/cr-sculpt.webp", k: "yoga" },
+      { t: "Mat Weights Stone", s: "Weight-Based Strength Training", m: "50 min", p: "\u20ac33", img: "assets/cr-strength.webp", k: "yoga" },
       { t: "Mat Pilates", s: "Core, Control & Alignment", m: "50 min", p: "\u20ac33", img: "assets/cr-pilates.webp", k: "yoga" },
       { t: "MERI Reformer", s: "Pilates-Based Strength on MERI\u2019s Signature Machine", m: "50 min", p: "\u20ac33", img: "assets/cr-sculptformer.webp", k: "pilates", wide: true }
     ],
@@ -2244,8 +2265,8 @@
   // ---- Mat Classes box: four options, each with a detail bubble on hover (tap on phones)
   var YOGA = [
     { ic: "waves", t: "Yoga Flow", d: "A dynamic sequence of fluid movements combining strength, mobility and balance.", m: "60 min", p: "\u20ac30" },
-    { ic: "pebbles", t: "Mat Sculpt", d: "Full-body toning and conditioning, built from slow, controlled work on the mat.", m: "50 min", p: "\u20ac33" },
-    { ic: "dumbbell", t: "Mat Weights", d: "Weight-based strength training that builds power, tone and endurance.", m: "50 min", p: "\u20ac33" },
+    { ic: "pebbles", t: "Mat Sculpt Fire", d: "Full-body toning and conditioning, built from slow, controlled work on the mat.", m: "50 min", p: "\u20ac33" },
+    { ic: "dumbbell", t: "Mat Weights Stone", d: "Weight-based strength training that builds power, tone and endurance.", m: "50 min", p: "\u20ac33" },
     { ic: "layers", t: "Mat Pilates", d: "Core, control and alignment in a focused, low-impact Pilates flow.", m: "50 min", p: "\u20ac33" }
   ];
   var coarse = window.matchMedia && window.matchMedia("(hover: none)").matches;
@@ -2393,6 +2414,63 @@
   }, true);
   ["wheel", "touchmove"].forEach(function (t) { gm.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
 
+
+  // ---- Contact pop-up: opens from the email in the footer. CONTACT_URL is where the form is sent (a form service or the
+  // studio's own endpoint: it gets the fields as JSON with POST). While it is empty, Send opens the visitor's email app with the
+  // message already written to RECEPTION.
+  var CONTACT_URL = "", RECEPTION = "reception@wearemeri.com";
+  var ct = document.getElementById("ct"), ctOpen = false, ctNoteT = 0;
+  function fitCt() {
+    var card = ct.querySelector(".gm-card"); card.style.zoom = 1;
+    if (window.innerWidth < 760) return;
+    var w = card.offsetWidth, h = card.offsetHeight;
+    var s = Math.min(1, (window.innerWidth - 24) / w, (window.innerHeight - 24) / h);
+    card.style.zoom = Math.max(0.45, s).toFixed(3);
+  }
+  window.addEventListener("resize", function () { if (ctOpen) fitCt(); });
+  function ctNote(t) { var n = document.getElementById("ct-note"); n.textContent = t; clearTimeout(ctNoteT); if (t) ctNoteT = setTimeout(function () { n.textContent = ""; }, 5000); }
+  function openCt() {
+    if (ctOpen) return; ctOpen = true; ctNote("");
+    ct.classList.add("show"); ct.setAttribute("aria-hidden", "false"); fitCt();
+    requestAnimationFrame(function () { requestAnimationFrame(function () { ct.classList.add("vis"); }); });
+    document.getElementById("ct-fn").focus({ preventScroll: true });
+  }
+  function closeCt() {
+    if (!ctOpen) return; ctOpen = false; ct.classList.remove("vis"); ct.setAttribute("aria-hidden", "true");
+    setTimeout(function () { if (!ctOpen) ct.classList.remove("show"); }, 380);
+  }
+  window.meriContact = openCt;
+  ct.querySelector(".gm-x").addEventListener("click", closeCt);
+  ct.addEventListener("click", function (e) { if (e.target === ct) closeCt(); });
+  Array.prototype.forEach.call(document.querySelectorAll('#foot a[href^="mailto:"]'), function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); openCt(); });
+  });
+  document.getElementById("ct-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.currentTarget, v = function (n) { return (f.elements[n].value || "").trim(); };
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email")), phoneOk = v("phone").replace(/\D/g, "").length >= 7;
+    if (!v("first") || !v("last") || !emailOk || !phoneOk || !v("message")) {
+      var bad = !v("first") ? "first" : !v("last") ? "last" : !emailOk ? "email" : !phoneOk ? "phone" : "message";
+      f.elements[bad].focus(); ctNote(bad === "email" ? "Please enter a valid email address." : bad === "phone" ? "Please enter your mobile number." : "Please fill in every field."); return;
+    }
+    var data = { first_name: v("first"), last_name: v("last"), email: v("email"), mobile: v("phone"), interested_in: v("topic"), message: v("message") };
+    if (CONTACT_URL) {
+      ctNote("Sending...");
+      fetch(CONTACT_URL, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) })
+        .then(function (r) { if (!r.ok) throw new Error(); f.reset(); ctNote("Thank you, we have your message."); })
+        .catch(function () { ctNote("Sorry, the message could not be sent. Please email " + RECEPTION + "."); });
+      return;
+    }
+    var body = "First name: " + data.first_name + "\nLast name: " + data.last_name + "\nEmail: " + data.email + "\nMobile: " + data.mobile + "\nInterested in: " + data.interested_in + "\n\n" + data.message;
+    window.location.href = "mailto:" + RECEPTION + "?subject=" + encodeURIComponent("Website enquiry: " + data.interested_in) + "&body=" + encodeURIComponent(body);
+    ctNote("Opening your email app to send it...");
+  });
+  window.addEventListener("keydown", function (e) {
+    if (!ctOpen) return;
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeCt(); return; }
+    if (e.key !== "Tab") e.stopPropagation();
+  }, true);
+  ["wheel", "touchmove"].forEach(function (t) { ct.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
 
   // ---- Playlist pop-up: opens from the Playlist pill in the Fika Cafe view. PLAYLIST_URL is where "Open the playlist on Spotify" goes
   // (the MERI playlist link); leave it empty until it is ready and the button shows a short note instead.
@@ -3028,6 +3106,28 @@
     #lakebtns .lk { position: static; transform: none !important; left: auto; top: auto; }
     #outmenu .om-btn:hover, #lakebtns .om-btn:hover { transform: none; box-shadow: none; }
   }
+  /* ===== Contact pop-up (opens from the email in the footer): same cream card as Gatherings, with a form ===== */
+  #ct { position: fixed; inset: 0; z-index: 31; display: none; place-items: center; padding: 12px; box-sizing: border-box; background: rgba(46, 24, 10, .4); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); opacity: 0; transition: opacity .35s; overflow: hidden; }
+  #ct.show { display: grid; } #ct.vis { opacity: 1; }
+  #ct .gm-card { width: 600px; padding: 26px 32px 28px; }
+  #ct.vis .gm-card { transform: none; }
+  #ct .gm-x { top: 16px; right: 18px; }
+  #ct .gm-body { padding: 0; } #ct .gm-h { font-size: 36px; } #ct .gm-lead { margin-top: 8px; font-size: 15px; }
+  #ct form { margin: 16px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+  #ct .ct-f { display: grid; gap: 5px; min-width: 0; } #ct .ct-f.w { grid-column: 1 / -1; }
+  #ct label { font: 500 11.5px var(--text); letter-spacing: .2em; text-transform: uppercase; color: #6b4020; }
+  #ct input, #ct select, #ct textarea { box-sizing: border-box; width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(80, 40, 20, .28); background: rgba(255, 252, 247, .78); color: #2b1810; font: 400 15px var(--text); outline: none; transition: border-color .2s, box-shadow .2s; }
+  #ct textarea { min-height: 86px; resize: vertical; }
+  #ct input:focus, #ct select:focus, #ct textarea:focus { border-color: #8a5428; box-shadow: 0 0 0 3px rgba(190, 120, 60, .2); }
+  #ct .gm-cta { grid-column: 1 / -1; margin-top: 6px; } #ct .gm-note { grid-column: 1 / -1; margin: 0; }
+  @media (max-width: 760px) {
+    #ct .gm-card { width: min(380px, calc(100vw - 24px)); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; padding: 18px 16px 20px; border-radius: 24px; }
+    #ct .gm-h { font-size: 28px; padding-right: 40px; } #ct form { grid-template-columns: 1fr; gap: 10px; }
+    #ct input, #ct select, #ct textarea { font-size: 16px; padding: 11px 13px; }
+  }
+  /* 23 Dec: bigger WhatsApp button in its new place, no stone icon on the Move button in the Recover room */
+  #jn-move svg.gi { display: none; }
+  @media (min-width: 761px) { #wa { width: 62px; height: 62px; right: max(24px, calc(6.9vw - 31px)); bottom: calc(var(--foot) + 30px + env(safe-area-inset-bottom, 0px)); } #wa svg { width: 32px; height: 32px; } }
 </style>
 <dialog id="meri-calendar" aria-labelledby="meri-calendar-title">
   <header>
