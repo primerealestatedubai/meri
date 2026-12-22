@@ -1146,7 +1146,7 @@
   // The Pilates stretch starts on the same yoga-entrance view that the yoga stretch passes through,
   // and the video's first frame is the same view as the tour at the front desk, so every hand-over
   // between stretches and between the two videos is invisible.
-  var T2 = { desk: 0, yogaIn: 72.5 / 24, fika1: 169.5 / 24, yoga0: 174.5 / 24, yoga: 294 / 24, pil0: 299.5 / 24, pil1: 443 / 24 };   // 4 repeated frames follow the Fika pan and the yoga clip, so a playback that runs a frame past its stop never shows the next scene   // each start is half a frame in, so a seek lands on that frame and never on the one before it
+  var T2 = { desk: 0, yogaIn: 72.5 / 24, fika1: 140.5 / 24, yoga0: 145.5 / 24, yoga: 265 / 24, pil0: 270.5 / 24, pil1: 414 / 24 };   // 4 repeated frames follow the Fika pan and the yoga clip, so a playback that runs a frame past its stop never shows the next scene   // each start is half a frame in, so a seek lands on that frame and never on the one before it
 
   // Timeline: each step is one stretch of scrolling, in screen heights x 100.
   // from > to plays the video in reverse. `text` names the stop whose copy shows.
@@ -1479,11 +1479,12 @@
   var HEATRATE = JRATE;
   var MOVERATE = 2.5;   // front desk to the Move area entrance: a 3 second pan, played a little faster
   var FIKARATE = 2.0, FIKABACK = 2.4;   // the Fika Cafe pan, going and coming back
-  // How much the picture moves from one frame to the next in the desk, Move area and Fika pans (frames 0 to 169, in pixels at 480 wide).
+  // How much the picture moves from one frame to the next in the desk, Move area and Fika pans (frames 0 to 140, in pixels at 480 wide).
   // The pan to the Move area slows to a stop and the pan to the cafe starts from a stop, so between the two the picture almost stands still;
   // the Connect journey plays that stretch faster, so the movement to the cafe keeps one even speed. Outside the stretch the speed is untouched.
-  var FIKA_M = [0.1, 0.2, 0.4, 0.5, 0.7, 0.9, 1.1, 1.4, 1.8, 2.0, 2.4, 2.6, 3.0, 3.4, 3.6, 3.9, 4.4, 4.5, 4.9, 5.2, 5.5, 6.0, 6.4, 6.5, 7.1, 7.6, 7.9, 8.4, 8.6, 10.0, 11.0, 11.5, 12.1, 13.2, 13.8, 14.5, 14.2, 14.4, 14.6, 14.7, 14.2, 13.9, 13.3, 12.7, 11.9, 11.4, 10.6, 10.1, 9.6, 9.2, 8.9, 8.5, 8.1, 7.9, 7.4, 7.1, 6.9, 6.4, 5.9, 5.8, 5.3, 4.9, 4.5, 4.1, 3.8, 3.6, 2.9, 2.6, 2.4, 2.1, 1.6, 1.2, 0.9, 0.6, 0.4, 0.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1, 0.1, 0.2, 0.3, 0.4, 0.6, 0.7, 0.9, 1.0, 1.2, 1.4, 1.6, 1.9, 2.1, 2.4, 2.8, 3.1, 3.4, 3.8, 4.2, 4.6, 5.1, 5.4, 5.9, 6.3, 6.7, 7.2, 7.6, 8.1, 8.6, 9.1, 9.6, 10.1, 10.5, 11.1, 11.6, 12.1, 12.6, 13.0, 13.4, 13.9, 14.1, 14.4, 14.5, 14.4, 14.4, 14.1, 13.9, 13.4, 13.0, 12.7, 12.4, 12.1, 11.8, 11.4, 11.0, 10.6, 10.1, 9.6, 9.1, 8.7, 8.2, 7.7, 7.3, 6.8, 6.4, 5.9, 5.4, 5.1, 4.7, 4.4, 4.0, 3.7, 3.4, 3.1, 2.8, 2.6, 2.3, 2.1, 1.8, 1.6, 1.4, 1.3, 1.1, 0.9, 0.7, 0.6, 0.4, 0.3];
-  function fikaBoost(t) { var i = t * 24; if (i < 40 || i > 125) return 1; var a = Math.floor(i), fr = i - a, m = FIKA_M[a] * (1 - fr) + FIKA_M[Math.min(a + 1, FIKA_M.length - 1)] * fr; return Math.min(5, Math.max(1, 11 / Math.max(m, 0.5))); }
+  var FIKA_M = [0.1, 0.2, 0.4, 0.5, 0.7, 0.9, 1.1, 1.4, 1.8, 2.0, 2.4, 2.6, 3.0, 3.4, 3.6, 3.9, 4.4, 4.5, 4.9, 5.2, 5.5, 6.0, 6.4, 6.5, 7.1, 7.6, 7.9, 8.4, 8.6, 10.0, 11.0, 11.5, 12.1, 13.2, 13.8, 14.5, 14.2, 14.4, 14.6, 14.7, 14.2, 13.9, 13.3, 12.7, 11.9, 11.4, 10.6, 10.1, 9.6, 9.2, 8.9, 8.5, 8.1, 7.9, 7.4, 7.1, 6.9, 6.4, 5.9, 5.8, 5.3, 4.9, 4.5, 4.1, 3.8, 3.6, 2.9, 2.6, 2.4, 2.1, 1.6, 1.2, 0.9, 3.6, 4.5, 5.4, 5.7, 5.7, 5.6, 6.2, 5.7, 5.9, 6.0, 7.5, 9.0, 10.6, 12.3, 13.9, 15.2, 16.7, 18.4, 20.3, 22.1, 23.8, 24.9, 26.7, 27.6, 28.0, 27.7, 27.4, 27.2, 25.9, 24.2, 22.1, 20.1, 17.4, 14.8, 12.2, 10.1, 8.2, 6.6, 5.5, 4.7, 4.1, 3.7, 3.3, 2.8, 2.4, 2.1, 1.7, 1.4, 1.2, 1.1, 0.9, 0.9, 0.8, 0.8, 0.8, 0.7, 0.6, 0.5, 0.4, 0.4, 0.3, 0.2, 0.2, 0.2, 0.1, 0.1, 0.1, 0.0];
+  var FIKA_HI = 108;   // from here to the end of the pan the picture is already slower than the even speed, so it plays untouched
+  function fikaBoost(t) { var i = t * 24; if (i < 40 || i > FIKA_HI) return 1; var a = Math.floor(i), fr = i - a, m = FIKA_M[a] * (1 - fr) + FIKA_M[Math.min(a + 1, FIKA_M.length - 1)] * fr; return Math.min(5, Math.max(i >= 73 ? 0.4 : 1, 11 / Math.max(m, 0.5))); }   // in the cafe pan (from frame 73) the fast turn is also slowed down, so the whole move keeps one even speed
   function fikaRate(t) { return MOVERATE * fikaBoost(t); }
   function fikaBackRate(t) { return FIKABACK * fikaBoost(t); }
   var SPARATE = 3.0;   // lockers to the sauna and cold plunge room: slower than the other moves
