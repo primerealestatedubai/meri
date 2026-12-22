@@ -972,6 +972,8 @@
   }
   /* ===== phone: every choice on every screen is a pill in the same two-column grid as the front desk menu (outlined, light glass, small capitals) ===== */
   @media (max-width: 760px) {
+    :root { --foot: 0px; }
+    #stage.jny #foot { display: none !important; }   /* no footer capsule on the room, Fika and About screens: a cleaner view (the front desk still shows it from the Contact button) */
     :root { --pc-l: 20px; --pc-w: calc(50% - 26px); --pc-b0: calc(var(--foot) + 20px + env(safe-area-inset-bottom, 0px)); --pc-b1: calc(var(--pc-b0) + 50px); --pc-b2: calc(var(--pc-b0) + 100px); }
     /* the look of one pill */
     #jnui .jn-back, #stage .hub-btn.spot.for-spa .tip, #stage .hub-btn.spot.pillbtn .lab .lt, #outmenu .om-btn, #lakebtns .om-btn, #stage button.cue.pc {
