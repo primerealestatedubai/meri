@@ -164,9 +164,9 @@
   #mem[data-view="ben"] .c-photo { height: calc(var(--u) * 300); }
   #mem .c-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; user-select: none; -webkit-user-drag: none; }
   #mem .card:nth-child(1) .c-photo img { object-position: 50% 24%; } #mem .card:nth-child(2) .c-photo img { object-position: 50% 24%; } #mem .card:nth-child(3) .c-photo img { object-position: 50% 38%; }
-  @media (min-width: 761px) {   /* the Memberships | Benefits switch sits under the cards, smaller, in the middle */
-    #mem .mem-wrap { align-items: center; padding: 3vh 4vw 4vh; gap: calc(var(--u) * 26); }
-    #mem .mem-tabs { order: 2; --u: calc(var(--cw) / 389 * .78); }
+  @media (min-width: 761px) {   /* the Memberships | Benefits switch sits above the cards on the left, a little smaller */
+    #mem .mem-wrap { align-items: flex-start; padding: 2vh 4vw 7vh; gap: calc(var(--u) * 22); }
+    #mem .mem-tabs { --u: calc(var(--cw) / 389 * .897); }
   }
   #mem .pane { position: absolute; inset: 0; transition: opacity .35s ease, visibility .35s; }
   #mem[data-view="plans"] .pane-ben, #mem[data-view="ben"] .pane-plan { opacity: 0; visibility: hidden; }
@@ -876,13 +876,13 @@
   /* the founders: one story panel on the right of the living room */
   #fcards { position: absolute; inset: 0; z-index: 8; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .8s .2s, visibility .8s .2s; }
   #stage.s-fcards #fcards { opacity: 1; visibility: visible; }
-  .fstory { position: absolute; right: 2.6vw; top: 50.5%; transform: translateY(-50%); width: min(792px, 51.6vw); box-sizing: border-box; display: grid; grid-template-columns: 36% minmax(0, 1fr); gap: clamp(17px, 1.8vw, 26px); padding: clamp(16px, 1.56vw, 23px); border-radius: 28px; border: 1px solid rgba(255, 226, 170, .5); background: linear-gradient(180deg, rgba(98, 60, 38, .9), rgba(74, 42, 24, .93)); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: #fcefdc; box-shadow: 0 24px 60px rgba(24, 8, 2, .45), inset 0 1px 0 rgba(255, 238, 205, .25); pointer-events: auto; }
+  .fstory { position: absolute; right: 2.6vw; top: 47.2%; transform: translateY(-50%); width: min(1010px, 66vw); box-sizing: border-box; display: grid; grid-template-columns: 36% minmax(0, 1fr); gap: clamp(17px, 1.8vw, 26px); padding: clamp(16px, 1.56vw, 23px); border-radius: 28px; border: 1px solid rgba(255, 226, 170, .5); background: linear-gradient(180deg, rgba(98, 60, 38, .9), rgba(74, 42, 24, .93)); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: #fcefdc; box-shadow: 0 24px 60px rgba(24, 8, 2, .45), inset 0 1px 0 rgba(255, 238, 205, .25); pointer-events: auto; }
   .fs-ph { position: relative; min-height: 300px; }
   .fs-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; border-radius: 18px; display: block; }
   .fs-t h3 { margin: 2px 0 4px; font: 400 clamp(31px, 3.12vw, 45px)/1.05 var(--display); color: #fff3e0; }
   .fs-n { font: 400 clamp(17px, 1.68vw, 24px)/1.2 var(--display); color: #f6e3c4; }
   .fs-r { margin: 12px 0 13px; padding: 0 0 10px; border-bottom: 1px solid rgba(255, 226, 170, .38); font: 400 clamp(12.5px, 1.08vw, 15px) var(--text); letter-spacing: .3em; text-transform: uppercase; color: #f0d9b3; }
-  .fs-t p { margin: 0 0 11px; font: 400 clamp(12.9px, 1.03vw, 16px)/1.5 var(--text); color: rgba(252, 239, 220, .95); }
+  .fs-t p { margin: 0 0 9px; font: 400 clamp(11.6px, .9vw, 14.2px)/1.46 var(--text); color: rgba(252, 239, 220, .95); }
   .fs-t p:last-child { margin-bottom: 0; }
   /* About MERI at the lake: the two choices sit by the sauna hut and the boardwalk */
   #lakebtns { position: absolute; inset: 0; z-index: 9; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .5s, visibility .5s; }
@@ -1038,7 +1038,7 @@
         <button class="svc-x" type="button" aria-label="Close">&times;</button>
         <div class="svc-media"><div class="svc-track" id="svc-track"></div><button class="svc-prev" type="button" aria-label="Previous photo">&#8249;</button><button class="svc-next" type="button" aria-label="Next photo">&#8250;</button><div class="svc-dots" id="svc-dots"></div></div>
         <div class="svc-body">
-          <p class="svc-kicker" id="svc-k"></p><h3 id="svc-t"></h3><p class="svc-intro" id="svc-i"></p>
+          <p class="svc-kicker" id="svc-k"></p><h3 id="svc-t"></h3><p class="svc-intro" id="svc-i"></p><div class="svc-txt" id="svc-x"></div>
           <ul class="svc-perks" id="svc-p"></ul>
           <a class="svc-cta" href="#book">Book a session</a>
         </div>
@@ -1167,7 +1167,7 @@
     <div id="outmenu" aria-label="Choose where to go"><button class="om-btn" id="om-a" type="button"></button><button class="om-btn" id="om-b" type="button"></button></div>
     <div id="lakebtns" aria-label="Choose where to go"><button class="om-btn lk" id="lk-sau" type="button" data-a="sau">Finnish Sauna</button><button class="om-btn lk" id="lk-pln" type="button" data-a="pln">Cold Plunge</button></div>
     <div id="fcards" aria-label="Our story">
-      <article class="fstory"><div class="fs-ph"><img src="assets/founders.webp" alt="Daniela Sevelius and Janna Larma, co-founders of Meri"></div><div class="fs-t"><h3>Our Story</h3><div class="fs-n">Daniela Sevelius &amp; Janna Larma</div><div class="fs-r">Co-Founders</div><p>Meri was founded by lifelong friends Daniela and Janna, brought together by a deep respect for their Finnish heritage, a love of sauna culture and Nordic design, and a shared longing for meaningful community.</p><p>Rooted in Nordic wellness traditions, Meri creates experiences where life slows down, presence deepens, and connection feels natural. Our work is inspired by the rituals we grew up with &ndash; sauna, cold water, movement, stillness, and time spent together.</p><p>Alongside our wellness club in Madrid and future locations worldwide, Meri is also a platform for global retreats and events, designed to share Nordic wellness rituals across cultures and places.</p></div></article>
+      <article class="fstory"><div class="fs-ph"><img src="assets/founders.webp" alt="Daniela Sevelius and Janna Larma, co-founders of Meri"></div><div class="fs-t"><h3>Our Story</h3><div class="fs-n">Daniela Sevelius &amp; Janna Larma</div><div class="fs-r">Co-Founders</div><p>We are Janna and Daniela, lifelong friends brought together by our Finnish roots, a love of sauna culture and Nordic design, and a shared longing for meaningful community.</p><p>Growing up in Finland, wellbeing was never something we had to consciously seek out. It was woven into everyday life through simple rituals &mdash; sauna, cold water, movement, stillness and time spent together.</p><p>Meri was born from our desire to share this way of living with others. To create spaces where life slows down, presence deepens and connection feels natural.</p><p>We believe that longevity is not simply about living longer, but about living well. By bringing together time-honoured Nordic wellness traditions and a modern understanding of health, movement and recovery, we aim to cultivate sustainable habits that support physical and mental wellbeing throughout life.</p><p>Rooted in our heritage but shaped by a global vision, Meri is our way of bringing Nordic wellness traditions to the world. From our wellness club in Madrid to future locations, international retreats and events, we hope to create experiences that bring people closer to themselves and to one another.</p></div></article>
     </div>
     <div id="jnui" aria-hidden="true">
       <div class="jn-row"><button class="jn-back jn-move" id="jn-move" type="button"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.8" rx="3.2" ry="2.1"/><ellipse cx="12" cy="11.4" rx="5.3" ry="2.9"/><ellipse cx="12" cy="17.9" rx="7.6" ry="3.3"/></svg><span>Move</span></button><button class="jn-back" id="jn-back" type="button"><span class="jl">Back to reception</span><svg class="ga" viewBox="0 0 28 16" aria-hidden="true"><path d="M2 8h23M18.5 2 25 8l-6.5 6"/></svg></button><button class="jn-back jn-recov" id="jn-recov" type="button" tabindex="-1"><span>Recover</span></button></div>
@@ -1691,9 +1691,11 @@
       p: [["snow", "Faster recovery", "Cold calms tired, sore muscles after exercise."], ["drop", "Less inflammation", "Helps settle swelling and everyday aches."], ["bolt", "Energy and focus", "A natural lift that clears the head."], ["moon", "Better sleep", "Cold after heat helps the body wind down."]] }
   };
   var GICON = {"flame": "<svg class=\"gi gf\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill-rule=\"evenodd\" d=\"M11.20 22.46C10.84 22.43 10.31 22.33 9.89 22.22C6.32 21.27 3.51 17.87 3.41 14.36C3.37 13.08 3.64 11.97 4.34 10.46C4.61 9.87 5.44 8.46 5.64 8.24C5.84 8.02 6.29 7.94 6.56 8.07C6.75 8.15 6.84 8.25 7.36 8.90C7.63 9.23 7.86 9.52 7.88 9.54C7.91 9.58 7.95 9.50 8.07 9.16C8.44 8.12 8.82 7.25 9.51 5.82C10.37 4.04 10.51 3.66 10.71 2.52C10.82 1.90 10.92 1.72 11.26 1.57C11.46 1.48 11.74 1.48 11.94 1.59C12.40 1.82 13.35 2.80 13.87 3.57C14.73 4.85 15.23 6.18 15.66 8.35L15.81 9.08L16.47 8.29C17.22 7.38 17.28 7.33 17.66 7.33C17.84 7.33 17.90 7.35 18.02 7.42C18.23 7.54 18.28 7.61 18.52 8.06C18.64 8.28 18.89 8.76 19.09 9.12C19.99 10.81 20.43 12.04 20.57 13.35C20.62 13.84 20.59 14.92 20.51 15.36C20.21 16.99 19.53 18.36 18.41 19.65C17.05 21.20 15.00 22.26 12.96 22.47C12.59 22.51 11.59 22.50 11.20 22.46ZM12.87 21.01C15.50 20.70 17.73 18.98 18.73 16.49C19.48 14.62 19.34 12.71 18.30 10.61C18.01 10.03 17.57 9.23 17.53 9.24C17.52 9.25 17.21 9.59 16.85 10.01C15.82 11.19 15.83 11.18 15.44 11.18C15.18 11.18 15.02 11.11 14.86 10.92C14.70 10.74 14.69 10.70 14.53 9.77C13.96 6.46 13.43 5.12 12.05 3.51L11.96 3.41L11.91 3.64C11.72 4.42 11.51 4.92 10.76 6.45C9.89 8.19 9.53 9.06 9.09 10.46C9.00 10.74 8.91 11.04 8.88 11.12C8.73 11.54 8.23 11.74 7.82 11.55C7.63 11.46 7.59 11.42 6.85 10.49C6.57 10.14 6.33 9.85 6.31 9.85C6.24 9.84 5.68 10.89 5.41 11.51C5.22 11.96 5.02 12.58 4.93 13.04C4.81 13.56 4.78 14.38 4.86 14.92C5.00 15.86 5.37 16.80 5.94 17.65C6.28 18.16 6.48 18.40 6.94 18.87C8.17 20.12 9.77 20.89 11.43 21.03C11.77 21.06 12.51 21.05 12.87 21.01Z\"/></svg>", "waves": "<svg class=\"gi\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 8.2c2.3-2 4.2-2 6 0s3.7 2 6 0c1.2-1 2.3-1.5 3-1.5\"/><path d=\"M3 12.8c2.3-2 4.2-2 6 0s3.7 2 6 0c1.2-1 2.3-1.5 3-1.5\"/><path d=\"M3 17.4c2.3-2 4.2-2 6 0s3.7 2 6 0c1.2-1 2.3-1.5 3-1.5\"/></svg>", "people": "<svg class=\"gi\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3\"/><path d=\"M3.4 19.4c.4-3.2 2.7-5.2 5.6-5.2s5.2 2 5.6 5.2\"/><circle cx=\"16.8\" cy=\"9\" r=\"2.4\"/><path d=\"M15.8 14.2c2.6-.3 4.7 1.4 5 4.8\"/></svg>", "steam": "<svg class=\"gi\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7.5 5c-1.4 2.2 1.4 3.4 0 6s1.4 3.6 0 6\"/><path d=\"M12 4c-1.4 2.2 1.4 3.4 0 6s1.4 3.6 0 6\"/><path d=\"M16.5 5c-1.4 2.2 1.4 3.4 0 6s1.4 3.6 0 6\"/></svg>"};
-  SVC.sauna.t = "Finnish Sauna";
-  SVC.sauna.opts = [{ ic: "flame", t: "Sauna", d: "Traditional Nordic heat therapy.", k: "sauna" }, { ic: "steam", t: "Guided Sauna", d: "An expert-led Finnish sauna ritual.", k: "sauna" }, { ic: "waves", t: "Nordic Circuit", d: "Finnish sauna & cold plunge.", k: "sauna" }];
-  SVC.plunge.opts = [{ ic: "waves", t: "Cold Plunge", d: "Invigorating cold-water immersion.", k: "plunge" }, { ic: "people", t: "Nordic Circle", d: "A private sauna & cold plunge experience for small groups.", k: "sauna" }];
+  SVC.sauna.t = "Finnish Sauna"; SVC.plunge.t = "Cold Immersion";
+  SVC.sauna.x = ["Our sauna was custom-designed in collaboration with Janna\u2019s mother and handcrafted in Finland by her company, ProSauna. We personally selected every material, including authentic Finnish pine, to capture the warmth and simplicity of traditional Finnish sauna culture.", "Carefully engineered ventilation and our Finnish Harvia heater create the perfect l\u00f6yly \u2014 the soft, enveloping heat and steam that rises when water meets the hot stones. Nordic scents evoke the tranquillity of the Finnish forest.", "Sauna bathing promotes circulation, eases muscular tension and encourages deep relaxation. Regular sauna use supports cardiovascular wellbeing and is associated with better sleep and reduced stress \u2014 a timeless ritual for recovery, healthy ageing and longevity.", "*An authentic piece of Finland, designed and crafted by family, brought to MERI."];
+  SVC.plunge.x = ["Designed and manufactured in Finland, our ICY cold baths are inspired by the Baltic Sea in winter. Rooted in the Finnish tradition of ice swimming, they recreate the invigorating sensation of immersing yourself in ice-cold water.", "Advanced Finnish engineering ensures exceptional water cleanliness, while the ergonomic design allows you to settle comfortably into the cold.", "Cold water immersion stimulates circulation, increases alertness, reduces post-exercise muscle soreness and supports physical recovery. It also offers an opportunity to cultivate mental resilience and presence.", "Experience the Nordic ritual of alternating between the soothing warmth of our Finnish sauna and the revitalising embrace of cold water \u2014 a ritual for recovery, balance and long-term wellbeing.", "A way of life in Finland, now brought to MERI."];
+  SVC.sauna.opts = [{ ic: "flame", t: "Finnish Sauna", d: "Traditional Nordic heat therapy.", k: "sauna" }, { ic: "steam", t: "Guided Sauna", d: "An expert-led Finnish sauna ritual.", k: "sauna" }, { ic: "waves", t: "Nordic Contrast", d: "Finnish sauna & cold plunge.", k: "sauna" }];
+  SVC.plunge.opts = [{ ic: "waves", t: "Cold Plunge", d: "Invigorating cold-water immersion.", k: "plunge" }, { ic: "people", t: "Nordic Circuit", d: "A private sauna & cold plunge experience for small groups.", k: "sauna" }];
   var svc = document.getElementById("svc"), svcTrack = document.getElementById("svc-track"), svcDots = document.getElementById("svc-dots");
   var galOpen = false, svcKey = "", svcIdx = 0, svcTimer = 0;
   function svcShow(i, manual) {
@@ -1704,7 +1706,7 @@
   }
   function svcAuto() { clearInterval(svcTimer); if (SVC[svcKey] && SVC[svcKey].imgs.length > 1 && !reduce) svcTimer = setInterval(function () { svcShow(svcIdx + 1); }, 5200); }
   function renderOpts(d) {
-    var ul = document.getElementById("svc-p");
+    var ul = document.getElementById("svc-p"); ul.style.setProperty("--n", d.opts.length);
     ul.innerHTML = d.opts.map(function (o, n) { return '<li class="opt" tabindex="0" data-n="' + n + '"><span class="oi">' + GICON[o.ic] + '</span><span class="od"></span><div><b>' + o.t + '</b><span class="d">' + o.d + '</span></div><i class="oc"></i></li>'; }).join("");
     Array.prototype.forEach.call(ul.children, function (li) {
       var o = d.opts[+li.getAttribute("data-n")];
@@ -1719,6 +1721,8 @@
     svcDots.innerHTML = d.imgs.map(function (s, n) { return "<i></i>"; }).join("");
     Array.prototype.forEach.call(svcDots.children, function (el, n) { el.addEventListener("click", function () { svcShow(n, true); }); });
     document.getElementById("svc-k").textContent = d.k; document.getElementById("svc-t").textContent = d.t; document.getElementById("svc-i").textContent = d.i;
+    document.getElementById("svc-x").innerHTML = (d.x || []).map(function (p) { return p.charAt(0) === "*" ? '<p class="it">' + p.slice(1) + "</p>" : "<p>" + p + "</p>"; }).join("");
+    svc.classList.toggle("rich", !!d.x);
     document.getElementById("svc-p").innerHTML = d.p.map(function (q) { return '<li><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true">' + PI[q[0]] + "</svg></span><div><b>" + q[1] + "</b><span>" + q[2] + "</span></div></li>"; }).join("");
     if (d.opts) renderOpts(d);
     svc.classList.toggle("one", d.imgs.length < 2);
@@ -2271,29 +2275,34 @@
 
   // ---- Mat Classes box: four options, each with a detail bubble on hover (tap on phones)
   var YOGA = [
-    { ic: "dumbbell", t: "Mat Weights Stone", d: "Weight-based strength training that builds power, tone and endurance.", m: "50 min", p: "\u20ac33" },
-    { ic: "pebbles", t: "Mat Sculpt Fire", d: "Full-body toning and conditioning, built from slow, controlled work on the mat.", m: "50 min", p: "\u20ac33" },
-    { ic: "waves", t: "Yoga Flow", d: "A dynamic sequence of fluid movements combining strength, mobility and balance.", m: "60 min", p: "\u20ac33" },
-    { ic: "layers", t: "Mat Pilates", d: "Core, control and alignment in a focused, low-impact Pilates flow.", m: "50 min", p: "\u20ac33" }
+    { ic: "dumbbell", t: "Mat Weights Stone", d: "An intensive strength-focused class using heavier weights ranging from 2 to 10 kg, combining controlled movements and a slower tempo, set to rap and R&amp;B beats. Specifically designed to build muscle mass, support bone density and improve functional strength \u2014 key foundations for healthy ageing and longevity. Strength built block by block.", m: "50 min", p: "\u20ac33" },
+    { ic: "pebbles", t: "Mat Sculpt Fire", d: "Think barre without the barre. A high-energy, full-body sculpt class combining Pilates-inspired movements, high repetitions and targeted muscle work. Using resistance bands, ankle weights and Pilates balls, Fire is designed to build heat, sculpt the body and improve muscular and cardiovascular endurance, leaving you feeling energised.", m: "50 min", p: "\u20ac33" },
+    { ic: "waves", t: "Yoga Flow", d: "A dynamic yet mindful practice linking breath with fluid movement and intentional alignment. Designed to improve flexibility, mobility, balance and body awareness, Yoga Flow encourages you to reconnect with your body, release tension and restore mental clarity. The perfect complement to our higher-intensity classes, creating space for recovery and overall wellbeing.", m: "60 min", p: "\u20ac33" },
+    { ic: "layers", t: "Mat Pilates", d: "A lower-intensity, full-body workout rooted in traditional Pilates principles, focusing on core strength, alignment, stability and mobility. Through precise, controlled movements and intentional breathing, Mat Pilates builds a strong foundation for everyday movement and long-term physical wellbeing.", m: "50 min", p: "\u20ac33" }
   ];
   var coarse = window.matchMedia && window.matchMedia("(hover: none)").matches;
   function narrow() { return window.innerWidth < 760; }
   function bindTips(list, box, base) {   // every option shows its detail bubble on hover (tap on phones)
     var cur = null;
-    function fit(item) {
+    function fit(item) {   // the bubble lines up with the top of the main box; its arrow points at the open option
       var tip = item.querySelector(".rb-tip"); tip.style.top = "";
       if (narrow()) return;
       requestAnimationFrame(function () {
-        var r = tip.getBoundingClientRect(), over = r.bottom - (window.innerHeight - 18), under = 18 - r.top, dy = 0;
-        if (over > 0) dy = -over; else if (under > 0) dy = under;
-        if (dy) tip.style.top = "calc(50% - " + base + "px + " + dy + "px)";
-        tip.style.setProperty("--ny", (-dy) + "px");
+        var br = box.getBoundingClientRect(), ir = item.getBoundingClientRect(), th = tip.offsetHeight;
+        var vtop = br.top, bot = window.innerHeight - 18;
+        if (vtop + th > bot) vtop = bot - th;
+        if (vtop < 76) vtop = 76;
+        tip.style.top = (vtop - ir.top) + "px";
+        var ay = (ir.top + ir.height / 2) - vtop; ay = Math.max(34, Math.min(th - 34, ay));
+        tip.style.setProperty("--ay", ay + "px");
       });
     }
     function show(item) { if (cur && cur !== item) cur.classList.remove("on"); cur = item; item.classList.add("on"); fit(item); }
     function hide(item) { item.classList.remove("on"); if (cur === item) cur = null; }
     Array.prototype.forEach.call(list.children, function (item) {
       var row = item.querySelector(".rb-row");
+      var tipEl = item.querySelector(".rb-tip"), tx = document.createElement("button"); tx.type = "button"; tx.className = "rb-tx"; tx.setAttribute("aria-label", "Close"); tx.innerHTML = "&times;"; tipEl.insertBefore(tx, tipEl.firstChild);
+      tx.addEventListener("click", function (e) { e.stopPropagation(); hide(item); });
       if (!coarse) { item.addEventListener("mouseenter", function () { show(item); }); item.addEventListener("mouseleave", function () { hide(item); }); }
       row.addEventListener("focus", function () { show(item); });
       row.addEventListener("click", function () { if (item.classList.contains("on") && (coarse || narrow())) hide(item); else show(item); });
@@ -2309,9 +2318,9 @@
 
   // ---- MERI Reformer box
   var SC = [
-    { ic: "layers", t: "The Method", d: "Controlled movement. Dynamic resistance." },
-    { ic: "sliders", t: "The Machine", d: "Precision through resistance." },
-    { ic: "pulse", t: "The Benefits", d: "Strength, stability and control." }
+    { ic: "layers", t: "The Method", d: "Where Pilates meets strength. The MERI Method is a high-intensity, low-impact, full-body workout combining slow, controlled movements, sustained muscle tension and seamless transitions. Each 50-minute session is designed to challenge your body and mind, with personalised coaching in an intimate setting of just six people." },
+    { ic: "sliders", t: "The Machine", d: "Our machines are custom-made specifically for the MERI Method, combining elements of traditional Reformer Pilates and Lagree. With adjustable spring resistance, dual platforms and resistance cables, they allow for a versatile full-body workout delivered in a more dynamic, high-energy class format." },
+    { ic: "pulse", t: "The Benefits", d: "Build strength, sculpt your body and improve muscular endurance, balance, posture and core stability. Our low-impact approach challenges your muscles while minimising stress on your joints, supporting long-term physical health and longevity. Leave feeling stronger, more aligned and mentally reset." }
   ];
   document.getElementById("sb-list").innerHTML = SC.map(function (o) {
     return '<li class="rb-item"><button type="button" class="rb-row"><span>' + o.t + '</span><i class="rc"></i></button><div class="rb-tip" role="tooltip"><h4>' + o.t + '</h4><p>' + o.d + '</p></div></li>';
@@ -3099,10 +3108,10 @@
     #stage .hub-btn.spot .tip, #stage .hub-btn.spot.for-spa .tip, #stage .hub-btn.spot.for-yoin .tip { position: static !important; display: flex; opacity: 1; transform: none !important; left: auto !important; margin: 0 !important; pointer-events: none !important; }
     #stage .hub-btn.spot .lab { position: static; display: block; transform: none; margin: 0; }
     #stage .hub-btn.spot.pillbtn .lab .lt { min-width: 0; }
-    /* Move: Mat Classes, MERI Reformer, and Recover beside Back */
+    /* Move: MERI Reformer (left) and Mat Classes (right), Recover beside Back */
     #stage .hub-btn.spot.for-yoin.pillbtn { display: block !important; }
     #stage #sp-recov { bottom: var(--pc-b0); }
-    #stage #sp-yoga { bottom: var(--pc-b1); } #stage #sp-sculpt { bottom: var(--pc-b1); left: auto !important; right: var(--pc-l); }
+    #stage #sp-sculpt { bottom: var(--pc-b1); } #stage #sp-yoga { bottom: var(--pc-b1); left: auto !important; right: var(--pc-l); }
     /* Recover: Sauna, Cold Plunge */
     #stage #sp-fire { bottom: var(--pc-b1); } #stage #sp-water { bottom: var(--pc-b1); left: auto !important; right: var(--pc-l); }
     /* Fika room: Fika Cafe, Gatherings on one row, Playlist beside Back */
@@ -3112,6 +3121,30 @@
     #lakebtns .lk { position: static; transform: none !important; left: auto; top: auto; }
     #outmenu .om-btn:hover, #lakebtns .om-btn:hover { transform: none; box-shadow: none; }
   }
+  /* ===== service pop-up for Finnish Sauna and Cold Immersion: long text, small option tiles under it ===== */
+  #svc.rich .svc-card { grid-template-columns: 1fr 1fr; }
+  #svc.rich .svc-body { overflow-y: auto; padding-top: clamp(40px, 6vh, 64px); }
+  #svc.rich .svc-body h3 { font-size: clamp(28px, 2.9vw, 46px); margin-bottom: clamp(10px, 1.8vh, 18px); }
+  .svc-txt { display: none; }
+  #svc.rich .svc-txt { display: block; padding-bottom: clamp(12px, 2vh, 20px); margin-bottom: clamp(12px, 2vh, 20px); border-bottom: 1px solid rgba(255, 226, 170, .5); }
+  #svc.rich .svc-txt p { margin: 0 0 clamp(7px, 1.2vh, 11px); font: 300 clamp(12.2px, .98vw, 15px)/1.5 var(--text); color: rgba(255, 244, 226, .95); }
+  #svc.rich .svc-txt p.it { font-style: italic; margin-bottom: 0; }
+  #svc.rich .svc-perks { grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: clamp(8px, 1vw, 14px); }
+  #svc.rich .svc-perks li.opt { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 10px; padding: clamp(14px, 2vh, 20px) 8px; border-radius: 18px; }
+  #svc.rich .svc-perks li.opt .od, #svc.rich .svc-perks li.opt .oc, #svc.rich .svc-perks li.opt span.d { display: none; }
+  #svc.rich .svc-perks li.opt .oi svg { width: 34px; height: 34px; }
+  #svc.rich .svc-perks li.opt b { font-size: clamp(11.5px, .95vw, 14.5px); letter-spacing: .06em; text-align: center; }
+  #svc.rich .svc-body .svc-perks + .svc-cta { margin-top: clamp(12px, 2vh, 20px); }
+  @media (max-width: 760px) { #svc.rich .svc-card { grid-template-columns: 1fr; grid-template-rows: 22% 1fr; } #svc.rich .svc-txt p { font-size: 12.4px; } #svc.rich .svc-perks li.opt b { font-size: 10.6px; letter-spacing: .03em; } }
+  /* Mat Classes and MERI Reformer: the open option is a cream pill, the bubble is wider and has a close button */
+  #yb .rb-item.on .rb-row, #yb .rb-row:focus-visible, #sb .rb-item.on .rb-row, #sb .rb-row:focus-visible { background: var(--cream-pill) padding-box, linear-gradient(135deg, #fffaf0, #ecd0a8 50%, #fff3df) border-box !important; border-color: transparent !important; color: #2b1509; box-shadow: 0 6px 18px rgba(28, 10, 2, .25), inset 0 1px 0 #fff; }
+  #yb .rb-item.on .rb-row .rc, #sb .rb-item.on .rb-row .rc, #yb .rb-row:focus-visible .rc, #sb .rb-row:focus-visible .rc { filter: brightness(0) opacity(.8); }
+  #yb .rb-tip, #sb .rb-tip { width: clamp(320px, 33vw, 560px); }
+  #yb .rb-tip h4, #sb .rb-tip h4 { padding-right: 40px; }
+  #yb .rb-tip p, #sb .rb-tip p { font-size: clamp(14px, 1.15vw, 18px); line-height: 1.5; }
+  #yb .rb-tip::before, #sb .rb-tip::before { top: calc(var(--ay, 74px) - 9px); }
+  .rb-tx { position: absolute; top: 14px; right: 16px; width: 34px; height: 34px; padding: 0; border: 0; background: none; color: var(--paper); font: 300 30px/1 var(--text); cursor: pointer; z-index: 2; }
+  @media (max-width: 760px) { .rb-tx { display: none; } }
   /* ===== phone: Contact and every Back button use the Book a session look (cream pill, dark text) ===== */
   @media (max-width: 760px) {
     #mhub button[data-t="contact"], #jnui #jn-back { background: var(--cream-pill) padding-box, linear-gradient(135deg, #fffaf0, #ecd0a8 50%, #fff3df) border-box !important; border: 1px solid transparent !important; color: #2b1509 !important; box-shadow: 0 8px 22px rgba(28, 10, 2, .28), inset 0 1px 0 #fff !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
